@@ -7,7 +7,7 @@ export function ArtCard({ slot, height, full, position = 'center', children }: P
   const { url, fallback } = art(slot)
   return (
     <div
-      className={`relative mx-2 mt-2 shrink-0 overflow-hidden rounded-art ${full ? 'mb-2 flex-1' : ''}`}
+      className={`relative mx-2 mt-2 flex shrink-0 flex-col overflow-hidden rounded-art ${full ? 'mb-2 flex-1' : ''}`}
       style={{ background: fallback, minHeight: height }}
     >
       <div
@@ -16,7 +16,7 @@ export function ArtCard({ slot, height, full, position = 'center', children }: P
         style={{ backgroundImage: `url("${url}")`, backgroundPosition: position, filter: 'blur(26px) saturate(1.4)' }}
       />
       <div aria-hidden className={`absolute inset-0 ${full ? 'bg-artfull' : 'bg-art'}`} />
-      <div className="relative flex h-full flex-col px-4.5 pb-4.5 pt-11 text-white" style={{ minHeight: height }}>
+      <div className="relative flex flex-1 flex-col px-4.5 pb-4.5 pt-11 text-white" style={{ minHeight: height }}>
         {children}
       </div>
     </div>
