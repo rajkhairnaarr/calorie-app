@@ -1,0 +1,407 @@
+id,name,aliases,source,code,default_g,units,kcal,protein,carbs,fat
+roti,roti,chapati|chapatti|chappati|phulka|fulka|poli|chapathi,usda,171844,40,piece:40,,,,
+ghee-roti,ghee roti,roti with ghee|ghee chapati|ghee phulka,estimate,,45,piece:45,330,7.5,44,13
+tandoori-roti,tandoori roti,,estimate,,60,piece:60,290,9,55,3.5
+missi-roti,missi roti,besan roti,estimate,,60,piece:60,290,10,42,9
+bajra-roti,bajra roti,bajra bhakri|bajre ki roti|sajje roti,estimate,,60,piece:60,250,7,45,5
+jowar-roti,jowar roti,jowar bhakri|jolada roti|jwarichi bhakri,estimate,,60,piece:60,240,7,48,2
+ragi-roti,ragi roti,nachni bhakri,estimate,,60,piece:60,230,5,42,5
+makki-roti,makki roti,makki ki roti|maize roti,indb,ASC150,80,piece:80,,,,
+soya-roti,soya roti,,indb,BFP575,50,piece:50,,,,
+rumali-roti,rumali roti,roomali roti,estimate,,60,piece:60,280,8,54,3.5
+paratha,paratha,parantha|plain paratha|plain parantha|parotta,indb,ASC097,60,piece:60,,,,
+aloo-paratha,aloo paratha,aloo parantha|potato paratha,indb,ASC098,100,piece:100,,,,
+paneer-paratha,paneer paratha,paneer parantha,indb,ASC105,100,piece:100,,,,
+gobi-paratha,gobi paratha,gobhi paratha|cauliflower paratha|gobi parantha,indb,ASC100,100,piece:100,,,,
+mooli-paratha,mooli paratha,radish paratha|muli paratha,indb,ASC099,100,piece:100,,,,
+methi-paratha,methi paratha,methi parantha,indb,BFP110,80,piece:80,,,,
+dal-paratha,dal paratha,dal parantha,indb,ASC101,80,piece:80,,,,
+onion-paratha,onion paratha,pyaz paratha|pyaaz paratha,indb,BFP108,80,piece:80,,,,
+keema-paratha,keema paratha,kheema paratha,indb,ASC104,110,piece:110,,,,
+thepla,thepla,methi thepla,indb,OSR104,40,piece:40,,,,
+puran-poli,puran poli,puranpoli|holige|obbattu,indb,ASC467,60,piece:60,,,,
+poori,poori,puri,estimate,,25,piece:25,350,7,42,17
+bhatura,bhatura,bhature,estimate,,70,piece:70,320,8,45,12
+naan,naan,plain naan|nan,indb,ASC142,90,piece:90,,,,
+butter-naan,butter naan,garlic naan,estimate,,100,piece:100,320,8,48,11
+kulcha,kulcha,,estimate,,80,piece:80,300,8,52,6
+pav,pav,pao|ladi pav|dinner roll,usda,172796,40,piece:40,,,,
+white-bread,white bread,bread|sandwich bread|bread slice,usda,174924,50,slice:25|piece:25,,,,
+brown-bread,brown bread,whole wheat bread|wheat bread|atta bread,usda,172688,56,slice:28|piece:28,,,,
+multigrain-bread,multigrain bread,multi grain bread,usda,168013,56,slice:28|piece:28,,,,
+toast,toast,bread toast,usda,174925,50,slice:25|piece:25,,,,
+khakhra,khakhra,khakra,estimate,,25,piece:25,420,11,62,14
+papad,papad,roasted papad|appalam|papadum,estimate,,10,piece:10,330,22,52,3
+fried-papad,fried papad,,estimate,,15,piece:15,480,17,40,28
+rice,rice,boiled rice|white rice|chawal|steamed rice|cooked rice|bhaat|anna|sadam,indb,ASC113,150,katori:150|bowl:250|plate:300|cup:160,,,,
+brown-rice,brown rice,cooked brown rice,usda,169704,150,katori:150|bowl:250|plate:300|cup:195,,,,
+jeera-rice,jeera rice,cumin rice|jeera pulao|zeera rice,indb,BFP134,200,katori:150|bowl:250|plate:300,,,,
+pulao,pulao,pulav|plain pulao|pilaf,indb,ASC114,200,katori:150|bowl:250|plate:300,,,,
+veg-pulao,veg pulao,vegetable pulao|veg pulav|tawa pulao,indb,ASC115,200,katori:150|bowl:250|plate:300,,,,
+matar-pulao,matar pulao,peas pulao|matar rice,indb,BFP136,200,katori:150|bowl:250|plate:300,,,,
+veg-biryani,veg biryani,vegetable biryani|biriyani,indb,ASC123,250,bowl:250|plate:350|katori:150,,,,
+chicken-biryani,chicken biryani,chicken biriyani|biryani,estimate,,300,bowl:250|plate:350|katori:150,175,9,21,6
+mutton-biryani,mutton biryani,mutton biriyani,indb,ASC122,300,bowl:250|plate:350|katori:150,,,,
+egg-biryani,egg biryani,anda biryani,estimate,,300,bowl:250|plate:350|katori:150,165,6.5,22,5.5
+lemon-rice,lemon rice,chitranna|nimbu rice,indb,ASC124,200,katori:150|bowl:250|plate:300,,,,
+curd-rice,curd rice,dahi chawal|thayir sadam|dahi bhat,indb,ASC126,200,katori:150|bowl:250|plate:300,,,,
+tamarind-rice,tamarind rice,puliyogare|pulihora|puliyodharai,estimate,,200,katori:150|bowl:250|plate:300,190,3.5,31,6
+fried-rice,veg fried rice,fried rice|chinese fried rice,indb,ASC129,250,bowl:250|plate:300|katori:150,,,,
+egg-fried-rice,egg fried rice,,estimate,,250,bowl:250|plate:300|katori:150,170,6,23,6
+chicken-fried-rice,chicken fried rice,,estimate,,250,bowl:250|plate:300|katori:150,170,9,22,5
+khichdi,khichdi,khichri|khichadi|vegetable khichdi|dal khichdi|pongal khichdi,indb,ASC487,250,katori:150|bowl:250|plate:300,,,,
+ven-pongal,ven pongal,pongal|khara pongal,estimate,,200,katori:150|bowl:250|plate:300,150,4,20,6
+sabudana-khichdi,sabudana khichdi,sago khichdi,indb,OSR099,150,katori:120|bowl:200|plate:200,,,,
+poha,poha,pohe|kanda poha|aval upma|vegetable poha,indb,BFP045,180,katori:100|bowl:180|plate:200,,,,
+upma,upma,uppuma|rava upma|suji upma|sooji upma,indb,BFP039,180,katori:120|bowl:200|plate:200,,,,
+vermicelli-upma,vermicelli upma,semiya upma|seviyan upma,indb,BFP040,180,katori:120|bowl:200|plate:200,,,,
+bread-upma,bread upma,,indb,BFP042,180,katori:120|bowl:200|plate:200,,,,
+daliya,daliya,dalia|broken wheat porridge|sweet daliya,indb,ASC047,200,katori:150|bowl:250,,,,
+oats-porridge,oats porridge,oatmeal|porridge|cooked oats,indb,ASC050,250,bowl:250|katori:150|cup:240,,,,
+cornflakes-milk,cornflakes with milk,cereal with milk,indb,ASC051,250,bowl:250|katori:150,,,,
+idli,idli,idly,indb,ASC144,80,piece:40,,,,
+rava-idli,rava idli,suji idli|semolina idli,indb,BFP579,100,piece:50,,,,
+dosa,dosa,plain dosa|sada dosa|dosai,estimate,,80,piece:80,200,5,32,5.5
+masala-dosa,masala dosa,,indb,ASC146,200,piece:200,,,,
+rava-dosa,rava dosa,suji dosa,indb,ASC147,90,piece:90,,,,
+neer-dosa,neer dosa,,estimate,,50,piece:50,160,3,30,3
+ragi-dosa,ragi dosa,,estimate,,80,piece:80,180,5,30,4.5
+pesarattu,pesarattu,moong dosa|moong dal dosa,indb,OSR103,80,piece:80,,,,
+uttapam,uttapam,uthappam|oothappam,indb,BFP152,100,piece:100,,,,
+appam,appam,,estimate,,70,piece:70,170,3,33,2.5
+puttu,puttu,,indb,OSR105,150,bowl:200|katori:120,,,,
+medu-vada,medu vada,vada|vadai|ulundu vadai|garelu,estimate,,50,piece:50,330,11,35,16
+dal-vada,dal vada,masala vada|paruppu vadai,estimate,,40,piece:40,340,13,33,17
+dhokla,dhokla,khaman|khaman dhokla,indb,BFP440,120,piece:30,,,,
+handvo,handvo,,indb,OSR146,100,piece:100|slice:100,,,,
+besan-chilla,besan chilla,besan cheela|chilla|cheela|besan puda,indb,OSR100,70,piece:70,,,,
+moong-chilla,moong dal chilla,moong chilla|moong cheela,indb,BFP046,150,piece:150,,,,
+paneer-chilla,paneer chilla,paneer cheela,indb,BFP047,160,piece:160,,,,
+dal,dal,daal|mixed dal|dal tadka|dal fry|yellow dal,indb,ASC155,150,katori:150|bowl:250|cup:200,,,,
+moong-dal,moong dal,mung dal|dhuli moong dal,indb,ASC151,150,katori:150|bowl:250|cup:200,,,,
+masoor-dal,masoor dal,red lentil dal,indb,ASC157,150,katori:150|bowl:250|cup:200,,,,
+urad-dal,urad dal,,indb,ASC152,150,katori:150|bowl:250|cup:200,,,,
+chana-dal,chana dal,channa dal|bengal gram dal,indb,OSR142,150,katori:150|bowl:250|cup:200,,,,
+panchmel-dal,panchmel dal,panchratna dal,indb,OSR144,150,katori:150|bowl:250,,,,
+dal-makhani,dal makhani,makhani dal|maa ki dal,indb,OSR139,150,katori:150|bowl:250,,,,
+dal-palak,dal palak,palak dal|spinach dal,indb,BFP172,150,katori:150|bowl:250,,,,
+dal-dhokli,dal dhokli,varan phal,indb,OSR145,250,katori:150|bowl:250,,,,
+sambar,sambar,sambhar,indb,ASC167,150,katori:150|bowl:250|cup:200,,,,
+rasam,rasam,saaru|charu,indb,BFP176,150,katori:150|bowl:250|cup:200,,,,
+kadhi,kadhi,besan kadhi|kadhi pakora,estimate,,150,katori:150|bowl:250,90,3,8,5
+rajma,rajma,rajma curry|kidney bean curry,indb,ASC165,150,katori:150|bowl:250,,,,
+chole,chole,chana masala|chickpea curry|chhole|safed chana,indb,ASC162,150,katori:150|bowl:250,,,,
+kala-chana,kala chana curry,kala chana|black chana,indb,ASC161,150,katori:150|bowl:250,,,,
+lobia,lobia,lobia curry|chawli|black eyed pea curry,indb,ASC163,150,katori:150|bowl:250,,,,
+soya-curry,soya chunk curry,soyabean curry|soya curry,indb,ASC164,150,katori:150|bowl:250,,,,
+chole-boiled,boiled chickpeas,boiled chana|boiled chole|boiled kabuli chana,usda,173757,100,katori:130|bowl:200|cup:165|handful:30,,,,
+rajma-boiled,boiled rajma,boiled kidney bean,usda,173740,100,katori:130|bowl:200|cup:175,,,,
+moong-boiled,boiled moong,boiled green gram,usda,174257,100,katori:130|bowl:200|cup:200,,,,
+lentils-boiled,boiled lentils,boiled lentil|boiled masoor,usda,172421,100,katori:130|bowl:200|cup:200,,,,
+sprouts,sprouts,moong sprouts|sprouted moong,usda,169957,100,katori:80|bowl:130|cup:105|handful:30,,,,
+sprouts-salad,sprouts salad,sprout chaat|sprouted moong salad,indb,ASC259,150,katori:100|bowl:200,,,,
+soya-chunks,soya chunks,dry soya chunks|nutrela,estimate,,30,katori:50|handful:20,345,52,33,1
+toor-dal-raw,raw toor dal,uncooked toor dal|raw arhar dal,ifct,B021,30,katori:150|tbsp:15,,,,
+moong-dal-raw,raw moong dal,uncooked moong dal,ifct,B010,30,katori:150|tbsp:15,,,,
+masoor-dal-raw,raw masoor dal,uncooked masoor dal,ifct,B013,30,katori:150|tbsp:15,,,,
+chana-raw,raw chana,dry chana|uncooked chana,ifct,B002,30,katori:150|tbsp:15,,,,
+rice-raw,raw rice,uncooked rice|dry rice,ifct,A015,50,cup:185|katori:150|tbsp:15,,,,
+atta,atta,wheat flour|gehun ka atta,ifct,A019,30,cup:120|katori:100|tbsp:8,,,,
+maida,maida,refined flour|all purpose flour,ifct,A018,30,cup:125|katori:100|tbsp:8,,,,
+besan,besan,gram flour|chickpea flour,usda,174288,30,cup:90|katori:80|tbsp:7,,,,
+suji,suji,sooji|rava|semolina,ifct,A022,30,cup:165|katori:130|tbsp:10,,,,
+bajra,bajra flour,bajra|bajra atta|pearl millet,ifct,A003,30,cup:120|katori:100|tbsp:8,,,,
+jowar,jowar flour,jowar|jowar atta|sorghum,ifct,A005,30,cup:120|katori:100|tbsp:8,,,,
+ragi,ragi flour,ragi|nachni|finger millet,ifct,A010,30,cup:120|katori:100|tbsp:8,,,,
+poha-raw,raw poha,dry poha|rice flakes,ifct,A011,50,cup:70|katori:60,,,,
+murmura,murmura,puffed rice|kurmura|pori,ifct,A012,20,cup:15|katori:15|bowl:25|handful:5,,,,
+quinoa,quinoa,cooked quinoa,usda,168917,150,katori:130|bowl:200|cup:185,,,,
+oats,oats,rolled oats|dry oats|raw oats,usda,169705,40,cup:80|bowl:40|katori:30|tbsp:6|scoop:40|handful:20,,,,
+muesli,muesli,,estimate,,40,cup:85|bowl:50|katori:50|tbsp:7,370,10,66,7
+granola,granola,,usda,171646,40,cup:120|bowl:60|katori:60|tbsp:8,,,,
+cornflakes,cornflakes,corn flakes,usda,174648,30,cup:28|bowl:30|katori:25,,,,
+aloo-gobi,aloo gobi,aloo gobhi|gobi aloo|gobi sabzi,indb,ASC171,150,katori:150|bowl:250,,,,
+aloo-matar,aloo matar,aloo mutter,indb,ASC190,150,katori:150|bowl:250,,,,
+aloo-sabzi,aloo sabzi,potato curry|aloo ki sabzi|batata bhaji,indb,BFP239,150,katori:150|bowl:250,,,,
+jeera-aloo,jeera aloo,dry aloo|sookhe aloo|aloo fry,indb,ASC178,120,katori:120|bowl:200,,,,
+aloo-methi,aloo methi,,indb,ASC175,150,katori:150|bowl:250,,,,
+aloo-palak,aloo palak,palak aloo,indb,BFP257,150,katori:150|bowl:250,,,,
+aloo-shimla,aloo capsicum,shimla mirch aloo|capsicum sabzi|shimla mirch sabzi,indb,ASC172,150,katori:150|bowl:250,,,,
+bhindi,bhindi sabzi,bhindi|okra sabzi|bhindi fry|vendakkai poriyal,indb,BFP269,120,katori:120|bowl:200,,,,
+baingan-bharta,baingan bharta,baingan bhartha|vangyache bharit|brinjal bharta,indb,ASC177,150,katori:150|bowl:250,,,,
+cabbage-sabzi,cabbage sabzi,patta gobhi sabzi|cabbage matar,indb,ASC173,120,katori:120|bowl:200,,,,
+beans-poriyal,beans poriyal,beans thoran|beans sabzi,indb,ASC179,120,katori:120|bowl:200,,,,
+gajar-methi,gajar methi,,indb,ASC174,120,katori:120|bowl:200,,,,
+matar-sabzi,matar sabzi,peas curry,indb,ASC193,150,katori:150|bowl:250,,,,
+mushroom-matar,mushroom matar,matar mushroom|mushroom curry,indb,BFP205,150,katori:150|bowl:250,,,,
+sarson-saag,sarson ka saag,saag|sarson saag,indb,ASC217,150,katori:150|bowl:250,,,,
+avial,avial,aviyal,indb,ASC219,150,katori:150|bowl:250,,,,
+arbi-sabzi,arbi sabzi,arbi|colocasia fry,indb,BFP263,120,katori:120|bowl:200,,,,
+karela-sabzi,karela sabzi,karela|bitter gourd sabzi|bharwa karela,indb,BFP273,100,katori:100|bowl:200,,,,
+lauki-sabzi,lauki sabzi,lauki|ghiya sabzi|dudhi sabzi,estimate,,150,katori:150|bowl:250,60,1.2,5,4
+tinda-sabzi,tinda sabzi,tinda|turai sabzi|ridge gourd sabzi,estimate,,150,katori:150|bowl:250,65,1.4,5,4.5
+pumpkin-sabzi,pumpkin sabzi,kaddu sabzi|bhopla bhaji,estimate,,150,katori:150|bowl:250,75,1.2,9,4
+mix-veg,mix veg,mixed vegetable curry|sabzi|sabji|veg curry,estimate,,150,katori:150|bowl:250,90,2.5,9,5
+veg-kofta,veg kofta curry,malai kofta|kofta,estimate,,200,katori:150|bowl:250,160,4,11,11
+dum-aloo,dum aloo,,estimate,,150,katori:150|bowl:250,130,2,14,7.5
+pav-bhaji-gravy,pav bhaji gravy,bhaji only,indb,OSR112,200,katori:150|bowl:250|plate:250,,,,
+paneer,paneer,raw paneer|cottage cheese cube,ifct,L003,100,katori:100|cup:150|slice:20,,,,
+paneer-curry,paneer curry,paneer sabzi,indb,ASC195,150,katori:150|bowl:250,,,,
+palak-paneer,palak paneer,saag paneer|spinach paneer,indb,ASC215,150,katori:150|bowl:250,,,,
+matar-paneer,matar paneer,mutter paneer,indb,ASC191,150,katori:150|bowl:250,,,,
+shahi-paneer,shahi paneer,,indb,ASC221,150,katori:150|bowl:250,,,,
+kadai-paneer,kadai paneer,kadhai paneer|karahi paneer,indb,ASC226,150,katori:150|bowl:250,,,,
+paneer-butter-masala,paneer butter masala,paneer makhani,indb,ASC222,150,katori:150|bowl:250,,,,
+methi-malai-paneer,methi malai paneer,,indb,ASC223,150,katori:150|bowl:250,,,,
+chilli-paneer,chilli paneer,chili paneer,estimate,,150,katori:150|bowl:250|plate:200,220,10,9,16
+paneer-bhurji,paneer bhurji,scrambled paneer,estimate,,120,katori:120|bowl:200,220,13,6,16
+paneer-tikka,paneer tikka,,estimate,,150,piece:30|plate:180,230,14,7,16
+tofu,tofu,soya paneer|bean curd,usda,172475,100,katori:100|cup:150|slice:30,,,,
+boiled-egg,boiled egg,egg|anda|whole egg|hard boiled egg,ifct,M004,50,piece:50,,,,
+egg-white,egg white,boiled egg white,ifct,M005,33,piece:33,,,,
+egg-yolk,egg yolk,,ifct,M006,17,piece:17,,,,
+omelette,omelette,omelet|egg omelette|amlet,ifct,M007,60,piece:60,,,,
+fried-egg,fried egg,sunny side up,usda,173423,50,piece:50,,,,
+poached-egg,poached egg,,usda,172186,50,piece:50,,,,
+egg-bhurji,egg bhurji,anda bhurji|scrambled egg,indb,ASC059,100,katori:120|bowl:200|plate:150,,,,
+egg-curry,egg curry,anda curry,indb,BFP240,200,katori:150|bowl:250,,,,
+chicken-breast,chicken breast,chicken|grilled chicken|boiled chicken|roast chicken breast,usda,171477,100,piece:150|katori:120|cup:140,,,,
+chicken-thigh,chicken thigh,,usda,172388,100,piece:60,,,,
+chicken-leg,chicken leg,chicken leg piece|chicken drumstick,usda,173612,80,piece:80,,,,
+chicken-wing,chicken wing,,usda,173630,35,piece:35,,,,
+chicken-curry,chicken curry,chicken gravy|chicken masala|murgh curry,indb,ASC240,200,katori:150|bowl:250,,,,
+butter-chicken,butter chicken,murgh makhani,indb,ASC242,200,katori:150|bowl:250,,,,
+chicken-korma,chicken korma,,indb,BFP222,200,katori:150|bowl:250,,,,
+tandoori-chicken,tandoori chicken,,indb,ASC241,150,piece:120|plate:250,,,,
+chicken-tikka,chicken tikka,chicken kebab,estimate,,150,piece:30|plate:180,180,25,4,7
+chilli-chicken,chilli chicken,chili chicken,indb,ASC244,150,katori:150|bowl:250|plate:200,,,,
+chicken-manchurian,chicken manchurian,,indb,OSR065,150,katori:150|bowl:250|plate:200,,,,
+fried-chicken,fried chicken,chicken fry|kfc chicken,estimate,,100,piece:100,260,22,10,15
+chicken-65,chicken 65,,estimate,,150,plate:200|katori:120,250,20,9,15
+seekh-kebab,seekh kebab,mutton seekh kebab|sheekh kabab,indb,BFP199,100,piece:50,,,,
+mutton-curry,mutton curry,mutton|mutton gravy|goat curry|rogan josh,indb,ASC227,200,katori:150|bowl:250,,,,
+mutton-korma,mutton korma,,indb,BFP194,200,katori:150|bowl:250,,,,
+mutton-cooked,roast mutton,boiled mutton|goat meat,usda,175304,100,piece:30|katori:120,,,,
+keema-matar,keema matar,keema|kheema|mince curry,indb,ASC229,150,katori:150|bowl:250,,,,
+fish-curry,fish curry,fish|machli curry|meen curry,indb,ASC246,200,katori:150|bowl:250,,,,
+bengali-fish-curry,bengali fish curry,macher jhol,indb,BFP223,200,katori:150|bowl:250,,,,
+fish-fry,fish fry,fried fish|tawa fish|meen fry,estimate,,100,piece:80,220,19,6,13
+fish-tikka,fish tikka,,indb,ASC251,150,piece:35|plate:180,,,,
+prawn-curry,prawn curry,jhinga curry|shrimp curry|chemmeen curry,indb,BFP230,150,katori:150|bowl:250,,,,
+prawns,prawns,boiled prawn|shrimp|jhinga,usda,175180,100,piece:10|katori:120,,,,
+tuna,tuna,canned tuna,usda,171986,100,katori:120|tbsp:15,,,,
+salmon,salmon,grilled salmon,usda,171998,120,piece:120,,,,
+rohu-raw,raw rohu,,ifct,S006,100,piece:80,,,,
+pomfret-raw,raw pomfret,,ifct,P057,100,piece:150,,,,
+surmai-raw,raw surmai,,ifct,P087,100,piece:80,,,,
+chicken-sausage,chicken sausage,sausage,usda,171624,50,piece:45,,,,
+milk,milk,cow milk|doodh|full cream cow milk,ifct,L002,250,glass:250|cup:200|katori:150|bowl:250|tbsp:15,,,,
+buffalo-milk,buffalo milk,bhains ka doodh,ifct,L001,250,glass:250|cup:200|katori:150|tbsp:15,,,,
+toned-milk,toned milk,,estimate,,250,glass:250|cup:200|katori:150|tbsp:15,59,3.2,4.8,3
+full-cream-milk,full cream milk,full fat milk,estimate,,250,glass:250|cup:200|katori:150|tbsp:15,87,3.2,5,6
+skim-milk,skim milk,skimmed milk|double toned milk,usda,171269,250,glass:250|cup:200|katori:150|tbsp:15,,,,
+soy-milk,soy milk,soya milk|soymilk,usda,172446,250,glass:250|cup:200,,,,
+almond-milk,almond milk,,usda,168751,250,glass:250|cup:200,,,,
+curd,curd,dahi|yogurt|yoghurt|thayir|plain curd,usda,171284,150,katori:150|bowl:250|cup:200|tbsp:15|spoon:15,,,,
+greek-yogurt,greek yogurt,greek yoghurt|hung curd,usda,170894,100,katori:150|cup:200|tbsp:15,,,,
+buttermilk,buttermilk,chaas|chhaas|mattha|moru,estimate,,250,glass:250|cup:200|katori:150,30,1.7,2.5,1.4
+salted-lassi,salted lassi,namkeen lassi,indb,ASC022,250,glass:250|cup:200,,,,
+sweet-lassi,sweet lassi,lassi|meethi lassi,estimate,,250,glass:250|cup:200,90,2.8,13,2.8
+raita,raita,cucumber raita|kheera raita,indb,ASC273,100,katori:150|bowl:250|tbsp:15,,,,
+boondi-raita,boondi raita,,estimate,,100,katori:150|bowl:250,110,4,11,5.5
+onion-raita,onion raita,,indb,OSR090,100,katori:150|bowl:250,,,,
+khoya,khoya,khoa|mawa,ifct,L004,30,katori:100|tbsp:15,,,,
+cheese-slice,cheese slice,processed cheese|cheese,usda,170853,20,slice:20|piece:20,,,,
+cheddar,cheddar cheese,,usda,173414,30,slice:20|tbsp:8,,,,
+mozzarella,mozzarella,mozzarella cheese,usda,170845,30,slice:20|tbsp:8|handful:30,,,,
+cream,fresh cream,cream|malai,usda,170857,15,tbsp:15|tsp:5|spoon:10,,,,
+condensed-milk,condensed milk,milkmaid,usda,171275,20,tbsp:20|tsp:7,,,,
+ghee,ghee,desi ghee|clarified butter,usda,173412,5,tsp:5|tbsp:14|spoon:10,,,,
+butter,butter,makhan,usda,173410,10,tsp:5|tbsp:14|spoon:10|slice:5|piece:10,,,,
+oil,oil,cooking oil|sunflower oil|refined oil|tel,usda,171025,5,tsp:5|tbsp:14|spoon:10,,,,
+mustard-oil,mustard oil,sarson ka tel,usda,172337,5,tsp:5|tbsp:14|spoon:10,,,,
+groundnut-oil,groundnut oil,peanut oil,usda,171410,5,tsp:5|tbsp:14|spoon:10,,,,
+coconut-oil,coconut oil,,usda,171412,5,tsp:5|tbsp:14|spoon:10,,,,
+olive-oil,olive oil,,usda,171413,5,tsp:5|tbsp:14|spoon:10,,,,
+rice-bran-oil,rice bran oil,,usda,171013,5,tsp:5|tbsp:14|spoon:10,,,,
+soybean-oil,soybean oil,soyabean oil,usda,171411,5,tsp:5|tbsp:14|spoon:10,,,,
+mayonnaise,mayonnaise,mayo,usda,171009,15,tbsp:15|tsp:5|spoon:10,,,,
+apple,apple,seb,ifct,E001,150,piece:150|slice:20|bowl:150|cup:125,,,,
+banana,banana,kela,ifct,E012,100,piece:100,,,,
+mango,mango,aam|alphonso,ifct,E039,200,piece:200|slice:40|cup:165|bowl:200|katori:120,,,,
+orange,orange,santra|narangi,ifct,E047,130,piece:130,,,,
+mosambi,mosambi,sweet lime|musambi,ifct,E034,150,piece:150,,,,
+papaya,papaya,papita,ifct,E049,150,bowl:200|katori:120|cup:145|slice:100|plate:250,,,,
+watermelon,watermelon,tarbooz|tarbuj,ifct,E065,200,bowl:200|cup:150|slice:200|plate:300|katori:120,,,,
+muskmelon,muskmelon,kharbuja|cantaloupe,ifct,E045,200,bowl:200|cup:160|slice:100|plate:300,,,,
+guava,guava,amrood|peru,ifct,E028,100,piece:100,,,,
+pomegranate,pomegranate,anar|anaar,ifct,E055,100,piece:180|bowl:170|katori:120|cup:150,,,,
+grape,grape,angoor|green grape,ifct,E026,100,bowl:150|katori:120|cup:150|handful:40|piece:5,,,,
+black-grape,black grape,kala angoor,ifct,E025,100,bowl:150|katori:120|cup:150|handful:40|piece:5,,,,
+pineapple,pineapple,ananas,ifct,E053,150,bowl:200|cup:165|slice:80|katori:120,,,,
+chikoo,chikoo,chiku|sapota|sapodilla,ifct,E060,80,piece:80,,,,
+pear,pear,nashpati,ifct,E051,150,piece:150,,,,
+peach,peach,aadu,ifct,E050,120,piece:120,,,,
+plum,plum,aloo bukhara,ifct,E054,60,piece:60,,,,
+litchi,litchi,lychee|lichi,ifct,E035,100,piece:10|bowl:150|katori:100,,,,
+custard-apple,custard apple,sitaphal|sharifa,ifct,E016,120,piece:120,,,,
+jamun,jamun,black plum|java plum,ifct,E031,80,piece:8|bowl:140|katori:100|handful:40,,,,
+jackfruit,jackfruit,ripe jackfruit|kathal fruit,ifct,E030,100,piece:25|bowl:150|katori:120,,,,
+fig,fig,fresh anjeer,ifct,E020,50,piece:50,,,,
+amla,amla,gooseberry|indian gooseberry,ifct,E021,30,piece:30,,,,
+strawberry,strawberry,strawberries,ifct,E063,100,piece:12|bowl:150|cup:150,,,,
+kiwi,kiwi,kiwi fruit,usda,168153,75,piece:75,,,,
+avocado,avocado,butter fruit,usda,171705,100,piece:150|slice:25,,,,
+fruit-salad,fruit salad,fruit bowl|fruit chaat,indb,ASC265,200,bowl:200|katori:150|cup:200|plate:250,,,,
+date,date,khajur|khajoor,ifct,E018,24,piece:8,,,,
+raisin,raisin,kishmish,ifct,E058,15,tbsp:10|handful:30|piece:0.5,,,,
+dried-fig,dried fig,anjeer,usda,174665,20,piece:10,,,,
+dried-apricot,dried apricot,khubani,ifct,E005,20,piece:7,,,,
+almond,almond,badam,ifct,H001,15,piece:1.2|handful:30|tbsp:9|katori:90,,,,
+cashew,cashew,kaju|cashew nut,ifct,H005,15,piece:1.5|handful:30|tbsp:9|katori:90,,,,
+walnut,walnut,akhrot,ifct,H021,15,piece:4|handful:25|tbsp:8,,,,
+pistachio,pistachio,pista,ifct,H018,15,piece:0.7|handful:30|tbsp:8,,,,
+peanut,peanut,groundnut|moongphali|mungfali|shengdana,ifct,H012,30,handful:30|katori:90|tbsp:10|piece:0.7,,,,
+roasted-peanut,roasted peanut,roasted groundnut,usda,173806,30,handful:30|katori:90|tbsp:10|piece:0.7,,,,
+roasted-chana,roasted chana,bhuna chana|futana,estimate,,30,handful:30|katori:80|tbsp:10,370,22,58,5.5
+makhana,makhana,fox nut|phool makhana|lotus seed,estimate,,20,bowl:30|katori:20|cup:15|handful:8,350,9.7,76,0.5
+fresh-coconut,fresh coconut,coconut|nariyal|grated coconut,ifct,H007,30,piece:40|tbsp:6|katori:70|cup:80,,,,
+dry-coconut,dry coconut,copra|sukha nariyal,ifct,H006,15,piece:15|tbsp:5,,,,
+chia-seed,chia seed,chia,usda,170554,10,tbsp:12|tsp:4|spoon:10,,,,
+flaxseed,flaxseed,flax seed|alsi,ifct,H014,10,tbsp:10|tsp:3|spoon:10,,,,
+pumpkin-seed,pumpkin seed,kaddu ke beej,usda,170556,10,tbsp:9|tsp:3|handful:30,,,,
+sunflower-seed,sunflower seed,,ifct,H020,10,tbsp:9|tsp:3|handful:30,,,,
+sesame-seed,sesame seed,til,ifct,H011,10,tbsp:9|tsp:3,,,,
+trail-mix,mixed nuts,dry fruit|trail mix,estimate,,30,handful:30|katori:90|tbsp:10,580,17,24,48
+peanut-butter,peanut butter,,usda,174266,16,tbsp:16|tsp:6|spoon:16|scoop:32,,,,
+whey,whey protein,whey|protein powder|protein shake powder|protein scoop,usda,173180,30,scoop:30|tbsp:8,,,,
+protein-bar,protein bar,,estimate,,60,piece:60,370,28,40,12
+onion,onion,pyaz|pyaaz|kanda,ifct,G017,50,piece:100|slice:10|katori:80,,,,
+tomato,tomato,tamatar,ifct,D076,80,piece:80|slice:15|katori:100,,,,
+cucumber,cucumber,kheera|kakdi,ifct,D043,100,piece:200|slice:10|bowl:150|katori:100,,,,
+carrot,carrot,gajar,ifct,F002,80,piece:80|katori:80|bowl:130,,,,
+beetroot,beetroot,chukandar|beet,ifct,F001,80,piece:120|slice:15|katori:90,,,,
+radish,radish,mooli|muli,ifct,F010,80,piece:150|slice:10|katori:90,,,,
+cabbage,raw cabbage,patta gobhi,ifct,C015,80,katori:60|bowl:100|cup:90,,,,
+lettuce,lettuce,salad leaves,ifct,C025,50,bowl:60|cup:50|piece:10,,,,
+spinach,spinach,palak,ifct,C033,80,katori:60|bowl:100|cup:30|handful:30,,,,
+cauliflower,raw cauliflower,phool gobhi,ifct,D036,80,katori:80|cup:100|bowl:150,,,,
+capsicum,capsicum,shimla mirch|bell pepper,ifct,D033,80,piece:100|katori:80,,,,
+broccoli,broccoli,,usda,169967,100,katori:100|cup:155|bowl:180,,,,
+mushroom,mushroom,button mushroom,ifct,J001,80,piece:15|katori:70|cup:70|bowl:120,,,,
+green-peas,green peas,matar|hara matar|peas,ifct,D061,80,katori:100|cup:150|bowl:180|tbsp:10,,,,
+boiled-potato,boiled potato,potato|aloo|batata,usda,170438,100,piece:100|katori:120|bowl:200,,,,
+sweet-potato,sweet potato,shakarkandi|shakarkand|boiled sweet potato,usda,168484,130,piece:130|katori:120,,,,
+sweet-corn,sweet corn,boiled corn|corn|bhutta|makka,usda,169999,100,piece:100|katori:100|cup:150|bowl:180,,,,
+green-salad,green salad,salad|kachumber,estimate,,100,bowl:150|katori:100|plate:150|cup:100,25,1.1,5,0.2
+olive,olive,,usda,169094,20,piece:4|tbsp:9,,,,
+samosa,samosa,aloo samosa,estimate,,80,piece:80,300,5,32,17
+kachori,kachori,,estimate,,60,piece:60,400,8,42,22
+pakora,pakora,pakoda|bhajiya|bhaji pakora|onion pakora|pyaz pakora,estimate,,80,piece:20|plate:120|katori:60,310,7,28,19
+paneer-pakora,paneer pakora,paneer pakoda,estimate,,100,piece:35|plate:150,320,12,18,22
+bread-pakora,bread pakora,bread pakoda,estimate,,80,piece:80,290,7,30,16
+aloo-bonda,batata vada,aloo bonda|aloo vada,estimate,,70,piece:70,260,5,30,13
+vada-pav,vada pav,wada pav,estimate,,150,piece:150,280,7,39,11
+pav-bhaji,pav bhaji,,estimate,,350,plate:350,150,4,19,6.5
+misal-pav,misal pav,misal,estimate,,350,plate:350|bowl:250,150,5.5,18,6
+pani-puri,pani puri,golgappa|gol gappa|puchka,estimate,,150,piece:25|plate:150,180,4,28,6
+bhel-puri,bhel puri,bhel|bhelpuri,estimate,,150,plate:150|bowl:150|katori:100,200,5,32,6
+sev-puri,sev puri,,estimate,,150,piece:25|plate:150,240,5,30,11
+dahi-vada,dahi vada,dahi bhalla|thayir vadai,estimate,,200,piece:100|plate:200|bowl:200,160,5.5,18,7
+aloo-tikki,aloo tikki,tikki,estimate,,75,piece:75,220,4,28,10
+chaat,chaat,papdi chaat,estimate,,150,plate:180|bowl:150,200,5,27,8
+cutlet,veg cutlet,cutlet|vegetable cutlet,estimate,,60,piece:60,230,5,26,12
+spring-roll,spring roll,,estimate,,60,piece:60,250,5,28,13
+momos,veg momo,momo|momos|dumpling,estimate,,150,piece:25|plate:200,170,5,29,3.5
+chicken-momos,chicken momo,,estimate,,150,piece:25|plate:200,200,11,24,6.5
+chowmein,veg chowmein,chowmein|noodles|veg noodles|hakka noodles,indb,ASC134,250,plate:300|bowl:250|katori:150,,,,
+chicken-chowmein,chicken chowmein,chicken noodles,indb,ASC135,250,plate:300|bowl:250,,,,
+veg-manchurian,veg manchurian,gobi manchurian|manchurian,estimate,,150,katori:150|bowl:200|plate:200,180,3,18,11
+maggi,maggi,instant noodles|maggi noodles,estimate,,200,bowl:200|plate:200,150,3.5,21,6
+pasta,boiled pasta,cooked pasta|boiled spaghetti|macaroni,usda,168928,150,bowl:200|plate:250|cup:140|katori:100,,,,
+pasta-sauce,pasta,red sauce pasta|white sauce pasta|spaghetti,estimate,,250,bowl:250|plate:300|cup:200,150,4.5,20,5.5
+pizza,pizza,cheese pizza|pizza slice,usda,170317,200,slice:100|piece:100,,,,
+burger,veg burger,burger|aloo tikki burger,estimate,,170,piece:170,250,7,34,10
+chicken-burger,chicken burger,,estimate,,180,piece:180,250,13,26,11
+french-fries,french fries,fries|finger chips,usda,170698,100,plate:150|handful:40,,,,
+veg-sandwich,veg sandwich,sandwich|vegetable sandwich,estimate,,150,piece:150|slice:75,200,5.5,28,7.5
+cheese-sandwich,grilled cheese sandwich,cheese sandwich,estimate,,150,piece:150,290,11,28,15
+chicken-sandwich,chicken sandwich,,indb,ASC028,150,piece:150,,,,
+paneer-roll,paneer roll,paneer kathi roll|paneer frankie,indb,ASC149,150,piece:150,,,,
+chicken-roll,chicken roll,kathi roll|chicken frankie|egg chicken roll,estimate,,180,piece:180,240,11,24,11
+shawarma,chicken shawarma,shawarma,estimate,,200,piece:200,230,13,22,10
+hummus,hummus,,usda,174289,30,tbsp:15|katori:100,,,,
+popcorn,popcorn,,usda,167959,20,bowl:20|cup:8|katori:10,,,,
+potato-chips,potato chips,chips|wafer|crisps,usda,169677,30,handful:20|bowl:40|piece:2,,,,
+banana-chips,banana chips,kele chips,estimate,,30,handful:25|bowl:50,520,2.5,58,31
+namkeen,namkeen,mixture|chivda|chiwda|farsan,estimate,,30,katori:50|handful:30|bowl:80|tbsp:8,540,12,45,34
+bhujia,aloo bhujia,bhujia|sev|bikaneri bhujia,estimate,,30,katori:50|handful:25|tbsp:8,580,11,43,40
+mathri,mathri,mathi,estimate,,30,piece:20,500,9,52,28
+marie-biscuit,biscuit,marie biscuit|marie|tea biscuit,estimate,,20,piece:5,440,8,76,12
+parle-g,parle g,glucose biscuit|parle-g biscuit,estimate,,20,piece:5,450,7,77,13
+digestive,digestive biscuit,digestive,estimate,,30,piece:15,470,7,66,20
+cookie,butter cookie,cookie|good day biscuit,usda,172819,20,piece:10,,,,
+rusk,rusk,toast biscuit,estimate,,20,piece:10,410,11,75,7
+cake,cake,plain cake|tea cake,usda,172704,60,slice:60|piece:60,,,,
+chocolate-cake,chocolate cake,,indb,ASC420,80,slice:80|piece:80,,,,
+doughnut,doughnut,donut,usda,172758,60,piece:60,,,,
+milk-chocolate,milk chocolate,chocolate|dairy milk,usda,167587,25,piece:5,,,,
+dark-chocolate,dark chocolate,,usda,170273,20,piece:5,,,,
+ice-cream,ice cream,vanilla ice cream,usda,167575,70,scoop:70|cup:130|katori:100|bowl:150,,,,
+kulfi,kulfi,,estimate,,60,piece:60,220,5,24,12
+gulab-jamun,gulab jamun,gulab jamoon,estimate,,40,piece:40,320,5,48,12
+rasgulla,rasgulla,rosogolla|rasagola,estimate,,50,piece:50,190,4,38,2.5
+rasmalai,rasmalai,ras malai,estimate,,75,piece:75,210,6,26,9
+jalebi,jalebi,jilebi,estimate,,50,piece:25|plate:100,370,3,62,13
+kaju-katli,kaju katli,kaju barfi|kaju burfi,indb,ASC339,20,piece:15,,,,
+burfi,barfi,burfi|milk barfi,indb,ASC335,40,piece:40,,,,
+coconut-barfi,coconut barfi,nariyal barfi|coconut burfi,indb,ASC336,40,piece:40,,,,
+besan-barfi,besan barfi,besan burfi,indb,ASC340,40,piece:40,,,,
+besan-ladoo,besan ladoo,besan laddu|ladoo|laddu|laddoo,indb,ASC343,40,piece:40,,,,
+til-ladoo,til ladoo,sesame ladoo|tilgul,indb,ASC344,25,piece:25,,,,
+motichoor-ladoo,motichoor ladoo,boondi ladoo|motichur laddu,estimate,,40,piece:40,420,6,55,20
+mysore-pak,mysore pak,,estimate,,40,piece:40,520,5,50,33
+peda,peda,pedha,estimate,,25,piece:25,400,9,55,16
+soan-papdi,soan papdi,son papdi,estimate,,25,piece:25,500,6,60,26
+suji-halwa,suji halwa,sooji halwa|sheera|rava kesari|halwa,indb,ASC293,100,katori:120|bowl:200|spoon:20,,,,
+gajar-halwa,gajar halwa,carrot halwa|gajrela,indb,ASC295,100,katori:120|bowl:200,,,,
+moong-halwa,moong dal halwa,,indb,ASC299,80,katori:120|bowl:200,,,,
+kheer,kheer,rice kheer|payasam|payesh,indb,ASC282,150,katori:150|bowl:250|cup:200,,,,
+seviyan-kheer,seviyan kheer,semiya payasam|vermicelli kheer,indb,ASC285,150,katori:150|bowl:250|cup:200,,,,
+shrikhand,shrikhand,amrakhand,estimate,,100,katori:120|bowl:200|tbsp:20,250,7,38,8
+custard,custard,fruit custard,indb,ASC302,150,katori:150|bowl:250,,,,
+modak,modak,,estimate,,40,piece:40,300,4.5,45,11
+chikki,peanut chikki,chikki|gajak,estimate,,25,piece:25,500,13,55,26
+sugar,sugar,cheeni|chini|shakkar,usda,169655,5,tsp:5|tbsp:12|spoon:10|cup:200,,,,
+jaggery,jaggery,gud|gur|vellam,ifct,I001,10,tsp:7|tbsp:20|piece:10|spoon:10,,,,
+honey,honey,shahad,usda,169640,10,tsp:7|tbsp:21|spoon:10,,,,
+jam,jam,fruit jam,usda,169641,20,tsp:7|tbsp:20|spoon:10,,,,
+ketchup,tomato ketchup,ketchup|tomato sauce,usda,168556,15,tsp:6|tbsp:17|spoon:10,,,,
+soy-sauce,soy sauce,soya sauce,usda,174277,10,tsp:6|tbsp:16,,,,
+coconut-chutney,coconut chutney,nariyal chutney,indb,ASC386,30,tbsp:15|tsp:5|spoon:15|katori:100,,,,
+green-chutney,green chutney,mint chutney|pudina chutney|coriander chutney|chutney,indb,ASC387,15,tbsp:15|tsp:5|spoon:15|katori:100,,,,
+tamarind-chutney,tamarind chutney,imli chutney|meethi chutney|saunth,indb,ASC281,15,tbsp:18|tsp:6|spoon:15,,,,
+pickle,mango pickle,pickle|achar|achaar|aam ka achar,indb,ASC507,10,tsp:7|tbsp:18|spoon:10|piece:10,,,,
+tea,tea,chai|milk tea|garam chai,indb,ASC001,150,cup:150|glass:200,,,,
+black-tea,black tea,green tea|lemon tea,estimate,,200,cup:200|glass:250,1,0,0.2,0
+coffee,coffee,milk coffee|instant coffee|filter coffee|kaapi,estimate,,150,cup:150|glass:200,60,1.8,8,2.2
+black-coffee,black coffee,americano,usda,171890,200,cup:200|glass:250,,,,
+cold-coffee,cold coffee,,indb,BFP013,250,glass:250|cup:200,,,,
+lemonade,nimbu pani,lemonade|lemon water with sugar|shikanji,indb,ASC008,250,glass:250|cup:200,,,,
+jaljeera,jaljeera,jal jeera,indb,BFP024,250,glass:250|cup:200,,,,
+aam-panna,aam panna,panha,indb,ASC005,250,glass:250|cup:200,,,,
+thandai,thandai,,indb,OSR005,250,glass:250|cup:200,,,,
+banana-shake,banana shake,banana milkshake,indb,ASC016,300,glass:300|cup:200,,,,
+mango-shake,mango shake,mango milkshake|aam shake,indb,ASC017,300,glass:300|cup:200,,,,
+coconut-water,coconut water,nariyal pani|tender coconut,ifct,K002,250,glass:250|cup:200|piece:300,,,,
+sugarcane-juice,sugarcane juice,ganne ka ras,ifct,I002,250,glass:250|cup:200,,,,
+orange-juice,orange juice,santra juice,usda,169098,250,glass:250|cup:200,,,,
+apple-juice,apple juice,,usda,173933,250,glass:250|cup:200,,,,
+cola,cola,coke|pepsi|thums up|soft drink|cold drink,usda,174852,300,glass:250|cup:200|piece:330,,,,
+diet-cola,diet cola,diet coke|coke zero,estimate,,300,glass:250|cup:200|piece:330,0,0,0,0
+energy-drink,energy drink,red bull,usda,171935,250,glass:250|piece:250,,,,
+beer,beer,,usda,168746,330,glass:330|piece:330,,,,
+red-wine,red wine,wine,usda,171925,150,glass:150|cup:150,,,,
+whisky,whisky,whiskey|rum|vodka|gin|peg,usda,174815,30,glass:30|cup:30,,,,
+tomato-soup,tomato soup,,estimate,,250,bowl:250|cup:200|katori:150,45,0.9,7,1.5
+sweet-corn-soup,sweet corn soup,corn soup,indb,OSR133,250,bowl:250|cup:200,,,,

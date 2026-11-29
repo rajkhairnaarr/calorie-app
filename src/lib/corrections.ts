@@ -56,7 +56,7 @@ export function parseCorrection(text: string): Correction | null {
   return null
 }
 
-const words = (s: string) => s.split(/[^a-z0-9]+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w))
+export const words = (s: string) => s.split(/[^a-z0-9]+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w))
 
 /** every word of the reference appears in the item name */
 export function sameName(ref: string, name: string): boolean {

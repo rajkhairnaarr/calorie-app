@@ -65,8 +65,11 @@ export function Onboarding({ userId, existing, onDone }: { userId: string; exist
     const today = localDate()
     const profile: Profile = { ...p, name, id: userId, goal_weight_kg: p.goal === 'maintain' ? p.weight_kg : p.goal_weight_kg }
     const sameDay = data.targets.find((r) => r.effective_from === today)
-    await put('profiles', [profile])
-    await put('targets', [{ id: sameDay?.id ?? crypto.randomUUID(), effective_from: today, pattern: p.pattern, high_days: p.high_days, ...computeTargets(profile) }])
+    // both rows land in state at once, so a second tap reuses today's target id
+    await Promise.all([
+      put('profiles', [profile]),
+      put('targets', [{ id: sameDay?.id ?? crypto.randomUUID(), effective_from: today, pattern: p.pattern, high_days: p.high_days, ...computeTargets(profile) }]),
+    ])
     if (!data.weight_logs.length) await put('weight_logs', [{ id: crypto.randomUUID(), local_date: today, kg: p.weight_kg }])
     onDone?.()
   }

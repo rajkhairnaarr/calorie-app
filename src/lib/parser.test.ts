@@ -37,6 +37,8 @@ describe('parseSegment', () => {
     ['no sugar chai', 'no sugar chai', 1, '', null, true],
     ['i had 2 idli for breakfast', 'idli', 2, '', null, false],
     ['200g', '', 200, 'g', 200, false],
+    ['chicken 65', 'chicken 65', 1, '', null, true],
+    ['gram flour', 'gram flour', 1, '', null, true],
   ])('%s', (text, name, qty, unit, grams, guessed) => {
     expect(parseSegment(text)).toMatchObject({ name, qty, unit, grams, guessed })
   })

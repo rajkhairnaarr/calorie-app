@@ -69,11 +69,11 @@ export function parseSegment(segment: string): Parsed {
     // "0.5 a cup" is not a thing, but "1 bowl" after "a" is: "a bowl dal"
     const rest = !unit && name.match(BARE_UNIT)
     if (rest) [unit, name] = [UNITS[rest[1]], rest[2]]
-  } else if ((m = text.match(TRAILING))) {
+  } else if (!/\bchicken 65$/.test(text) && (m = text.match(TRAILING))) { // a dish, not a count
     qty = toNumber(m[2])
     unit = m[3] ? UNITS[m[3]] : ''
     name = m[1]
-  } else if ((m = text.match(BARE_UNIT))) {
+  } else if ((m = text.match(BARE_UNIT)) && !WEIGHT[UNITS[m[1]]]) { // "gram flour" is a food
     unit = UNITS[m[1]]
     name = m[2]
   }
