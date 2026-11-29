@@ -20,6 +20,7 @@ NOT Next.js. Static hosting only.
 - Supabase URL and anon key come from `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.
 - Copy macro values onto log rows so history never changes. Store `local_date` per entry.
 - Follow the design files in `design/` exactly. Tokens live in the Tailwind config.
+- Follow "Hierarchy rules" in SPEC.md. RLS exception: seeded foods (`user_id` null) are read-only to signed-in users.
 - Mobile first at 390px. Tap targets at least 44px.
 - Commit, push and confirm the deploy is green after each phase.
 

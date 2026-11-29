@@ -20,6 +20,18 @@ No AI, no paid APIs.
 ## Design
 Follow `design/` exactly: layout, spacing, colors, type, components. Mobile first at 390px, 44px minimum tap targets.
 
+## Hierarchy rules (research, 2026-11-30)
+From NN/g's visual hierarchy article and Microsoft's HAX guidelines, plus practitioner posts on AI products. The design files win on any conflict.
+- Each screen reads context → one big thing → detail, with one primary action. At most 2 large elements.
+- Three text contrasts only (ink, ink2, ink3). Never colour alone: above plan = hatch + marker + words.
+- Tight spacing inside a group, wider between groups.
+- Show what was understood: name, portion, grams on every parsed row. Unmatched text is shown, never silently dropped.
+- Mark doubt only where it exists ("guessed" on assumed portions or fuzzy matches). No confidence scores.
+- Correct in one tap: edit on the row, Undo on the toast, choice buttons when unsure.
+- Say what the box can do (placeholder examples, hint after a miss) and how targets were computed.
+- Squint test: blur each screen; the headline and primary action must still stand out.
+Sources: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/ · https://www.microsoft.com/en-us/haxtoolkit/library/
+
 ## Deploy
 `.github/workflows/deploy.yml`: on push to main, `npm ci`, `npm test`, `npm run build`, upload `dist`, deploy Pages.
 Permissions: contents read, pages write, id-token write. Supabase values from repo variables.
