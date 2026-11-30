@@ -65,7 +65,7 @@ export function NumberRow({ label, unit, value, min, max, onChange }: { label: s
             setDraft(null)
           }}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() } }}
-          className="w-[4ch] bg-transparent text-right font-serif text-[40px] font-light"
+          className="w-[5ch] bg-transparent text-right font-serif text-[40px] font-light"
         />
         <span className="w-10 text-body text-ink2">{unit}</span>
       </span>

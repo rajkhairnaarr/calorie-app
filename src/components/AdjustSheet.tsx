@@ -53,7 +53,17 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
           {ACTIVITY.map((a) => <option key={a.factor} value={a.factor} className="bg-sheet">{a.label}</option>)}
         </select>
       </label>
+      <div className="flex flex-col gap-2.5">
+        <span className="label">Sex, for the calorie formula</span>
+        <Segmented label="sex" options={['female', 'male'] as const} value={p.sex} onChange={(sex) => set({ sex })} />
+      </div>
       <div className="border-b border-line1">
+        <label className="flex min-h-[68px] items-center justify-between gap-3 border-t border-line1">
+          <span className="text-body text-ink2">Name</span>
+          <input maxLength={40} value={p.name} onChange={(e) => set({ name: e.target.value })} className="min-h-11 min-w-0 flex-1 bg-transparent text-right text-row" />
+        </label>
+        <NumberRow label="Age" unit="years" value={p.age} min={18} max={100} onChange={(age) => set({ age: Math.round(age) })} />
+        <NumberRow label="Height" unit="cm" value={p.height_cm} min={120} max={230} onChange={(height_cm) => set({ height_cm })} />
         <NumberRow label="Weight now" unit="kg" value={p.weight_kg} min={30} max={250} onChange={(weight_kg) => set({ weight_kg })} />
         {p.goal !== 'maintain' && <NumberRow label="Goal weight" unit="kg" value={p.goal_weight_kg} min={30} max={250} onChange={(goal_weight_kg) => set({ goal_weight_kg })} />}
       </div>
@@ -74,7 +84,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
           </>
         )}
       </div>
-      <button type="button" disabled={!!problem} className="btn-primary"
+      <button type="button" disabled={!!problem || !p.name.trim()} className="btn-primary"
         onClick={async () => {
           await save(p)
           // a changed weight counts as today's weigh-in
