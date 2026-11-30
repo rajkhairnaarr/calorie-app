@@ -19,6 +19,15 @@
 }
 
 @layer components {
+  /* dot grid and a low glow behind the day's number; takes its colour from `text-*` */
+  .dusk-texture {
+    position: absolute; z-index: -1; inset: -8px -24px 0; pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 50% 38%, color-mix(in srgb, currentColor 14%, transparent), transparent 70%),
+      radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 14px 14px;
+    -webkit-mask-image: linear-gradient(black 35%, transparent 80%);
+    mask-image: linear-gradient(black 35%, transparent 80%);
+  }
   /* keeps the drawn size, gives a 44px touch area (the element must be positioned) */
   .hit { position: relative; }
   .hit::after {

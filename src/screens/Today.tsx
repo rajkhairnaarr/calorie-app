@@ -1,6 +1,7 @@
 import { Apple, ArrowUp, ChevronDown, Moon, Sun, Sunrise } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Calendar } from '../components/log/Calendar'
+import { DayGauge } from '../components/DayGauge'
 import { ItemSheet } from '../components/log/ItemSheet'
 import { showToast } from '../components/Toast'
 import { useData } from '../data/context'
@@ -76,6 +77,11 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
   const latest = dayItems.length ? entryOf.get(dayItems[dayItems.length - 1].entry_id)!.meal : undefined
   const left = plan ? plan.macros.kcal - Math.round(eaten.kcal) : null
   const hero = useChangeFade<HTMLSpanElement>(left)
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 15_000)
+    return () => clearInterval(t)
+  }, [])
   const recent = recentFor(mealFor(), today, data.log_entries, data.log_items)
 
   const mark = (ids: string[]) => setChanged((s) => new Set([...s, ...ids]))
@@ -223,7 +229,10 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
         <button type="button" className="hit flex h-11 items-center gap-1.5 text-row font-medium" onClick={() => setCalendar(true)}>
           {isToday ? 'Today' : weekdayName}<ChevronDown size={16} aria-hidden />
         </button>
-        <span className="label">{dateLabel}</span>
+        <span className="label flex items-center gap-2">
+          {isToday && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime motion-safe:animate-pulse" />}
+          {dateLabel}{isToday && ` · ${clock(now.toISOString())}`}
+        </span>
       </div>
 
       <div
@@ -295,26 +304,24 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
         ) : (
           <>
             {plan && left !== null && (
-              <section aria-label="today so far" className="flex flex-col gap-4.5 pb-5 pt-3">
-                <h1 className="flex flex-col gap-2">
-                  <span ref={hero} className={`font-serif text-hero ${over ? 'text-amber' : ''}`}>{fmt(Math.abs(left))}</span>
-                  <span className="text-item text-ink2">
-                    kcal {over ? 'above plan,' : 'left of'} {fmt(plan.macros.kcal)}{plan.type !== 'steady' && ` · ${DAY_LABEL[plan.type]}`}
-                  </span>
-                </h1>
-                <div aria-hidden className="relative flex h-1.5 gap-[3px] overflow-hidden rounded-[3px]">
-                  {eatenMeals.map((m, i) => (
-                    <span key={m} className={`animate-grow ${i % 2 ? 'bg-lime/60' : 'bg-lime'}`} style={{ flex: sumMacros(rows[m]).kcal }} />
-                  ))}
-                  <span className="bg-track" style={{ flex: Math.max(0, left) }} />
-                  {over && <span className="absolute inset-y-0 right-0 border-l-2 border-ink bg-hatch" style={{ width: `${(-left / eaten.kcal) * 100}%` }} />}
-                </div>
-                {over && <p className="text-small text-ink2">One day barely moves your trend. Tomorrow’s plan stays the same.</p>}
-                <dl className="grid grid-cols-3 gap-4">
+              <section aria-label="today so far" className="relative isolate flex flex-col gap-4.5 pb-5 pt-3">
+                <div aria-hidden className={`dusk-texture ${over ? 'text-amber' : 'text-lime'}`} />
+                <DayGauge mealKcal={eatenMeals.map((m) => sumMacros(rows[m]).kcal)} plan={plan.macros.kcal}>
+                  <h1 className="flex flex-col items-center gap-1.25">
+                    <span ref={hero} className={`font-serif text-[88px] font-light leading-[0.85] tracking-[-0.05em] ${over ? 'text-amber' : ''}`}>{fmt(Math.abs(left))}</span>
+                    <span className="text-body text-ink2">kcal {over ? 'above plan,' : 'left of'} {fmt(plan.macros.kcal)}</span>
+                  </h1>
+                </DayGauge>
+                {plan.type !== 'steady' && <p className="label text-center">{DAY_LABEL[plan.type]}</p>}
+                {over && <p className="text-center text-small text-ink2">One day barely moves your trend. Tomorrow’s plan stays the same.</p>}
+                <dl className="grid grid-cols-3 gap-2">
                   {(['protein', 'carbs', 'fat'] as const).map((k) => (
-                    <div key={k} className="flex flex-col gap-1.25">
+                    <div key={k} className="flex flex-col gap-2 rounded-card border border-line1 bg-card px-3 py-2.5">
                       <dt className="label">{k}</dt>
                       <dd className="whitespace-nowrap text-body">{fmt(eaten[k])}<span className="text-ink3"> / {plan.macros[k]} g</span></dd>
+                      <dd aria-hidden className="h-[3px] overflow-hidden rounded-sm bg-track">
+                        <span className={`block h-full origin-left transition-transform duration-300 ease-out-strong ${Math.round(eaten[k]) > plan.macros[k] ? 'bg-hatch' : 'bg-lime'}`} style={{ transform: `scaleX(${Math.min(1, eaten[k] / (plan.macros[k] || 1))})` }} />
+                      </dd>
                     </div>
                   ))}
                 </dl>
