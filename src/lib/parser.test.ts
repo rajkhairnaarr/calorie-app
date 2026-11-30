@@ -72,3 +72,8 @@ describe('number formats', () => {
     expect(parseText(text)).toMatchObject([{ qty, unit, name }])
   })
 })
+
+it('keeps a comma without a space as two foods', () => {
+  expect(parseText('roti 2,150g paneer')).toMatchObject([{ name: 'roti', qty: 2 }, { name: 'paneer', grams: 150 }])
+  expect(parseText('2 roti, 1,000 ml milk')).toMatchObject([{ name: 'roti', qty: 2 }, { name: 'milk', grams: 1000 }])
+})

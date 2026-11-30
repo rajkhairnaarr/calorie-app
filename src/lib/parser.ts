@@ -45,7 +45,7 @@ export function normalise(text: string): string {
     })
     .replace(/×/g, 'x')
     // "1,000" is one number, not two foods
-    .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+    .replace(/(?<=(?:^|[,+&;] ?)\d{1,3}),(?=\d{3}(?!\d))/g, '')
     .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)(?= and (?:a )?half\b)/g, (w) => WORDS[w])
     .replace(/\b(\d+) (\d)\/([234])\b/g, (_, n: string, a: string, b: string) => `${+n + +a / +b}`)
     .replace(/(\d+) and (?:a )?half\b/g, (_, n: string) => `${n}.5`)
