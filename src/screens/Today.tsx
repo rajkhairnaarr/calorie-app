@@ -12,6 +12,7 @@ import { parseText } from '../lib/parser'
 import { DAY_LABEL, planFor } from '../lib/targets'
 import { dayTotals, NO_MACROS, sumMacros } from '../lib/totals'
 import type { Food, FoodAlias, LogItem, Meal } from '../lib/types'
+import { useChangeFade } from '../lib/useChangeFade'
 import { useLogger } from '../lib/useLogger'
 import { useToday } from '../lib/useToday'
 
@@ -74,6 +75,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
   const upNext = isToday ? MEALS.slice(MEALS.indexOf(mealFor())).find((m) => !rows[m].length) : undefined
   const latest = dayItems.length ? entryOf.get(dayItems[dayItems.length - 1].entry_id)!.meal : undefined
   const left = plan ? plan.macros.kcal - Math.round(eaten.kcal) : null
+  const hero = useChangeFade<HTMLSpanElement>(left)
   const recent = recentFor(mealFor(), today, data.log_entries, data.log_items)
 
   const mark = (ids: string[]) => setChanged((s) => new Set([...s, ...ids]))
@@ -295,7 +297,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
             {plan && left !== null && (
               <section aria-label="today so far" className="flex flex-col gap-4.5 pb-5 pt-3">
                 <h1 className="flex flex-col gap-2">
-                  <span className={`font-serif text-hero ${over ? 'text-amber' : ''}`}>{fmt(Math.abs(left))}</span>
+                  <span ref={hero} className={`font-serif text-hero ${over ? 'text-amber' : ''}`}>{fmt(Math.abs(left))}</span>
                   <span className="text-item text-ink2">
                     kcal {over ? 'above plan,' : 'left of'} {fmt(plan.macros.kcal)}{plan.type !== 'steady' && ` · ${DAY_LABEL[plan.type]}`}
                   </span>

@@ -1,4 +1,4 @@
-import { Braces, ChevronLeft, ChevronRight, FileSpreadsheet, LogOut, Plus, Scale, Settings, SlidersHorizontal, type LucideIcon } from 'lucide-react'
+import { Braces, Check, ChevronLeft, ChevronRight, FileSpreadsheet, LogOut, Plus, Scale, Settings, SlidersHorizontal, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { AdjustSheet } from '../components/AdjustSheet'
 import { Toast, useToast } from '../components/Toast'
@@ -57,6 +57,8 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
   const [settings, setSettings] = useState(false)
   const [adjust, setAdjust] = useState(false)
   const [toast, setToast] = useToast()
+  // the regular just logged shows a tick for a moment
+  const [logged, setLogged] = useState<string | null>(null)
   const profile = data.profiles[0]
   const plan = planFor(data.targets, today)
   const series = dailyTrend(data.weight_logs, today)
@@ -131,13 +133,15 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
                 <span className="whitespace-nowrap text-small text-ink3">{amountLabel(r)}</span>
               </span>
               <span className="font-mono text-small text-ink2">{fmt(r.kcal)}</span>
-              <button type="button" aria-label={`log ${r.name}`} className="hit flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line2"
+              <button type="button" aria-label={`log ${r.name}`} className={`hit flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,scale] duration-200 ${logged === r.food_id ? 'border-lime bg-lime text-onlight' : 'border-line2'}`}
                 onClick={async () => {
                   const meal = mealFor()
                   const done = await log(today, meal, r.name, (entry_id) => [{ ...r, id: crypto.randomUUID(), entry_id, position: 0, source: 'manual', guessed: false }])
+                  setLogged(r.food_id)
+                  setTimeout(() => setLogged((id) => (id === r.food_id ? null : id)), 1200)
                   setToast({ text: `Added to ${meal}: ${r.name}`, undo: () => { done.undo(); setToast({ text: 'Undone' }) } })
                 }}>
-                <Plus size={14} strokeWidth={1.75} aria-hidden />
+                {logged === r.food_id ? <Check size={14} aria-hidden className="animate-pop" /> : <Plus size={14} aria-hidden />}
               </button>
             </div>
           ))}

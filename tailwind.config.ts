@@ -56,6 +56,8 @@ export default {
         up: { from: { transform: 'translateY(100%)' } },
         down: { from: { transform: 'translateY(-100%)' } },
         grow: { from: { transform: 'scaleX(0)' } },
+        pop: { from: { opacity: '0', transform: 'scale(.6)' } },
+        fall: { from: { opacity: '0', transform: 'translateY(-48px)' } },
       },
       animation: {
         rise: 'rise 280ms ease-out both',
@@ -63,6 +65,8 @@ export default {
         up: 'up 280ms cubic-bezier(.2,.8,.2,1) both',
         down: 'down 280ms cubic-bezier(.2,.8,.2,1) both',
         grow: 'grow 400ms ease-out both',
+        pop: 'pop 180ms cubic-bezier(.23,1,.32,1) both',
+        fall: 'fall 600ms cubic-bezier(.23,1,.32,1) both',
       },
     },
   },

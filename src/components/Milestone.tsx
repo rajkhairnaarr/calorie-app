@@ -29,7 +29,7 @@ export function Milestone({ userId }: { userId: string }) {
     <Sheet label="milestone" onClose={close}>
       <div aria-hidden className="relative h-40">
         {CONFETTI.map((c, i) => (
-          <span key={i} className={`absolute h-[3px] w-2 rounded-[1px] ${c.lime ? 'bg-lime' : 'bg-amber'}`} style={{ left: c.left, top: c.top, rotate: c.rotate }} />
+          <span key={i} className={`absolute h-[3px] w-2 animate-fall rounded-[1px] ${c.lime ? 'bg-lime' : 'bg-amber'}`} style={{ left: c.left, top: c.top, rotate: c.rotate, animationDelay: `${(i % 9) * 40}ms` }} />
         ))}
       </div>
       <p className="label !text-lime">Milestone · {shortDate(today, today)}</p>
