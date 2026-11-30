@@ -3,7 +3,7 @@ import { planFor } from '../../lib/targets'
 import type { DayType, TargetRow } from '../../lib/types'
 import { fmt } from './common'
 
-const BAR: Record<DayType, string> = { high: 'h-[72px] bg-lime', low: 'h-10 border-[1.5px] border-line3', steady: 'h-14 bg-steady' }
+const BAR: Record<DayType, string> = { high: 'h-[72px] bg-ink', low: 'h-10 border-[1.5px] border-line3', steady: 'h-14 bg-steady' }
 
 export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; monday: string; today: string }) {
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -22,7 +22,7 @@ export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; mo
         <h2 className="label">This week</h2>
         <span className="text-caption text-ink3">{high || low ? `${high} high · ${low} low` : 'Same every day'}</span>
       </div>
-      <ul className="grid h-[92px] grid-cols-7 items-end gap-1.5">
+      {cycling && <ul className="grid h-[92px] grid-cols-7 items-end gap-1.5">
         {week.map((d) => {
           const now = d.date === today
           // a white ring is invisible on a white bar, so today + high-carb gets an outer ring
@@ -35,7 +35,7 @@ export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; mo
             </li>
           )
         })}
-      </ul>
+      </ul>}
       <p className="text-small !leading-[1.4] text-ink2">
         {cycling
           ? `More carbs on high days, fewer on low days. Your weekly average stays at ${fmt(plan.row.steady.kcal)} kcal.`

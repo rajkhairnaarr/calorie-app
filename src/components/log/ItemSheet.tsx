@@ -1,3 +1,4 @@
+import { clock } from '../clock'
 import { useState } from 'react'
 import { MEALS, withAmount, withFood } from '../../lib/logging'
 import type { createMatcher } from '../../lib/match'
@@ -43,13 +44,13 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
   const chips = picked
     ? [...Object.entries(picked.units).map(([unit, g]) => ({ label: `1 ${unit} · ${g} g`, qty: 1, unit, grams: g })), { label: '100 g', qty: 100, unit: 'g', grams: 100 }]
     : []
-  const time = new Date(entry.created_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  const time = clock(entry.created_at)
 
   return (
     <Sheet label={`edit ${draft.name}`} onClose={onClose}>
       <div className="flex flex-col gap-1.5">
         <span className="label">{meal} · {time}</span>
-        <h2 className="font-serif text-title first-letter:uppercase">{draft.name}</h2>
+        <h2 className="text-title first-letter:uppercase">{draft.name}</h2>
       </div>
 
       {view === 'search' && (
@@ -105,7 +106,7 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
               const on = draft.unit === c.unit && draft.qty === c.qty
               return (
                 <button key={c.label} type="button" aria-pressed={on} onClick={() => set(c.qty, c.unit)}
-                  className={`hit rounded-full border px-3 py-2.5 text-caption ${on ? 'border-lime bg-lime !font-medium text-onlight' : 'border-line2'}`}>
+                  className={`hit rounded-full border px-3 py-2.5 text-caption ${on ? 'border-ink bg-ink !font-medium text-bg' : 'border-line2'}`}>
                   {c.label}
                 </button>
               )
@@ -115,7 +116,7 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
             {(['kcal', 'protein', 'carbs', 'fat'] as const).map((k) => (
               <div key={k} className="flex flex-col gap-1.5 border-t border-line1 pt-3">
                 <dt className="label">{k}</dt>
-                <dd className="font-serif text-stat">{Math.round(draft[k])}{k !== 'kcal' && ' g'}</dd>
+                <dd className="text-stat">{Math.round(draft[k])}{k !== 'kcal' && ' g'}</dd>
               </div>
             ))}
           </dl>

@@ -59,10 +59,10 @@ export function WeightChart({ series, days, goal, cast, rate }: Props) {
           {goal !== null && <line x1="0" x2={W} y1={y(goal)} y2={y(goal)} className="stroke-ink opacity-50" strokeDasharray="2 4" />}
           <line x1={x(t0)} x2={x(t0)} y1="0" y2={H} className="stroke-active" />
           <path d={dots} className="fill-dots" />
-          <path d={line} fill="none" className="stroke-lime" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={line} fill="none" className="stroke-ink" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           {end && <path d={`M${x(t0)} ${y(now.trend)}L${x(end.x)} ${y(end.v)}`} fill="none" stroke={FORECAST_LINE} strokeWidth="2.5" strokeDasharray="5 5" strokeLinecap="round" />}
-          <circle cx={x(t0)} cy={y(now.trend)} r="5" className="fill-lime stroke-onlight" strokeWidth="2" />
-          {end && goal !== null && ahead === cast!.days && <circle cx={x(end.x)} cy={y(goal)} r="5" className="fill-lime stroke-lime" strokeWidth="2" />}
+          <circle cx={x(t0)} cy={y(now.trend)} r="5" className="fill-accent stroke-bg" strokeWidth="2" />
+          {end && goal !== null && ahead === cast!.days && <circle cx={x(end.x)} cy={y(goal)} r="5" className="fill-ink stroke-ink" strokeWidth="2" />}
         </svg>
         {goal !== null && (
           <span aria-hidden className="absolute right-0 text-micro font-semibold leading-none text-ink2" style={{ top: `calc(${(y(goal) / H) * 100}% - 16px)` }}>
@@ -77,7 +77,7 @@ export function WeightChart({ series, days, goal, cast, rate }: Props) {
       </div>
       <figcaption className="flex gap-3.5 pt-2.5 text-micro text-ink2">
         <span className="flex items-center gap-1.5"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-dots" />Daily weigh-ins</span>
-        <span className="flex items-center gap-1.5"><span aria-hidden className="h-[2.5px] w-3.5 bg-lime" />Trend</span>
+        <span className="flex items-center gap-1.5"><span aria-hidden className="h-[2.5px] w-3.5 bg-ink" />Trend</span>
         {cast && <span className="flex items-center gap-1.5"><span aria-hidden className="w-3.5 border-t-[2.5px] border-dashed" style={{ borderColor: FORECAST_LINE }} />Forecast</span>}
       </figcaption>
     </figure>

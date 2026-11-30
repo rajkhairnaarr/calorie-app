@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group'
 
-/** Text options with a lime underline that slides to the chosen one. */
+/** Text options with an underline that slides to the chosen one. */
 export function Segmented<T extends string>({ options, value, onChange, label }: { options: readonly T[]; value: T; onChange: (v: T) => void; label: string }) {
   const group = useRef<HTMLDivElement>(null)
   const [line, setLine] = useState<{ x: number; y: number; w: number } | null>(null)
@@ -30,7 +30,7 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
         </ToggleGroupItem>
       ))}
       {line && (
-        <span aria-hidden className="absolute left-0 top-0 h-[1.5px] w-px origin-left bg-lime transition-transform duration-200 ease-out-strong"
+        <span aria-hidden className="absolute left-0 top-0 h-[1.5px] w-px origin-left bg-accent transition-transform duration-200 ease-out-strong"
           style={{ transform: `translate(${line.x}px, ${line.y}px) scaleX(${line.w})` }} />
       )}
     </ToggleGroup>

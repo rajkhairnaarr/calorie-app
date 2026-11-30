@@ -33,10 +33,10 @@ function TrendArt() {
       <svg viewBox="0 0 342 200" className="block w-full overflow-visible" role="img" aria-label="four weeks of weigh-ins with one jump of 0.8 kg after a wedding, while the trend line barely moves">
         <path d="M0 30H342M0 110H342M0 190H342" className="stroke-line1" fill="none" />
         {WEEKS.map((v, i) => i !== 20 && <circle key={i} cx={x(i)} cy={y(v)} r="2" className="fill-dots" />)}
-        <path d={line.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('')} fill="none" className="stroke-lime" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx={x(20)} cy={y(WEEKS[20])} r="4.5" className="fill-amber" />
-        <path d={`M${x(20)} ${y(WEEKS[20]) - 6}V40`} className="stroke-amber" />
-        <text x={x(20) - 4} y="14" className="fill-amber font-mono text-[12px]">SAT · WEDDING</text>
+        <path d={line.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('')} fill="none" className="stroke-ink" strokeWidth="2" strokeLinecap="round" />
+        <circle cx={x(20)} cy={y(WEEKS[20])} r="4.5" className="fill-ink2" />
+        <path d={`M${x(20)} ${y(WEEKS[20]) - 6}V40`} className="stroke-ink2" />
+        <text x={x(20) - 4} y="14" className="fill-ink2 font-mono text-[12px]">SAT · WEDDING</text>
         <text x={x(20) - 4} y="32" className="fill-ink text-[13px]">Scale +0.8 kg</text>
       </svg>
       <figcaption className="label flex justify-between pt-2.5"><span>4 weeks</span><span>Trend barely moved</span></figcaption>
@@ -50,13 +50,13 @@ function PlanArt({ from, to, label }: { from: number; to: number; label: string 
   return (
     <figure className="m-0">
       <svg viewBox="0 0 342 150" className="block w-full overflow-visible" role="img" aria-label={`weight from ${from} to ${to} kg`}>
-        <path d={`M${line}L336 150L6 150Z`} className="fill-lime/10" />
-        <path d={`M${line}`} className="stroke-lime" strokeWidth="2" fill="none" />
+        <path d={`M${line}L336 150L6 150Z`} className="fill-ink/5" />
+        <path d={`M${line}`} className="stroke-ink" strokeWidth="2" fill="none" />
         <circle cx="6" cy={y(from)} r="5" className="fill-ink" />
-        <circle cx="336" cy={y(to)} r="6" className="fill-lime" />
-        <circle cx="336" cy={y(to)} r="12" fill="none" className="stroke-lime/40" />
+        <circle cx="336" cy={y(to)} r="6" className="fill-accent" />
+        <circle cx="336" cy={y(to)} r="12" fill="none" className="stroke-accent/40" />
       </svg>
-      <figcaption className="label flex justify-between pt-2.5"><span className="text-ink">Today {from}</span><span>{label}</span><span className="text-lime">{to} kg</span></figcaption>
+      <figcaption className="label flex justify-between pt-2.5"><span className="text-ink">Today {from}</span><span>{label}</span><span className="text-accent">{to} kg</span></figcaption>
     </figure>
   )
 }
@@ -99,7 +99,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
         <div>
           <p className="label pb-3">You type · dusk counts</p>
           {HOOK.map(([line, kcal], i) => (
-            <p key={line} className={`flex min-h-13 items-center gap-3 border-t border-line1 text-[18px] ${i === 3 ? 'text-lime' : ''}`}>
+            <p key={line} className={`flex min-h-13 items-center gap-3 border-t border-line1 text-[18px] ${i === 3 ? 'text-accent' : ''}`}>
               <span className="flex-1">{line}</span><span className="font-mono text-body">{kcal}</span>
             </p>
           ))}
@@ -110,8 +110,8 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
   } else if (step === 2) {
     body = (
       <>
-        <p className="font-serif text-[34px] font-light italic leading-tight">“a bowl of rice and a beer”</p>
-        <p className="label !text-lime">Dusk heard</p>
+        <p className="text-[34px] font-light leading-tight">“a bowl of rice and a beer”</p>
+        <p className="label">Dusk heard</p>
         <ul>
           {DEMO.map(([name, portion, why, kcal]) => (
             <li key={name} className="flex items-start gap-3 border-t border-line1 py-4">
@@ -125,7 +125,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
           ))}
         </ul>
         <div className="mt-auto flex flex-col gap-3">
-          <h2 className="font-serif text-[38px] font-light leading-none">Write it the way you’d text a friend.</h2>
+          <h2 className="text-[38px] font-light leading-none">Write it the way you’d text a friend.</h2>
           <p className="text-body text-ink2">Grams, cups, slices, katoris. dusk picks the portion, and you can change it with one tap.</p>
         </div>
       </>
@@ -136,7 +136,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
       <>
         <h1 className="h-page">One big dinner won’t undo your week.</h1>
         <TrendArt />
-        <p className="text-item leading-normal text-ink2">Your weight swings up to a kilo a day from water and salt. dusk follows the line underneath, so a heavy day reads as what it is: one day. Going over shows in amber, never red.</p>
+        <p className="text-item leading-normal text-ink2">Your weight swings up to a kilo a day from water and salt. dusk follows the line underneath, so a heavy day reads as what it is: one day. Going over shows as plain grey stripes, never red.</p>
       </>
     )
     foot = button('Build my plan')
@@ -148,10 +148,10 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
           {([['lose', 'Lose weight', 'Steady, no crash diets'], ['maintain', 'Hold steady', 'Eat well and stay where you are'], ['gain', 'Gain weight', 'Build up with a small surplus']] as const).map(([goal, title, hint]) => (
             <button key={goal} type="button" aria-pressed={p.goal === goal} onClick={() => setGoal(goal)} className="flex min-h-[84px] w-full items-center gap-4 border-t border-line1 text-left">
               <span className="flex flex-1 flex-col gap-1.5">
-                <span className={`text-[22px] ${p.goal === goal ? 'text-lime' : ''}`}>{title}</span>
+                <span className={`text-[22px] ${p.goal === goal ? 'text-ink' : 'text-ink2'}`}>{title}</span>
                 <span className="text-body text-ink2">{hint}</span>
               </span>
-              <span aria-hidden className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-onlight ${p.goal === goal ? 'bg-lime' : 'border-[1.5px] border-line3'}`}>
+              <span aria-hidden className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-onlight ${p.goal === goal ? 'bg-accent' : 'border-[1.5px] border-line3'}`}>
                 {p.goal === goal && <Check size={14} strokeWidth={2.5} />}
               </span>
             </button>
@@ -166,14 +166,14 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
         <h1 className="h-page">A few numbers about you.</h1>
         <div role="group" aria-label="sex, used only for the calorie formula" className="flex gap-6">
           {(['female', 'male'] as const).map((s) => (
-            <button key={s} type="button" aria-pressed={p.sex === s} onClick={() => set({ sex: s })} className={`hit border-b-[1.5px] pb-2 text-row capitalize ${p.sex === s ? 'border-lime' : 'border-transparent text-ink3'}`}>{s}</button>
+            <button key={s} type="button" aria-pressed={p.sex === s} onClick={() => set({ sex: s })} className={`hit border-b-[1.5px] pb-2 text-row capitalize ${p.sex === s ? 'border-accent' : 'border-transparent text-ink3'}`}>{s}</button>
           ))}
         </div>
         <div className="border-b border-line1">
           <Row>
             <label htmlFor="name" className="text-body text-ink2">Name</label>
             <input id="name" maxLength={40} placeholder="your name" value={p.name} onChange={(ev) => set({ name: ev.target.value })}
-              className="min-h-11 min-w-0 flex-1 bg-transparent text-right font-serif text-[30px] font-light placeholder:text-ink3" />
+              className="min-h-11 min-w-0 flex-1 bg-transparent text-right text-[30px] font-light placeholder:text-ink3" />
           </Row>
           <NumberRow label="Age" unit="years" value={p.age} min={18} max={100} onChange={(age) => set({ age: Math.round(age) })} />
           <NumberRow label="Height" unit="cm" value={p.height_cm} min={120} max={230} onChange={(height_cm) => set({ height_cm })} />
@@ -201,7 +201,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
             <div className="flex flex-col gap-2">
               <p className="label text-center">Goal weight</p>
               <Stepper label="goal weight" unit="kg" value={p.goal_weight_kg} step={0.5} min={30} max={250} onChange={(goal_weight_kg) => set({ goal_weight_kg })} />
-              <p role={problem ? 'alert' : undefined} className={`text-center text-caption ${problem ? 'text-amber' : 'text-ink3'}`}>
+              <p role={problem ? 'alert' : undefined} className={`text-center text-caption ${problem ? 'text-ink' : 'text-ink3'}`}>
                 {problem || `${Math.abs(p.weight_kg - p.goal_weight_kg).toFixed(1)} kg to go · healthy range at ${p.height_cm} cm is ${Math.round(18.5 * m2)}–${Math.round(24.9 * m2)} kg`}
               </p>
             </div>
@@ -215,12 +215,12 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
     const weeks = reach ? Math.round((p.weight_kg - p.goal_weight_kg) / e.actualRate) : null
     body = (
       <>
-        <p className="label !text-lime">Your plan is ready</p>
+        <p className="label">Your plan is ready</p>
         {reach ? (
           <>
             <h1 className="flex flex-col gap-3">
-              <span className="font-serif text-title">You reach {p.goal_weight_kg} kg by</span>
-              <span className="whitespace-nowrap font-serif text-[96px] font-light leading-[0.9] tracking-[-0.05em] text-lime">{shortDate(reach, today)}</span>
+              <span className="text-title">You reach {p.goal_weight_kg} kg by</span>
+              <span className="whitespace-nowrap font-dot text-[80px] font-extrabold leading-[0.9] tracking-[-0.03em]">{shortDate(reach, today)}</span>
             </h1>
             <PlanArt from={p.weight_kg} to={p.goal_weight_kg} label={`${weeks} weeks`} />
           </>
@@ -233,7 +233,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
           {[[fmt(t.steady.kcal), 'kcal a day'], [`${t.steady.protein} g`, 'protein a day'], ['0', 'foods off-limits']].map(([v, l]) => (
             <div key={l} className="flex flex-col-reverse justify-end gap-1.5 pr-3 pt-4">
               <dt className="text-caption text-ink2">{l}</dt>
-              <dd className="font-serif text-[30px] font-light leading-none">{v}</dd>
+              <dd className="text-[30px] font-light leading-none">{v}</dd>
             </div>
           ))}
         </dl>
@@ -251,7 +251,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
           <p className="label pb-2.5">Or try one</p>
           {TRY.map((s) => (
             <button key={s} type="button" onClick={() => setText(s)} className="flex min-h-13 w-full items-center gap-3 border-t border-line1 text-left">
-              <span className="flex-1 font-serif text-[21px] font-light italic">{s}</span>
+              <span className="flex-1 text-[21px] font-light">{s}</span>
               <ArrowUpRight size={16} className="text-ink3" aria-hidden />
             </button>
           ))}
@@ -276,10 +276,10 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
     <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <form className="flex flex-1 flex-col" onSubmit={(ev) => { ev.preventDefault(); if (step === 8) { if (text.trim()) void finish(text.trim()) } else next() }}>
         <div className="flex h-14 shrink-0 items-center justify-between px-6">
-          {step === 1 && <span className="font-serif text-subtitle italic">dusk</span>}
+          {step === 1 && <span className="font-dot text-subtitle font-extrabold">dusk</span>}
           {(step === 2 || step === 3) && (
             <>
-              <span aria-hidden className="flex gap-1.5">{[2, 3, 4].map((s) => <span key={s} className={`h-[3px] w-6 rounded-sm ${s <= step ? 'bg-lime' : 'bg-line2'}`} />)}</span>
+              <span aria-hidden className="flex gap-1.5">{[2, 3, 4].map((s) => <span key={s} className={`h-[3px] w-6 rounded-sm ${s <= step ? 'bg-accent' : 'bg-line2'}`} />)}</span>
               <button type="button" onClick={() => setStep(4)} className="min-h-11 text-body text-ink2">Skip</button>
             </>
           )}

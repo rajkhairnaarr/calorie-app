@@ -24,10 +24,10 @@ export function CalorieChart({ bars, today, range }: { bars: Bar[]; today: strin
               <div aria-hidden className="relative flex h-[180px] w-full flex-col justify-end">
                 <div className={`flex flex-col overflow-hidden ${week ? 'rounded-b-[5px] rounded-t-[9px]' : 'rounded-t-[3px]'}`}>
                   <div className="bg-hatch" style={{ height: px(eaten - base) }} />
-                  <div className="bg-lime" style={{ height: px(base) }} />
+                  <div className={b.date === today ? 'bg-ink' : 'bg-ink2/70'} style={{ height: px(base) }} />
                 </div>
                 {b.plan !== null && (
-                  <div className={`absolute h-0.5 bg-ink3 shadow-[0_0_0_1.5px_#0c0d10] ${week ? '-inset-x-1' : 'inset-x-0'}`} style={{ bottom: px(b.plan) }} />
+                  <div className={`absolute h-0.5 bg-ink3 shadow-[0_0_0_1.5px_#0e0e0d] ${week ? '-inset-x-1' : 'inset-x-0'}`} style={{ bottom: px(b.plan) }} />
                 )}
               </div>
               {week && <span aria-hidden className={`text-micro text-ink2 ${b.date === today ? '!font-bold' : ''}`}>{day[0].toUpperCase()}</span>}
@@ -50,7 +50,7 @@ export function CalorieChart({ bars, today, range }: { bars: Bar[]; today: strin
         </div>
       )}
       <figcaption className="flex gap-3.5 pt-3.5 text-micro text-ink2">
-        <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-lime" />Eaten</span>
+        <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-ink2/70" />Eaten</span>
         <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-hatch" />Above plan</span>
         <span className="flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 bg-ink3" />Plan for that {range === 90 ? 'week' : 'day'}</span>
       </figcaption>

@@ -37,7 +37,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
       </div>
       <div className="flex flex-col gap-2">
         <p className="flex items-baseline gap-2">
-          <span className="font-serif text-display text-lime">{kcal.toLocaleString('en-IN')}</span>
+          <span className="font-dot text-display font-extrabold">{kcal.toLocaleString('en-IN')}</span>
           <span className="text-body text-ink2">kcal a day</span>
         </p>
         <p className="text-body text-ink2">
@@ -69,7 +69,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
         <NumberRow label="Weight now" unit="kg" value={p.weight_kg} min={30} max={250} onChange={(weight_kg) => set({ weight_kg })} />
         {p.goal !== 'maintain' && <NumberRow label="Goal weight" unit="kg" value={p.goal_weight_kg} min={30} max={250} onChange={(goal_weight_kg) => set({ goal_weight_kg })} />}
       </div>
-      {problem && <p role="alert" className="text-small text-amber">{problem}</p>}
+      {problem && <p role="alert" className="text-small text-ink">{problem}</p>}
       {p.goal !== 'maintain' && (
         <div>
           <span className="label">Pace</span>

@@ -39,8 +39,7 @@ function Shell({ userId, signOut }: { userId: string; signOut: (() => void) | nu
       </main>
       {!signOut && <p className="shrink-0 py-1 text-center font-mono text-micro text-ink3">Saved on this device only</p>}
       <TabBar tab={tab} />
-      {/* above the composer on Today, above the tab bar elsewhere */}
-      <Toaster bottom={tab === 'today' ? 180 : 96} />
+      <Toaster bottom={96} />
       <Milestone userId={userId} />
     </div>
   )
