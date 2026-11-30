@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { gaugeTicks, TICKS, type Tick } from '../lib/gauge'
 
-const STROKE: Record<Tick, string> = { meal: 'stroke-lime', meal2: 'stroke-lime/55', marker: 'stroke-ink', over: 'stroke-amber', empty: 'stroke-track' }
+const STROKE: Record<Tick, string> = { meal: 'stroke-accent', meal2: 'stroke-accent/55', marker: 'stroke-ink', over: 'stroke-ink2', empty: 'stroke-track' }
 
 /** The day's budget as a ticked half-circle with the number inside it. */
 export function DayGauge({ mealKcal, plan, children }: { mealKcal: number[]; plan: number; children: ReactNode }) {

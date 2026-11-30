@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 const buttonVariants = cva('inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium disabled:opacity-40', {
   variants: {
     variant: {
-      default: 'bg-lime text-onlight',
+      default: 'bg-accent text-onlight',
       outline: 'border border-line2 bg-surface text-ink',
       ring: 'border border-line2',
     },

@@ -16,7 +16,7 @@ export const goalProblem = (p: Inputs) =>
   : ''
 
 export function Radio({ on }: { on: boolean }) {
-  return <span aria-hidden className={`h-[22px] w-[22px] shrink-0 rounded-full ${on ? 'bg-lime' : 'border-[1.5px] border-line3'}`} />
+  return <span aria-hidden className={`h-[22px] w-[22px] shrink-0 rounded-full ${on ? 'bg-accent' : 'border-[1.5px] border-line3'}`} />
 }
 
 /** Easy / Steady / Fast, each with the date it lands on and its calories. */
@@ -37,7 +37,7 @@ export function PaceList({ p, onPick }: { p: Inputs; onPick: (speed: number) => 
               <span className="text-caption text-ink2">{speed} kg a week{speed - e.actualRate > 0.05 && p.goal === 'lose' ? ' · capped for safety' : i === 1 && ' · recommended'}</span>
             </span>
             <span className="flex flex-col items-end gap-1">
-              <span className="whitespace-nowrap font-serif text-lead font-light">{date ? shortDate(date, today) : '—'}</span>
+              <span className="whitespace-nowrap text-lead font-light">{date ? shortDate(date, today) : '—'}</span>
               <span className="label">{e.target.toLocaleString('en-IN')} kcal</span>
             </span>
           </button>
@@ -65,7 +65,7 @@ export function NumberRow({ label, unit, value, min, max, onChange }: { label: s
             setDraft(null)
           }}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() } }}
-          className="w-[5ch] bg-transparent text-right font-serif text-number font-light"
+          className="w-[5ch] bg-transparent text-right text-number font-light"
         />
         <span className="w-10 text-body text-ink2">{unit}</span>
       </span>

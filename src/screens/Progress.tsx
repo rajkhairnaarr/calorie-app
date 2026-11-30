@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Segmented } from '../components/Segmented'
 import { CalorieChart } from '../components/stats/CalorieChart'
 import { fmt } from '../components/stats/common'
@@ -61,14 +61,21 @@ export function Progress() {
     ...(cast ? [[`Reaching ${goal} kg`, `around ${shortDate(cast.date, today)}`]] : []),
   ]
 
+  // the last two weeks as slots: a filled dot for each morning weighed
+  const slots = Array.from({ length: 14 }, (_, i) => {
+    const date = addDays(today, i - 13)
+    return { date, weighed: data.weight_logs.some((l) => l.local_date === date) }
+  })
+
   return (
     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
-      <div className="flex flex-col gap-2 px-6 pt-3">
-        <span className="label flex h-11 items-center">Weight</span>
+      <section aria-label="weight" className="relative isolate flex flex-col gap-2 px-6 pb-5 pt-2" style={{ '--heat': 0.35 } as CSSProperties}>
+        <div aria-hidden className="dot-field" />
+        <span className="label flex h-11 items-center">Trend weight{weighIns > 0 && ` · ${weighIns} weigh-in${weighIns === 1 ? '' : 's'}`}</span>
         {now ? (
-          <h1 className="flex flex-col gap-2">
-            <span className="flex items-baseline gap-2"><span className="font-serif text-hero">{now.trend.toFixed(1)}</span><span className="text-item text-ink2">kg</span></span>
-            <span className="text-item text-ink2">Trend weight</span>
+          <h1 className="flex items-baseline gap-3">
+            <span className="font-dot text-[88px] font-extrabold leading-[0.8] tracking-[-0.03em]">{now.trend.toFixed(1)}</span>
+            <span className="text-item text-ink2">kg</span>
           </h1>
         ) : (
           <>
@@ -77,21 +84,35 @@ export function Progress() {
           </>
         )}
         {water && (
-          <p className="text-small text-ink2">
+          <p className="pt-2 text-small text-ink2">
             The scale says {now!.scale!.toFixed(1)} today. That’s probably {water === 'carbs' ? 'water from yesterday’s carbs' : 'day-to-day water swing'}, so the trend barely moved.
           </p>
         )}
-      </div>
+      </section>
 
-      {now && (
+      {now && weighIns < 3 && (
+        <section aria-label="last two weeks" className="flex flex-col gap-3 px-6">
+          <ol aria-hidden className="flex justify-between">
+            {slots.map((d) => (
+              <li key={d.date} className={`h-2.5 w-2.5 rounded-full ${d.weighed ? 'bg-ink' : 'border border-line3'} ${d.date === today ? 'ring-1 ring-accent ring-offset-2 ring-offset-bg' : ''}`} />
+            ))}
+          </ol>
+          <div aria-hidden className="flex justify-between font-mono text-micro text-ink3"><span>2 weeks ago</span><span>Today</span></div>
+          <p className="text-small text-ink2">
+            {weighIns === 1 ? 'One weigh-in so far.' : 'Two weigh-ins so far.'} The trend line draws itself from the third. Weigh in after waking, before breakfast, so mornings compare.
+          </p>
+        </section>
+      )}
+
+      {now && weighIns >= 3 && (
         <>
-          <div className="px-6 pt-5"><Segmented label="weight range" options={WEIGHT_RANGES} value={weightRange} onChange={setWeightRange} /></div>
+          <div className="px-6"><Segmented label="weight range" options={WEIGHT_RANGES} value={weightRange} onChange={setWeightRange} /></div>
           <WeightChart series={series} days={weightRange === 'all' ? null : parseInt(weightRange, 10)} goal={goal} cast={cast} rate={rate} />
           <dl className="px-6 pt-4">
             {facts.map(([label, value]) => (
               <div key={label} className="flex min-h-13 items-center justify-between gap-3 border-t border-line1">
                 <dt className="text-body text-ink2">{label}</dt>
-                <dd className="font-serif text-lead font-light">{value}</dd>
+                <dd className="text-lead font-light">{value}</dd>
               </div>
             ))}
           </dl>
@@ -101,7 +122,7 @@ export function Progress() {
         </>
       )}
 
-      <div className="px-6 pt-4">
+      <div className="px-6 pt-5">
         <Button type="button" onClick={() => setOpen(true)} className="gap-2">
           <Plus size={18} aria-hidden />{todayLog ? 'Change today’s weight' : 'Log today’s weight'}
         </Button>
@@ -112,7 +133,7 @@ export function Progress() {
           <h2 className="label">Calories vs plan</h2>
           <Segmented label="range" options={RANGES} value={range} onChange={setRange} />
         </div>
-        <p className="pt-3 font-serif text-lead font-light leading-tight">
+        <p className="pt-3 text-lead font-light leading-tight">
           {logged.length ? `${fmt(average('kcal'))} kcal on an average logged day.` : 'Nothing logged yet.'}
         </p>
         {logged.length > 0 && <p className="label pt-2">Protein {fmt(average('protein'))} g · carbs {fmt(average('carbs'))} g</p>}

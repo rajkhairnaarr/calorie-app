@@ -1,23 +1,24 @@
 import type { Config } from 'tailwindcss'
 
-// dusk v3 tokens (design/Dusk v3.dc.html): the single source for colour, type, radius and spacing.
-const ok = (l: number, c = 0.006, h = 265) => `oklch(${l} ${c} ${h} / <alpha-value>)`
-const lime = (a: number) => `oklch(.88 .19 125 / ${a})`
-const hatch = 'repeating-linear-gradient(135deg, oklch(.78 .13 70) 0 3px, oklch(.78 .13 70 / .35) 3px 6px)'
+// graphite + signal orange. One accent: the main action and live status dots, nothing else.
+const accent = (a: number) => `rgb(255 106 26 / ${a})`
+// above plan is a fact, not an alarm: grey stripes plus words, never red
+const hatch = 'repeating-linear-gradient(135deg, #8c8981 0 2px, rgba(140,137,129,.25) 2px 5px)'
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        canvas: ok(0.13), bg: ok(0.16), sheet: ok(0.2), surface: ok(0.21), active: ok(0.32),
-        track: ok(0.27), steady: ok(0.38),
-        ink: '#f2f1ee', ink2: '#a6a8b0', ink3: '#8d9099', onlight: '#14160a', dots: '#6f727c',
-        line1: ok(0.27), line2: ok(0.34), line3: ok(0.4),
-        lime: ok(0.88, 0.19, 125), amber: ok(0.78, 0.13, 70),
-        card: 'rgba(255,255,255,0.05)', tint: 'rgba(255,255,255,0.07)', scrim: 'rgba(0,0,0,0.55)',
+        canvas: '#0a0a09', bg: '#0e0e0d', sheet: '#151513', surface: '#181816', active: '#2a2a27',
+        track: '#252522', steady: '#3a3a35',
+        ink: '#f3f1ec', ink2: '#aaa79f', ink3: '#8e8b83', onlight: '#140f0a', dots: '#6c6a63',
+        line1: '#22221f', line2: '#2f2f2b', line3: '#403f3a',
+        accent: 'rgb(255 106 26 / <alpha-value>)',
+        card: 'rgba(255,255,255,0.035)', tint: 'rgba(255,255,255,0.06)', scrim: 'rgba(0,0,0,0.6)',
       },
-      fontFamily: { sans: ['Geist', 'sans-serif'], serif: ['Newsreader', 'serif'], mono: ['"IBM Plex Mono"', 'monospace'] },
+      // Doto is the one type twist: big numbers only, as if printed by the dot grid behind them
+      fontFamily: { sans: ['"Inter Tight"', 'system-ui', 'sans-serif'], dot: ['Doto', '"JetBrains Mono"', 'monospace'], mono: ['"JetBrains Mono"', 'monospace'] },
       // nothing heavier than 500
       fontWeight: { semibold: '500', bold: '500' },
       fontSize: {
@@ -38,13 +39,13 @@ export default {
         subtitle: ['26px', { lineHeight: '1.25', fontWeight: '300' }],
         lead: ['24px', { lineHeight: '1.25', fontWeight: '300' }],
       },
-      borderRadius: { sheet: '28px', card: '18px', row: '10px', bar: '12px' },
-      // lime rings mark the one place to type or the current point; float lifts what sits above the page
+      borderRadius: { sheet: '24px', card: '16px', row: '10px', bar: '4px' },
+      // the accent ring marks the one place to type; float lifts what sits above the page
       boxShadow: {
-        composer: `inset 0 0 0 1px ${lime(0.5)}`,
-        'composer-strong': `inset 0 0 0 1px ${lime(0.7)}`,
-        'composer-focus': `inset 0 0 0 1px ${lime(1)}`,
-        marker: `inset 0 0 0 2px ${lime(1)}`,
+        composer: 'inset 0 0 0 1px #2f2f2b',
+        'composer-strong': 'inset 0 0 0 1px #403f3a',
+        'composer-focus': `inset 0 0 0 1px ${accent(1)}, 0 0 0 4px ${accent(0.14)}`,
+        marker: `inset 0 0 0 2px ${accent(1)}`,
         float: '0 12px 32px -8px rgba(0, 0, 0, 0.6)',
       },
       transitionTimingFunction: { 'out-strong': 'cubic-bezier(.23, 1, .32, 1)' },

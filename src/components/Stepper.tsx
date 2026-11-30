@@ -20,7 +20,7 @@ export function Stepper({ label, unit, value, step, min, max, onChange }: Props)
             e.target.value = String(value)
           }}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="w-[3.4ch] min-w-0 bg-transparent text-center font-serif text-stepper"
+          className="w-[3.4ch] min-w-0 bg-transparent text-center font-dot text-stepper font-extrabold"
         />
         <span className="text-body text-ink2">{unit}</span>
       </label>

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { SheetClose } from '@/components/ui/sheet'
 
 // fixed scatter so it does not jump between renders
-const CONFETTI = Array.from({ length: 28 }, (_, i) => ({ left: `${(i * 37) % 96}%`, top: `${(i * 53) % 90}%`, rotate: `${(i * 71) % 180}deg`, lime: i % 3 !== 0 }))
+const CONFETTI = Array.from({ length: 28 }, (_, i) => ({ left: `${(i * 37) % 96}%`, top: `${(i * 53) % 90}%`, rotate: `${(i * 71) % 180}deg`, hot: i % 3 !== 0 }))
 
 /** Shown once, on the next open after the trend passes another whole kilo. */
 export function Milestone({ userId }: { userId: string }) {
@@ -31,17 +31,17 @@ export function Milestone({ userId }: { userId: string }) {
     <Sheet label="milestone" onClose={close}>
       <div aria-hidden className="relative h-40">
         {CONFETTI.map((c, i) => (
-          <span key={i} className={`absolute h-[3px] w-2 animate-fall rounded-[1px] ${c.lime ? 'bg-lime' : 'bg-amber'}`} style={{ left: c.left, top: c.top, rotate: c.rotate, animationDelay: `${(i % 9) * 40}ms` }} />
+          <span key={i} className={`absolute h-[3px] w-2 animate-fall rounded-[1px] ${c.hot ? 'bg-accent' : 'bg-ink2'}`} style={{ left: c.left, top: c.top, rotate: c.rotate, animationDelay: `${(i % 9) * 40}ms` }} />
         ))}
       </div>
-      <p className="label !text-lime">Milestone · {shortDate(today, today)}</p>
-      <p className="font-serif text-hero">{kg} kg</p>
-      <h2 className="font-serif text-title">{way} since you started. The trend says so, not one lucky weigh-in.</h2>
+      <p className="label !text-accent">Milestone · {shortDate(today, today)}</p>
+      <p className="font-dot text-hero font-extrabold">{kg} kg</p>
+      <h2 className="text-title">{way} since you started. The trend says so, not one lucky weigh-in.</h2>
       <dl className="grid grid-cols-2 border-t border-line1">
         {[[days, 'days in'], [meals, 'meals logged']].map(([v, l]) => (
           <div key={l} className="flex flex-col-reverse gap-1.5 pt-3.5">
             <dt className="text-caption text-ink2">{l}</dt>
-            <dd className="font-serif text-stat">{v}</dd>
+            <dd className="text-stat">{v}</dd>
           </div>
         ))}
       </dl>

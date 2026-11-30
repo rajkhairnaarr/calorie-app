@@ -12,7 +12,7 @@ export function Toaster({ bottom }: { bottom: number }) {
         classNames: {
           toast: 'flex w-full items-center gap-3 rounded-card bg-active px-4 py-2 font-sans text-small text-ink shadow-float',
           content: 'flex-1 py-1.5',
-          actionButton: 'min-h-11 shrink-0 px-2 font-medium text-lime',
+          actionButton: 'min-h-11 shrink-0 px-2 font-medium text-accent',
         },
       }}
     />

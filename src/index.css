@@ -7,7 +7,7 @@
   html, body { overscroll-behavior: none; }
   html, body { @apply bg-bg font-sans text-ink; font-variant-numeric: tabular-nums; }
   body { @apply m-0; -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 2px solid #f2f1ee; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #f3f1ec; outline-offset: 2px; }
   input { font: inherit; }
   /* one icon weight everywhere */
   .lucide { stroke-width: 1.5; }
@@ -19,14 +19,15 @@
 }
 
 @layer components {
-  /* dot grid and a low glow behind the day's number; takes its colour from `text-*` */
-  .dusk-texture {
-    position: absolute; z-index: -1; inset: -8px -24px 0; pointer-events: none;
+  /* the screen's surface: a dot grid with a warm glow that grows as the day fills (--heat 0..1) */
+  .dot-field {
+    position: absolute; z-index: -1; inset: 0; pointer-events: none;
     background:
-      radial-gradient(60% 45% at 50% 38%, color-mix(in srgb, currentColor 14%, transparent), transparent 70%),
-      radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 14px 14px;
-    -webkit-mask-image: linear-gradient(black 35%, transparent 80%);
-    mask-image: linear-gradient(black 35%, transparent 80%);
+      radial-gradient(calc(40% + var(--heat, 0) * 45%) calc(30% + var(--heat, 0) * 30%) at 78% 18%, rgb(255 106 26 / calc(.06 + var(--heat, 0) * .16)), transparent 70%),
+      radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.4px) 0 0 / 12px 12px;
+    -webkit-mask-image: linear-gradient(black 40%, transparent);
+    mask-image: linear-gradient(black 40%, transparent);
+    transition: background 600ms ease-out;
   }
   /* keeps the drawn size, gives a 44px touch area (the element must be positioned) */
   .hit { position: relative; }
@@ -35,7 +36,8 @@
     width: max(100%, 44px); height: max(100%, 44px);
   }
   .label { @apply font-mono text-eyebrow uppercase text-ink3; }
-  .h-page { @apply font-serif text-headline text-balance; }
+  .font-dot { font-variation-settings: 'ROND' 100; }
+  .h-page { @apply text-headline font-light text-balance; }
 }
 
 @media (prefers-reduced-motion: reduce) {
