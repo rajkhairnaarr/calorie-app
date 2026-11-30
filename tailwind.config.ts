@@ -2,6 +2,7 @@ import type { Config } from 'tailwindcss'
 
 // dusk v3 tokens (design/Dusk v3.dc.html): the single source for colour, type, radius and spacing.
 const ok = (l: number, c = 0.006, h = 265) => `oklch(${l} ${c} ${h} / <alpha-value>)`
+const lime = (a: number) => `oklch(.88 .19 125 / ${a})`
 const hatch = 'repeating-linear-gradient(135deg, oklch(.78 .13 70) 0 3px, oklch(.78 .13 70 / .35) 3px 6px)'
 
 export default {
@@ -33,9 +34,21 @@ export default {
         small: ['14px', { lineHeight: '1.3' }],
         caption: ['13px', { lineHeight: '1.2' }],
         micro: ['12px', { lineHeight: '1' }],
+        number: ['40px', { lineHeight: '1', fontWeight: '300', letterSpacing: '-0.02em' }],
+        subtitle: ['26px', { lineHeight: '1.25', fontWeight: '300' }],
+        lead: ['24px', { lineHeight: '1.25', fontWeight: '300' }],
       },
       borderRadius: { sheet: '28px', card: '18px', row: '10px', bar: '12px' },
-      spacing: { 4.5: '18px', 5.5: '22px', 6.5: '26px', 8.5: '34px', 11: '44px', 13: '52px', 14: '56px' },
+      // lime rings mark the one place to type or the current point; float lifts what sits above the page
+      boxShadow: {
+        composer: `inset 0 0 0 1px ${lime(0.5)}`,
+        'composer-strong': `inset 0 0 0 1px ${lime(0.7)}`,
+        'composer-focus': `inset 0 0 0 1px ${lime(1)}`,
+        marker: `inset 0 0 0 2px ${lime(1)}`,
+        float: '0 12px 32px -8px rgba(0, 0, 0, 0.6)',
+      },
+      transitionTimingFunction: { 'out-strong': 'cubic-bezier(.23, 1, .32, 1)' },
+      spacing: { 1.25: '5px', 15: '60px', 17: '68px', 19: '76px', 4.5: '18px', 5.5: '22px', 6.5: '26px', 8.5: '34px', 11: '44px', 13: '52px', 14: '56px' },
       backgroundImage: { hatch },
       keyframes: {
         rise: { from: { opacity: '0', transform: 'translateY(8px)' } },

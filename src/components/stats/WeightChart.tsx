@@ -65,12 +65,12 @@ export function WeightChart({ series, days, goal, cast, rate }: Props) {
           {end && goal !== null && ahead === cast!.days && <circle cx={x(end.x)} cy={y(goal)} r="5" className="fill-lime stroke-lime" strokeWidth="2" />}
         </svg>
         {goal !== null && (
-          <span aria-hidden className="absolute right-0 text-[11px] font-semibold leading-none text-ink2" style={{ top: `calc(${(y(goal) / H) * 100}% - 16px)` }}>
+          <span aria-hidden className="absolute right-0 text-micro font-semibold leading-none text-ink2" style={{ top: `calc(${(y(goal) / H) * 100}% - 16px)` }}>
             Goal {goal}
           </span>
         )}
       </div>
-      <div aria-hidden className="relative h-[22px] text-[11px] font-medium leading-none text-ink3">
+      <div aria-hidden className="relative h-[22px] text-micro font-medium leading-none text-ink3">
         {months.filter((_, i) => i % every === 0).map((m) => (
           <span key={m.date} className="absolute bottom-0" style={{ left: `${(x(m.t) / W) * 100}%` }}>{monthName(m.date)}</span>
         ))}

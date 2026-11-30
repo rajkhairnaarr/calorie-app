@@ -30,14 +30,14 @@ export function PaceList({ p, onPick }: { p: Inputs; onPick: (speed: number) => 
         const e = energy({ ...p, speed })
         const date = goalDate(p.weight_kg, p.goal_weight_kg, e.actualRate, today)
         return (
-          <button key={speed} type="button" aria-pressed={chosen === speed} onClick={() => onPick(speed)} className="flex min-h-[68px] items-center gap-3.5 border-t border-line1 text-left">
+          <button key={speed} type="button" aria-pressed={chosen === speed} onClick={() => onPick(speed)} className="flex min-h-19 items-center gap-3.5 border-t border-line1 text-left">
             <Radio on={chosen === speed} />
             <span className="flex flex-1 flex-col gap-1">
               <span className="text-row">{['Easy', 'Steady', 'Fast'][i]}</span>
               <span className="text-caption text-ink2">{speed} kg a week{speed - e.actualRate > 0.05 && p.goal === 'lose' ? ' · capped for safety' : i === 1 && ' · recommended'}</span>
             </span>
             <span className="flex flex-col items-end gap-1">
-              <span className="whitespace-nowrap font-serif text-[24px] font-light">{date ? shortDate(date, today) : '—'}</span>
+              <span className="whitespace-nowrap font-serif text-lead font-light">{date ? shortDate(date, today) : '—'}</span>
               <span className="label">{e.target.toLocaleString('en-IN')} kcal</span>
             </span>
           </button>
@@ -51,7 +51,7 @@ export function PaceList({ p, onPick }: { p: Inputs; onPick: (speed: number) => 
 export function NumberRow({ label, unit, value, min, max, onChange }: { label: string; unit: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
   const [draft, setDraft] = useState<string | null>(null)
   return (
-    <label className="flex min-h-[68px] items-center justify-between gap-3 border-t border-line1">
+    <label className="flex min-h-19 items-center justify-between gap-3 border-t border-line1">
       <span className="text-body text-ink2">{label}</span>
       <span className="flex items-baseline gap-1.5">
         <input
@@ -65,7 +65,7 @@ export function NumberRow({ label, unit, value, min, max, onChange }: { label: s
             setDraft(null)
           }}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() } }}
-          className="w-[5ch] bg-transparent text-right font-serif text-[40px] font-light"
+          className="w-[5ch] bg-transparent text-right font-serif text-number font-light"
         />
         <span className="w-10 text-body text-ink2">{unit}</span>
       </span>
@@ -74,5 +74,5 @@ export function NumberRow({ label, unit, value, min, max, onChange }: { label: s
 }
 
 export function Row({ children }: { children: ReactNode }) {
-  return <div className="flex min-h-[68px] items-center justify-between gap-3 border-t border-line1">{children}</div>
+  return <div className="flex min-h-19 items-center justify-between gap-3 border-t border-line1">{children}</div>
 }

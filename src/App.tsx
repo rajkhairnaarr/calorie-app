@@ -36,7 +36,7 @@ function Shell({ userId, signOut }: { userId: string; signOut: (() => void) | nu
           </Suspense>
         )}
       </main>
-      {!signOut && <p className="shrink-0 py-1 text-center font-mono text-[11px] text-ink3">Saved on this device only</p>}
+      {!signOut && <p className="shrink-0 py-1 text-center font-mono text-micro text-ink3">Saved on this device only</p>}
       <TabBar tab={tab} />
       <Milestone userId={userId} />
     </div>

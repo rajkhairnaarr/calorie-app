@@ -51,7 +51,7 @@ export function SignIn({ auth }: { auth: SupabaseClient['auth'] }) {
   return (
     <div className="mx-auto flex h-dvh max-w-[430px] flex-col overflow-y-auto overscroll-contain" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <main className="flex flex-1 flex-col px-6 pb-8">
-        <p className="pt-4 font-serif text-[26px] italic">dusk</p>
+        <p className="pt-4 font-serif text-subtitle italic">dusk</p>
         <div className="flex-1" />
         <h1 className="h-page">{creating ? 'Make your account' : 'Welcome back'}</h1>
         <button type="button" disabled={busy} onClick={() => void google()}

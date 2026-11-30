@@ -37,7 +37,7 @@ function SettingsView({ signOut, onBack, onAdjust }: { signOut: (() => void) | n
           <section key={title}>
             <h2 className="label pb-1.5">{title}</h2>
             {rows.map(([label, onClick]) => (
-              <button key={label} type="button" onClick={onClick} className="flex min-h-[52px] w-full items-center justify-between border-t border-line1 text-left text-row">
+              <button key={label} type="button" onClick={onClick} className="flex min-h-13 w-full items-center justify-between border-t border-line1 text-left text-row">
                 {label}<ChevronRight size={14} className="text-ink3" aria-hidden />
               </button>
             ))}
@@ -82,10 +82,10 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
         <button type="button" aria-label="settings" onClick={() => setSettings(true)} className="flex h-11 w-11 items-center justify-center"><Settings size={22} strokeWidth={1.5} aria-hidden /></button>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto overscroll-contain px-6 pb-6 pt-2">
-        <h1 className="break-words font-serif text-[56px] font-light leading-none tracking-[-0.035em]">{profile.name}</h1>
+        <h1 className="break-words font-serif text-[56px] font-light leading-[0.95] tracking-[-0.035em]">{profile.name}</h1>
 
         {trip && (
-          <section aria-label="journey" className="flex flex-col gap-4">
+          <section aria-label="journey" className="flex flex-col gap-4.5">
             <p className="font-serif text-title">
               {trip.done >= 0.05 && `${trip.done.toFixed(1)} kg ${profile.goal === 'lose' ? 'down' : 'up'}. `}<span className="text-ink3">{trip.toGo ? `${trip.toGo.toFixed(1)} to go.` : 'Goal reached.'}</span>
             </p>
@@ -93,7 +93,7 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
               <span className="absolute inset-x-0 top-[13px] h-0.5 bg-line1" />
               <span className="absolute left-0 top-[13px] h-0.5 bg-lime" style={{ width: at }} />
               <span className="absolute -left-1 top-[9px] h-2.5 w-2.5 rounded-full bg-lime" />
-              <span className="absolute top-1 -ml-2.5 h-5 w-5 rounded-full bg-bg shadow-[inset_0_0_0_2px_oklch(0.88_0.19_125)]" style={{ left: at }} />
+              <span className="absolute top-1 -ml-2.5 h-5 w-5 rounded-full bg-bg shadow-marker" style={{ left: at }} />
               <span className="absolute -right-1 top-[9px] h-2.5 w-2.5 rounded-full border-[1.5px] border-ink3" />
             </div>
             <dl className="flex justify-between font-mono text-micro uppercase leading-snug text-ink3">
@@ -114,7 +114,7 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
               {fmt(plan.row.steady.kcal)} kcal a day{profile.goal === 'maintain' ? ', holding steady.' : `, ${profile.goal === 'lose' ? 'losing' : 'gaining'} about ${rate.toFixed(2)} kg a week.`}
               {plan.row.pattern === 'cycling' && ' Carb cycling is on.'}
             </p>
-            <p className="label">Protein {plan.macros.protein} g · carbs {plan.macros.carbs} g · fat {plan.macros.fat} g</p>
+            <p className="font-mono text-caption uppercase text-ink2">Protein {plan.macros.protein} g · carbs {plan.macros.carbs} g · fat {plan.macros.fat} g</p>
           </section>
         )}
 
@@ -125,7 +125,7 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
           </div>
           {!regulars.length && <p className="text-body text-ink2">Foods you log often show up here.</p>}
           {regulars.map((r) => (
-            <div key={r.food_id} className="flex min-h-[52px] items-center gap-3">
+            <div key={r.food_id} className="flex min-h-13 items-center gap-3">
               <span className="flex min-w-0 flex-1 items-baseline gap-2">
                 <span className="truncate text-row">{cap(r.name)}</span>
                 <span className="whitespace-nowrap text-small text-ink3">{amountLabel(r)}</span>
@@ -145,7 +145,7 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
 
         <section className="flex flex-col gap-3.5 border-t border-line1 pt-5">
           <h2 className="label">Your rhythm · last 4 weeks</h2>
-          <p className="font-serif text-[24px] font-light leading-tight">
+          <p className="font-serif text-lead font-light leading-tight">
             {beat.steadiest
               ? `${cap(beat.steadiest.meal)} is your steadiest meal, around ${clock(beat.steadiest.hour)}.`
               : 'Log a meal five times and your rhythm shows up here.'}
@@ -156,7 +156,7 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
                 style={{ left: `${Math.min(100, Math.max(0, ((d.hour - 6) / 17) * 100))}%`, bottom: 6 + ((i * 13) % 28) }} />
             ))}
           </div>
-          <div aria-hidden className="flex justify-between font-mono text-[11px] text-ink3"><span>6 AM</span><span>NOON</span><span>6 PM</span><span>11 PM</span></div>
+          <div aria-hidden className="flex justify-between font-mono text-micro text-ink3"><span>6 AM</span><span>NOON</span><span>6 PM</span><span>11 PM</span></div>
         </section>
 
         {marks.length > 0 && (

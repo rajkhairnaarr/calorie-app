@@ -98,7 +98,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
         <div>
           <p className="label pb-3">You type · dusk counts</p>
           {HOOK.map(([line, kcal], i) => (
-            <p key={line} className={`flex min-h-[52px] items-center gap-3 border-t border-line1 text-[18px] ${i === 3 ? 'text-lime' : ''}`}>
+            <p key={line} className={`flex min-h-13 items-center gap-3 border-t border-line1 text-[18px] ${i === 3 ? 'text-lime' : ''}`}>
               <span className="flex-1">{line}</span><span className="font-mono text-body">{kcal}</span>
             </p>
           ))}
@@ -192,7 +192,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
     const m2 = (p.height_cm / 100) ** 2
     body = (
       <>
-        <h1 className="h-page !text-[40px]">{p.goal === 'maintain' ? 'Holding where you are.' : 'Where to, and how fast?'}</h1>
+        <h1 className="h-page !text-number">{p.goal === 'maintain' ? 'Holding where you are.' : 'Where to, and how fast?'}</h1>
         {p.goal === 'maintain' ? (
           <p className="text-item text-ink2">About {fmt(t.steady.kcal)} kcal a day keeps you at {p.weight_kg} kg.</p>
         ) : (
@@ -249,7 +249,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
         <div className="pt-4">
           <p className="label pb-2.5">Or try one</p>
           {TRY.map((s) => (
-            <button key={s} type="button" onClick={() => setText(s)} className="flex min-h-[52px] w-full items-center gap-3 border-t border-line1 text-left">
+            <button key={s} type="button" onClick={() => setText(s)} className="flex min-h-13 w-full items-center gap-3 border-t border-line1 text-left">
               <span className="flex-1 font-serif text-[21px] font-light italic">{s}</span>
               <ArrowUpRight size={16} className="text-ink3" aria-hidden />
             </button>
@@ -259,7 +259,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
     )
     foot = (
       <>
-        <div className="flex h-[60px] items-center gap-2 rounded-full bg-surface pl-[22px] pr-1.5 shadow-[inset_0_0_0_1px_oklch(0.88_0.19_125_/_.7)]">
+        <div className="flex h-15 items-center gap-2 rounded-full bg-surface pl-5.5 pr-1.5 shadow-composer-strong">
           <input aria-label="what did you eat" maxLength={300} enterKeyHint="send" placeholder="e.g. two eggs and toast" value={text} onChange={(ev) => setText(ev.target.value)}
             className="h-full min-w-0 flex-1 bg-transparent text-row placeholder:text-ink3 focus:outline-none" />
           <button type="submit" aria-label="see calories" disabled={!text.trim() || saving} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-onlight disabled:opacity-50">
@@ -275,7 +275,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
     <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <form className="flex flex-1 flex-col" onSubmit={(ev) => { ev.preventDefault(); if (step === 8) { if (text.trim()) void finish(text.trim()) } else next() }}>
         <div className="flex h-14 shrink-0 items-center justify-between px-6">
-          {step === 1 && <span className="font-serif text-[26px] italic">dusk</span>}
+          {step === 1 && <span className="font-serif text-subtitle italic">dusk</span>}
           {(step === 2 || step === 3) && (
             <>
               <span aria-hidden className="flex gap-1.5">{[2, 3, 4].map((s) => <span key={s} className={`h-[3px] w-6 rounded-sm ${s <= step ? 'bg-lime' : 'bg-line2'}`} />)}</span>

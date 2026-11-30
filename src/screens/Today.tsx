@@ -262,19 +262,19 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                     </div>
                   ) : (
                     <>
-                      <p className="font-serif text-[26px] font-light italic leading-tight text-amber">{cap(d.item.name)} is new to us.</p>
+                      <p className="font-serif text-subtitle font-light italic leading-tight text-amber">{cap(d.item.name)} is new to us.</p>
                       <p className="py-1.5 text-body text-ink2">{d.candidates.length ? 'Pick the closest match.' : 'Add it once and it’s yours.'}</p>
                       {d.candidates.slice(0, 2).map((f) => {
                         const option = buildItem(d.p, f, false, '', d.item.position)
                         return (
-                          <button key={f.id} type="button" className="flex min-h-[52px] w-full items-center gap-3 border-t border-line1 text-left"
+                          <button key={f.id} type="button" className="flex min-h-13 w-full items-center gap-3 border-t border-line1 text-left"
                             onClick={() => setOverrides({ ...overrides, [d.key]: option })}>
                             <span className="flex-1 text-row">{cap(f.name)} <span className="text-small text-ink3">{amountLabel(option)}</span></span>
                             <span className="font-mono text-body text-ink2">{fmt(option.kcal)}</span>
                           </button>
                         )
                       })}
-                      <button type="button" className="min-h-[52px] w-full border-t border-line1 text-left text-row text-lime"
+                      <button type="button" className="min-h-13 w-full border-t border-line1 text-left text-row text-lime"
                         onClick={() => setDraftEdit({ key: d.key, item: d.item })}>
                         Search or add it myself
                       </button>
@@ -292,7 +292,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
         ) : (
           <>
             {plan && left !== null && (
-              <section aria-label="today so far" className="flex flex-col gap-4 pb-2 pt-4">
+              <section aria-label="today so far" className="flex flex-col gap-4.5 pb-5 pt-3">
                 <h1 className="flex flex-col gap-2">
                   <span className={`font-serif text-hero ${over ? 'text-amber' : ''}`}>{fmt(Math.abs(left))}</span>
                   <span className="text-item text-ink2">
@@ -309,7 +309,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                 {over && <p className="text-small text-ink2">One day barely moves your trend. Tomorrow’s plan stays the same.</p>}
                 <dl className="grid grid-cols-3 gap-4">
                   {(['protein', 'carbs', 'fat'] as const).map((k) => (
-                    <div key={k} className="flex flex-col gap-1.5">
+                    <div key={k} className="flex flex-col gap-1.25">
                       <dt className="label">{k}</dt>
                       <dd className="whitespace-nowrap text-body">{fmt(eaten[k])}<span className="text-ink3"> / {plan.macros[k]} g</span></dd>
                     </div>
@@ -329,7 +329,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                       onClick={() => { if (done) setOpen({ ...open, [m]: !expanded }); else { setMealPick(m); input.current?.focus() } }}
                       className="grid w-full grid-cols-[48px_minmax(0,1fr)_auto] items-start gap-3 py-3.5 text-left">
                       <span className="font-mono text-micro leading-5 text-ink3">{first ? clock(first) : '—'}</span>
-                      <span className="flex min-w-0 flex-col gap-1.5">
+                      <span className="flex min-w-0 flex-col gap-1.25">
                         <span className={`text-row ${done ? '' : 'text-ink2'}`}>{cap(m)}</span>
                         {!expanded && (
                           <span className={`truncate text-small ${m === upNext ? 'text-lime' : 'text-ink3'}`}>
@@ -340,7 +340,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                       <span className={`font-mono text-body ${done ? '' : 'text-ink3'}`}>{done ? fmt(sumMacros(items).kcal) : '+'}</span>
                     </button>
                     {expanded && (
-                      <ul className="pb-2 pl-[60px]">
+                      <ul className="pb-2 pl-15">
                         {items.map((i) => (
                           <li key={i.id}>
                             <button type="button" onClick={() => setEditing(i.id)}
@@ -389,7 +389,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
             ))}
           </div>
         )}
-        <form className="flex h-[60px] items-center gap-2 rounded-full bg-surface pl-[22px] pr-1.5 shadow-[inset_0_0_0_1px_oklch(0.88_0.19_125_/_.5)] focus-within:shadow-[inset_0_0_0_1px_oklch(0.88_0.19_125)]"
+        <form className="flex h-15 items-center gap-2 rounded-full bg-surface pl-5.5 pr-1.5 shadow-composer focus-within:shadow-composer-focus"
           onSubmit={(e) => { e.preventDefault(); void submit() }}>
           <input
             ref={input}

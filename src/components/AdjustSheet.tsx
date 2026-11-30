@@ -58,7 +58,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
         <Segmented label="sex" options={['female', 'male'] as const} value={p.sex} onChange={(sex) => set({ sex })} />
       </div>
       <div className="border-b border-line1">
-        <label className="flex min-h-[68px] items-center justify-between gap-3 border-t border-line1">
+        <label className="flex min-h-19 items-center justify-between gap-3 border-t border-line1">
           <span className="text-body text-ink2">Name</span>
           <input maxLength={40} value={p.name} onChange={(e) => set({ name: e.target.value })} className="min-h-11 min-w-0 flex-1 bg-transparent text-right text-row" />
         </label>

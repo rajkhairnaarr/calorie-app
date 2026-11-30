@@ -88,9 +88,9 @@ export function Progress() {
           <WeightChart series={series} days={weightRange === 'all' ? null : parseInt(weightRange, 10)} goal={goal} cast={cast} rate={rate} />
           <dl className="px-6 pt-4">
             {facts.map(([label, value]) => (
-              <div key={label} className="flex min-h-[52px] items-center justify-between gap-3 border-t border-line1">
+              <div key={label} className="flex min-h-13 items-center justify-between gap-3 border-t border-line1">
                 <dt className="text-body text-ink2">{label}</dt>
-                <dd className="font-serif text-[24px] font-light">{value}</dd>
+                <dd className="font-serif text-lead font-light">{value}</dd>
               </div>
             ))}
           </dl>
@@ -106,12 +106,12 @@ export function Progress() {
         </button>
       </div>
 
-      <section className="mx-6 mt-8 border-t border-line1 pt-5">
+      <section className="mx-6 mt-7 border-t border-line1 pt-5">
         <div className="flex items-center justify-between gap-3">
           <h2 className="label">Calories vs plan</h2>
           <Segmented label="range" options={RANGES} value={range} onChange={setRange} />
         </div>
-        <p className="pt-3 font-serif text-[24px] font-light leading-tight">
+        <p className="pt-3 font-serif text-lead font-light leading-tight">
           {logged.length ? `${fmt(average('kcal'))} kcal on an average logged day.` : 'Nothing logged yet.'}
         </p>
         {logged.length > 0 && <p className="label pt-2">Protein {fmt(average('protein'))} g · carbs {fmt(average('carbs'))} g</p>}

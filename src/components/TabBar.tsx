@@ -23,7 +23,7 @@ export function TabBar({ tab }: { tab: Tab }) {
         const link = (
           <a key={t} href={`#/${t}`} aria-current={on ? 'page' : undefined} className={`flex min-h-[46px] flex-col items-center justify-center gap-1 ${t === 'you' ? 'col-span-2' : ''} ${on ? 'text-lime' : 'text-ink3'}`}>
             <Icon size={22} strokeWidth={1.5} aria-hidden />
-            <span className="text-[11px] capitalize leading-none">{t}</span>
+            <span className="text-micro capitalize leading-none">{t}</span>
           </a>
         )
         if (t !== 'you') return link

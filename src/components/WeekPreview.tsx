@@ -17,7 +17,7 @@ export function WeekPreview({ highDays, height = 40, onToggle }: { highDays: num
           )
         })}
       </div>
-      <div aria-hidden className="grid grid-cols-7 gap-[5px] text-center text-[11px] font-medium leading-none text-ink2">
+      <div aria-hidden className="grid grid-cols-7 gap-[5px] text-center text-micro font-medium leading-none text-ink2">
         {NAMES.map((n) => <span key={n}>{n[0].toUpperCase()}</span>)}
       </div>
     </div>

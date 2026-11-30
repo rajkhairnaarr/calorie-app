@@ -17,7 +17,7 @@ export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; mo
   const cycling = plan.type !== 'steady'
 
   return (
-    <section className="flex shrink-0 flex-col gap-3 px-6 pt-5">
+    <section className="mx-6 mt-7 flex shrink-0 flex-col gap-3 border-t border-line1 pt-5">
       <div className="flex items-baseline justify-between">
         <h2 className="label">This week</h2>
         <span className="text-caption text-ink3">{high || low ? `${high} high · ${low} low` : 'Same every day'}</span>
