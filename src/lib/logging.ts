@@ -64,10 +64,10 @@ export function amountLabel(i: LogItem): string {
   return i.grams ? `${count} · ${i.grams} g` : count
 }
 
-/** The foods logged most for this meal in the last 14 days, newest amount of each. */
-export function recentFor(meal: Meal, today: string, entries: LogEntry[], items: LogItem[], limit = 3): LogItem[] {
-  const from = addDays(today, -14)
-  const stamp = new Map(entries.filter((e) => e.meal === meal && e.local_date >= from && e.local_date <= today).map((e) => [e.id, e.created_at]))
+/** The foods logged most for this meal (null = any) in the last `days`, newest amount of each. */
+export function recentFor(meal: Meal | null, today: string, entries: LogEntry[], items: LogItem[], limit = 3, days = 14): LogItem[] {
+  const from = addDays(today, -days)
+  const stamp = new Map(entries.filter((e) => (!meal || e.meal === meal) && e.local_date >= from && e.local_date <= today).map((e) => [e.id, e.created_at]))
   const seen = new Map<string, { n: number; item: LogItem }>()
   const rows = items.filter((i) => i.food_id && stamp.has(i.entry_id))
   rows.sort((a, b) => stamp.get(a.entry_id)!.localeCompare(stamp.get(b.entry_id)!))

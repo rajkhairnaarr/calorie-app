@@ -33,7 +33,7 @@ function Remote({ children }: { children: Children }) {
     [userId],
   )
 
-  if (userId === undefined) return <div aria-busy="true" aria-label="loading" className="mx-auto mt-2 h-[424px] max-w-[414px] rounded-art bg-track" />
+  if (userId === undefined) return <div aria-busy="true" aria-label="loading" className="mx-auto mt-6 h-40 max-w-[390px] rounded-card bg-track" />
   if (!session) return <SignIn auth={client!.auth} />
   // keyed so one account's rows can never linger into the next
   return <div key={session.userId} className="contents">{children(session)}</div>

@@ -3,7 +3,7 @@ import { planFor } from '../../lib/targets'
 import type { DayType, TargetRow } from '../../lib/types'
 import { fmt } from './common'
 
-const BAR: Record<DayType, string> = { high: 'h-[72px] bg-ink', low: 'h-10 border-[1.5px] border-line3', steady: 'h-14 bg-steady' }
+const BAR: Record<DayType, string> = { high: 'h-[72px] bg-lime', low: 'h-10 border-[1.5px] border-line3', steady: 'h-14 bg-steady' }
 
 export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; monday: string; today: string }) {
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -17,10 +17,10 @@ export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; mo
   const cycling = plan.type !== 'steady'
 
   return (
-    <section className="flex shrink-0 flex-col gap-3 px-5.5 pt-5">
+    <section className="flex shrink-0 flex-col gap-3 px-6 pt-5">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-item">this week</h2>
-        <span className="text-caption text-ink3">{high || low ? `${high} high · ${low} low` : 'same every day'}</span>
+        <h2 className="label">This week</h2>
+        <span className="text-caption text-ink3">{high || low ? `${high} high · ${low} low` : 'Same every day'}</span>
       </div>
       <ul className="grid h-[92px] grid-cols-7 items-end gap-1.5">
         {week.map((d) => {
@@ -30,7 +30,7 @@ export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; mo
           return (
             <li key={d.date} aria-current={now ? 'date' : undefined} className="relative flex flex-col items-stretch gap-1.5">
               <span aria-hidden className={`rounded-bar ${BAR[d.type]} ${ring}`} />
-              <span aria-hidden className={`text-center text-[13px] leading-none ${now ? 'font-bold' : 'font-medium'}`}>{d.long[0]}</span>
+              <span aria-hidden className={`text-center text-[13px] leading-none ${now ? 'font-bold' : 'font-medium'}`}>{d.long[0].toUpperCase()}</span>
               <span className="sr-only">{d.long}: {d.type === 'steady' ? 'steady' : `${d.type}-carb`} day{now ? ', today' : ''}</span>
             </li>
           )
@@ -38,8 +38,8 @@ export function WeekStrip({ targets, monday, today }: { targets: TargetRow[]; mo
       </ul>
       <p className="text-small !leading-[1.4] text-ink2">
         {cycling
-          ? `more carbs on high days, fewer on low days. your weekly average stays at ${fmt(plan.row.steady.kcal)} kcal.`
-          : 'steady plan: the same targets every day. you can switch to carb cycling in settings.'}
+          ? `More carbs on high days, fewer on low days. Your weekly average stays at ${fmt(plan.row.steady.kcal)} kcal.`
+          : 'Steady plan: the same targets every day. You can switch to carb cycling in Adjust plan on You.'}
       </p>
     </section>
   )

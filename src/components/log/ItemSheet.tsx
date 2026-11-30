@@ -46,14 +46,14 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
   return (
     <Sheet label={`edit ${draft.name}`} onClose={onClose}>
       <div className="flex flex-col gap-1.5">
-        <span className="text-small text-ink3">{meal} · {time}</span>
-        <h2 className="text-title">{draft.name}</h2>
+        <span className="label">{meal} · {time}</span>
+        <h2 className="font-serif text-title first-letter:uppercase">{draft.name}</h2>
       </div>
 
       {view === 'search' && (
         <div className="flex flex-col gap-2">
-          {!item.food_id && <p className="text-body text-ink2">couldn’t match “{item.name}”. pick the closest food or add it.</p>}
-          <input className={input} aria-label="search foods" placeholder="search foods" value={query} onChange={(e) => setQuery(e.target.value)} />
+          {!item.food_id && <p className="text-body text-ink2">Couldn’t match “{item.name}”. Pick the closest food or add it.</p>}
+          <input className={input} aria-label="search foods" placeholder="Search foods" value={query} onChange={(e) => setQuery(e.target.value)} />
           <ul className="flex flex-col">
             {results.map((f) => (
               <li key={f.id}>
@@ -64,7 +64,7 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
               </li>
             ))}
           </ul>
-          <button type="button" className="min-h-11 text-left text-body font-semibold" onClick={() => setView('new')}>+ add food</button>
+          <button type="button" className="min-h-11 text-left text-body font-semibold" onClick={() => setView('new')}>+ Add food</button>
         </div>
       )}
 
@@ -84,14 +84,14 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
             choose(f)
           }}
         >
-          <label className="flex flex-col gap-1 text-small text-ink2">name<input name="name" required maxLength={60} defaultValue={item.name} className={input} /></label>
+          <label className="flex flex-col gap-1 text-small text-ink2">Name<input name="name" required maxLength={60} defaultValue={item.name} className={input} /></label>
           <div className="grid grid-cols-2 gap-3">
             {FIELDS.map(([k, label]) => (
               <label key={k} className="flex flex-col gap-1 text-small text-ink2">{label}<input name={k} type="number" required min={0} max={k === 'kcal' ? 900 : 100} step="any" inputMode="decimal" className={input} /></label>
             ))}
           </div>
-          <label className="flex flex-col gap-1 text-small text-ink2">one serving, in grams<input name="default_g" type="number" min={1} max={2000} step="any" defaultValue={100} inputMode="decimal" className={input} /></label>
-          <button type="submit" className="btn-primary">add food</button>
+          <label className="flex flex-col gap-1 text-small text-ink2">One serving, in grams<input name="default_g" type="number" min={1} max={2000} step="any" defaultValue={100} inputMode="decimal" className={input} /></label>
+          <button type="submit" className="btn-primary">Add food</button>
         </form>
       )}
 
@@ -103,7 +103,7 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
               const on = draft.unit === c.unit && draft.qty === c.qty
               return (
                 <button key={c.label} type="button" aria-pressed={on} onClick={() => set(c.qty, c.unit)}
-                  className={`hit rounded-full border px-3 py-2.5 text-caption ${on ? 'border-ink bg-ink !font-semibold text-onlight' : 'border-line3'}`}>
+                  className={`hit rounded-full border px-3 py-2.5 text-caption ${on ? 'border-lime bg-lime !font-medium text-onlight' : 'border-line2'}`}>
                   {c.label}
                 </button>
               )
@@ -111,25 +111,25 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
           </div>
           <dl className="grid grid-cols-4 gap-2">
             {(['kcal', 'protein', 'carbs', 'fat'] as const).map((k) => (
-              <div key={k} className="flex flex-col gap-1.5 rounded-2xl bg-card p-3">
-                <dt className="text-micro text-ink3">{k}</dt>
-                <dd className="text-[20px] font-bold leading-none">{Math.round(draft[k])}{k !== 'kcal' && ' g'}</dd>
+              <div key={k} className="flex flex-col gap-1.5 border-t border-line1 pt-3">
+                <dt className="label">{k}</dt>
+                <dd className="font-serif text-stat">{Math.round(draft[k])}{k !== 'kcal' && ' g'}</dd>
               </div>
             ))}
           </dl>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Segmented label="meal" options={MEALS} value={meal} onChange={setMeal} />
-            <button type="button" className="hit text-small font-semibold" onClick={() => setView('search')}>swap food</button>
+            <button type="button" className="hit text-small font-semibold" onClick={() => setView('search')}>Swap food</button>
           </div>
-          <span className="text-small text-ink2">or just type it: “make the {draft.name.split(',')[0]} 200g”</span>
+          <span className="text-small text-ink2">Or just type it: “make the {draft.name.split(',')[0]} 200g”</span>
         </>
       )}
 
       <div className="flex items-center gap-2.5">
-        <button type="button" className="min-h-11 px-3.5 text-body text-ink2" onClick={onRemove}>remove</button>
+        <button type="button" className="min-h-11 px-3.5 text-body text-ink2" onClick={onRemove}>Remove</button>
         {view === 'edit'
-          ? <button type="button" className="btn-primary flex-1" onClick={() => onSave(draft, meal, added)}>save</button>
-          : <button type="button" className="btn-primary flex-1" onClick={onClose}>close</button>}
+          ? <button type="button" className="btn-primary flex-1" onClick={() => onSave(draft, meal, added)}>Save</button>
+          : <button type="button" className="btn-primary flex-1" onClick={onClose}>Close</button>}
       </div>
     </Sheet>
   )

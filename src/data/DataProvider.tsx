@@ -46,7 +46,7 @@ export function DataProvider({ store, children }: { store: Store; children: Reac
         <DataContext.Provider value={{ data, ...api }}>{children}</DataContext.Provider>
       ) : (
         <div aria-busy="true" aria-label="loading" className="mx-auto flex max-w-[430px] flex-col gap-3 p-2">
-          <div className="h-[424px] rounded-art bg-track" />
+          <div className="h-40 rounded-card bg-track" />
           <div className="mx-3.5 h-3 rounded bg-track" />
           <div className="mx-3.5 h-3 w-2/3 rounded bg-track" />
         </div>

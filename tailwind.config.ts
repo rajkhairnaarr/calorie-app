@@ -1,42 +1,42 @@
 import type { Config } from 'tailwindcss'
 
-// dusk tokens: the single source for colour, type, radius and spacing.
-const hatch = 'repeating-linear-gradient(135deg, rgba(242,241,236,.6) 0 3px, rgba(242,241,236,.18) 3px 6px)'
+// dusk v3 tokens (design/Dusk v3.dc.html): the single source for colour, type, radius and spacing.
+const ok = (l: number, c = 0.006, h = 265) => `oklch(${l} ${c} ${h} / <alpha-value>)`
+const hatch = 'repeating-linear-gradient(135deg, oklch(.78 .13 70) 0 3px, oklch(.78 .13 70 / .35) 3px 6px)'
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        canvas: '#13110f', bg: '#1e1b18', sheet: '#282623', surface: '#302d2b', active: '#3a3a35',
-        track: '#3a3835', steady: '#403d39',
-        ink: '#f2f1ec', ink2: '#c9c9bf', ink3: '#9a9a90', onlight: '#131312', dots: '#77776e',
-        line1: '#34342e', line2: '#3c3c36', line3: '#4a4a44',
-        glass: 'rgba(255,255,255,0.22)', glassdark: 'rgba(16,16,14,0.62)',
-        card: 'rgba(255,255,255,0.06)', tint: 'rgba(255,255,255,0.09)',
-        scrim: 'rgba(16,16,12,0.55)',
+        canvas: ok(0.13), bg: ok(0.16), sheet: ok(0.2), surface: ok(0.21), active: ok(0.32),
+        track: ok(0.27), steady: ok(0.38),
+        ink: '#f2f1ee', ink2: '#a6a8b0', ink3: '#8d9099', onlight: '#14160a', dots: '#6f727c',
+        line1: ok(0.27), line2: ok(0.34), line3: ok(0.4),
+        lime: ok(0.88, 0.19, 125), amber: ok(0.78, 0.13, 70),
+        card: 'rgba(255,255,255,0.05)', tint: 'rgba(255,255,255,0.07)', scrim: 'rgba(0,0,0,0.55)',
       },
-      fontFamily: { sans: ['"Familjen Grotesk"', 'sans-serif'] },
+      fontFamily: { sans: ['Geist', 'sans-serif'], serif: ['Newsreader', 'serif'], mono: ['"IBM Plex Mono"', 'monospace'] },
+      // nothing heavier than 500
+      fontWeight: { semibold: '500', bold: '500' },
       fontSize: {
-        display: ['64px', { lineHeight: '1', fontWeight: '700', letterSpacing: '-0.04em' }],
-        stepper: ['52px', { lineHeight: '1', fontWeight: '700', letterSpacing: '-0.03em' }],
-        headline: ['33px', { lineHeight: '1.08', fontWeight: '500', letterSpacing: '-0.02em' }],
-        title: ['26px', { lineHeight: '1.1', fontWeight: '600' }],
-        stat: ['22px', { lineHeight: '1', fontWeight: '700' }],
-        item: ['16px', { lineHeight: '1', fontWeight: '600' }],
-        eyebrow: ['15px', { lineHeight: '1.3', fontWeight: '500' }],
-        body: ['15px', { lineHeight: '1.4' }],
+        hero: ['112px', { lineHeight: '0.85', fontWeight: '300', letterSpacing: '-0.05em' }],
+        display: ['72px', { lineHeight: '0.9', fontWeight: '300', letterSpacing: '-0.04em' }],
+        stepper: ['52px', { lineHeight: '1', fontWeight: '300', letterSpacing: '-0.03em' }],
+        headline: ['44px', { lineHeight: '1.02', fontWeight: '300', letterSpacing: '-0.03em' }],
+        title: ['30px', { lineHeight: '1.1', fontWeight: '300', letterSpacing: '-0.02em' }],
+        stat: ['28px', { lineHeight: '1', fontWeight: '300' }],
+        row: ['17px', { lineHeight: '1.2' }],
+        item: ['16px', { lineHeight: '1.2' }],
+        eyebrow: ['12px', { lineHeight: '1.3', letterSpacing: '0.04em' }],
+        body: ['15px', { lineHeight: '1.45' }],
         small: ['14px', { lineHeight: '1.3' }],
-        caption: ['13px', { lineHeight: '1', fontWeight: '500' }],
-        micro: ['12px', { lineHeight: '1', fontWeight: '500' }],
+        caption: ['13px', { lineHeight: '1.2' }],
+        micro: ['12px', { lineHeight: '1' }],
       },
-      borderRadius: { art: '36px', sheet: '32px', option: '26px', card: '18px', cardlg: '20px', row: '10px', bar: '12px' },
+      borderRadius: { sheet: '28px', card: '18px', row: '10px', bar: '12px' },
       spacing: { 4.5: '18px', 5.5: '22px', 6.5: '26px', 8.5: '34px', 11: '44px', 13: '52px', 14: '56px' },
-      backgroundImage: {
-        hatch,
-        art: 'linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 30%, rgba(14,14,10,.6) 100%)',
-        artfull: 'linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(14,14,10,.64) 100%)',
-      },
+      backgroundImage: { hatch },
       keyframes: {
         rise: { from: { opacity: '0', transform: 'translateY(8px)' } },
         fade: { from: { opacity: '0' } },

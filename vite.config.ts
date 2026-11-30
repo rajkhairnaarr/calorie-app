@@ -16,8 +16,8 @@ export default defineConfig({
         start_url: '/calorie-app/',
         scope: '/calorie-app/',
         display: 'standalone',
-        background_color: '#1e1b18',
-        theme_color: '#1e1b18',
+        background_color: '#0c0d10',
+        theme_color: '#0c0d10',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

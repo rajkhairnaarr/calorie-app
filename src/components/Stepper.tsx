@@ -4,7 +4,7 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /** Big − value + control. The value can also be typed. */
 export function Stepper({ label, unit, value, step, min, max, onChange }: Props) {
-  const btn = 'flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/10 text-[26px] font-medium'
+  const btn = 'flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line2 text-[24px]'
   return (
     <div className="flex items-center justify-between gap-2">
       <button type="button" aria-label={`less ${label}`} className={btn} onClick={() => onChange(clamp(value - step, min, max))}>−</button>
@@ -20,9 +20,9 @@ export function Stepper({ label, unit, value, step, min, max, onChange }: Props)
             e.target.value = String(value)
           }}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="w-[3.4ch] min-w-0 bg-transparent text-center text-stepper"
+          className="w-[3.4ch] min-w-0 bg-transparent text-center font-serif text-stepper"
         />
-        <span className="text-[20px] font-medium text-white/70">{unit}</span>
+        <span className="text-body text-ink2">{unit}</span>
       </label>
       <button type="button" aria-label={`more ${label}`} className={btn} onClick={() => onChange(clamp(value + step, min, max))}>+</button>
     </div>

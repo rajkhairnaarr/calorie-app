@@ -6,7 +6,7 @@ export function WeekPreview({ highDays, height = 40, onToggle }: { highDays: num
       <div className="grid grid-cols-7 items-end gap-[5px]" style={{ height: onToggle ? Math.max(height, 44) : height }}>
         {NAMES.map((name, d) => {
           const high = highDays.includes(d)
-          const cls = `w-full rounded-[8px] ${high ? 'bg-ink' : 'border-[1.5px] border-white/40'}`
+          const cls = `w-full rounded-[8px] ${high ? 'bg-lime' : 'border-[1.5px] border-line3'}`
           const style = { height: high ? height * 0.9 : height * 0.5 }
           return onToggle ? (
             <button key={name} type="button" aria-pressed={high} aria-label={`${name} high-carb`} onClick={() => onToggle(d)} className="flex h-full items-end">
@@ -18,7 +18,7 @@ export function WeekPreview({ highDays, height = 40, onToggle }: { highDays: num
         })}
       </div>
       <div aria-hidden className="grid grid-cols-7 gap-[5px] text-center text-[11px] font-medium leading-none text-ink2">
-        {NAMES.map((n) => <span key={n}>{n[0]}</span>)}
+        {NAMES.map((n) => <span key={n}>{n[0].toUpperCase()}</span>)}
       </div>
     </div>
   )

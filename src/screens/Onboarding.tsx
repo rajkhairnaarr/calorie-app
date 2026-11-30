@@ -1,231 +1,298 @@
+import { ArrowUp, ArrowUpRight, Check, ChevronLeft } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft } from 'lucide-react'
-import { ArtCard } from '../components/ArtCard'
+import { goalProblem, NumberRow, PaceList, proteinFor, Row, suggestedGoal } from '../components/PlanFields'
 import { Stepper } from '../components/Stepper'
-import { WeekPreview } from '../components/WeekPreview'
-import { useData } from '../data/context'
 import { localDate } from '../lib/dates'
-import { ACTIVITY, computeTargets, DEFAULT_HIGH_DAYS, energy, goalEta, PROTEIN_OPTIONS, SPEED_OPTIONS } from '../lib/targets'
-import type { Profile } from '../lib/types'
+import { ACTIVITY, computeTargets, DEFAULT_HIGH_DAYS, energy, goalDate } from '../lib/targets'
+import { shortDate } from '../lib/trend'
+import type { Goal, Profile } from '../lib/types'
+import { useSavePlan } from '../lib/useSavePlan'
 
-const STEPS = ['name', 'sex', 'age', 'height', 'weight', 'goal', 'speed', 'activity', 'eating pattern'] as const
+type Draft = Omit<Profile, 'id'>
 
-const DEFAULTS: Omit<Profile, 'id'> = {
-  name: '', sex: 'male', age: 28, height_cm: 170, weight_kg: 70, goal_weight_kg: 65, goal: 'lose', speed: 0.45,
-  activity: 1.375, protein_per_kg: 1.6, pattern: 'steady', high_days: DEFAULT_HIGH_DAYS,
+const DEFAULTS: Draft = {
+  name: '', sex: 'female', age: 28, height_cm: 165, weight_kg: 70, goal_weight_kg: 65, goal: 'lose', speed: 0.5,
+  activity: 1.375, protein_per_kg: 1.8, pattern: 'steady', high_days: DEFAULT_HIGH_DAYS,
 }
 
-const fmt = (n: number) => n.toLocaleString('en-IN')
-const range = (a: number, b: number) => (a === b ? `${a}` : `${Math.min(a, b)}–${Math.max(a, b)}`)
+// the sample rows are what the parser and food list really give for this text
+const HOOK = [['2 eggs, 2 slices brown bread', '289'], ['1 katori dal, 2 roti', '331'], ['half a paratha', '89'], ['1 bowl poha', '325']]
+const DEMO = [['Rice', '1 bowl · 250 g', '“a bowl” → 1 bowl', '293'], ['Beer', '1 serving · 330 g', '“a beer” → 330 g', '142']]
+const TRY = ['coffee with a splash of milk', '2 slices of pizza', '1 bowl poha', '2 idli, sambar']
+const WEEKS = [71.8, 71.6, 71.7, 71.9, 71.4, 71.5, 71.6, 71.2, 71.5, 71, 71.3, 71.1, 70.8, 71.2, 71, 70.7, 70.9, 70.5, 70.8, 70.6, 71.4, 70.9, 70.7, 70.6, 70.8, 70.4, 70, 70.5, 70.3]
 
-function Option({ on, title, hint, onClick, children }: { on: boolean; title: string; hint?: string; onClick: () => void; children?: ReactNode }) {
+const fmt = (n: number) => n.toLocaleString('en-IN')
+
+function TrendArt() {
+  const x = (i: number) => 6 + i * (330 / 28)
+  const y = (v: number) => 30 + ((72.2 - v) / 2.4) * 160
+  const line = WEEKS.reduce<number[]>((t, v) => [...t, (t.at(-1) ?? v) + 0.15 * (v - (t.at(-1) ?? v))], [])
   return (
-    <div className={`rounded-option ${on ? 'bg-bg text-ink' : 'bg-white/20'}`}>
-      <button type="button" aria-pressed={on} onClick={onClick} className="flex min-h-11 w-full flex-col gap-1.5 px-5 py-4 text-left">
-        <span className="flex w-full items-center justify-between text-[17px] font-semibold leading-none">
-          {title}
-          <span aria-hidden className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${on ? 'bg-ink text-onlight' : ''}`}>{on ? '✓' : ''}</span>
-        </span>
-        {hint && <span className={`text-small ${on ? 'text-ink2' : 'text-white/90'}`}>{hint}</span>}
-      </button>
-      {on && children && <div className="px-5 pb-4">{children}</div>}
-    </div>
+    <figure className="m-0">
+      <svg viewBox="0 0 342 200" className="block w-full overflow-visible" role="img" aria-label="four weeks of weigh-ins with one jump of 0.8 kg after a wedding, while the trend line barely moves">
+        <path d="M0 30H342M0 110H342M0 190H342" className="stroke-line1" fill="none" />
+        {WEEKS.map((v, i) => i !== 20 && <circle key={i} cx={x(i)} cy={y(v)} r="2" className="fill-dots" />)}
+        <path d={line.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('')} fill="none" className="stroke-lime" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx={x(20)} cy={y(WEEKS[20])} r="4.5" className="fill-amber" />
+        <path d={`M${x(20)} ${y(WEEKS[20]) - 6}V40`} className="stroke-amber" />
+        <text x={x(20) - 4} y="14" className="fill-amber font-mono text-[12px]">SAT · WEDDING</text>
+        <text x={x(20) - 4} y="32" className="fill-ink text-[13px]">Scale +0.8 kg</text>
+      </svg>
+      <figcaption className="label flex justify-between pt-2.5"><span>4 weeks</span><span>Trend barely moved</span></figcaption>
+    </figure>
   )
 }
 
-function Panel({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-4 rounded-option bg-glassdark px-5 py-4">{children}</div>
+function PlanArt({ from, to, label }: { from: number; to: number; label: string }) {
+  const y = (v: number) => 14 + ((Math.max(from, to) + 0.6 - v) / (Math.abs(from - to) + 1.2)) * 130
+  const line = Array.from({ length: 31 }, (_, i) => `${6 + (i / 30) * 330} ${y(from + (to - from) * (1 - (1 - i / 30) ** 1.25))}`).join('L')
+  return (
+    <figure className="m-0">
+      <svg viewBox="0 0 342 150" className="block w-full overflow-visible" role="img" aria-label={`weight from ${from} to ${to} kg`}>
+        <path d={`M${line}L336 150L6 150Z`} className="fill-lime/10" />
+        <path d={`M${line}`} className="stroke-lime" strokeWidth="2" fill="none" />
+        <circle cx="6" cy={y(from)} r="5" className="fill-ink" />
+        <circle cx="336" cy={y(to)} r="6" className="fill-lime" />
+        <circle cx="336" cy={y(to)} r="12" fill="none" className="stroke-lime/40" />
+      </svg>
+      <figcaption className="label flex justify-between pt-2.5"><span className="text-ink">Today {from}</span><span>{label}</span><span className="text-lime">{to} kg</span></figcaption>
+    </figure>
+  )
 }
 
-export function Onboarding({ userId, existing, onDone }: { userId: string; existing?: Profile; onDone?: () => void }) {
-  const { data, put } = useData()
-  const [step, setStep] = useState(0)
-  const [p, setP] = useState<Omit<Profile, 'id'>>(existing ?? DEFAULTS)
-  const set = (patch: Partial<typeof p>) => setP((v) => ({ ...v, ...patch }))
-  const name = p.name.trim()
-
-  const goalProblem =
-    p.goal === 'lose' && p.goal_weight_kg >= p.weight_kg ? 'pick a goal weight below your current weight.'
-    : p.goal === 'gain' && p.goal_weight_kg <= p.weight_kg ? 'pick a goal weight above your current weight.'
-    : ''
+export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstText: string) => void }) {
+  const save = useSavePlan()
+  const [step, setStep] = useState(1)
+  const [p, setP] = useState(DEFAULTS)
+  const [text, setText] = useState('')
+  const [saving, setSaving] = useState(false)
+  const set = (patch: Partial<Draft>) => setP((v) => ({ ...v, ...patch }))
+  const problem = goalProblem(p)
   const t = computeTargets(p)
   const e = energy(p)
-  const cycling = p.pattern === 'cycling' && p.high_days.length > 0
-  const blocked = (step === 0 && !name) || (step === 5 && !!goalProblem)
+  const today = localDate()
+  const reach = goalDate(p.weight_kg, p.goal_weight_kg, e.actualRate, today)
 
-  const suggested = (goal: Profile['goal'], kg: number) =>
-    Math.min(250, Math.max(30, goal === 'maintain' ? kg : kg + (goal === 'lose' ? -5 : 4)))
-
-  // a chosen goal weight survives re-tapping the same goal, or a weigh-in edit that keeps it valid
-  const setGoal = (goal: Profile['goal']) => {
-    if (goal !== p.goal) set({ goal, goal_weight_kg: suggested(goal, p.weight_kg) })
+  const setGoal = (goal: Goal) => {
+    if (goal !== p.goal) set({ goal, goal_weight_kg: suggestedGoal(goal, p.weight_kg), protein_per_kg: proteinFor(goal) })
   }
-
   const setWeight = (weight_kg: number) => {
-    if (weight_kg === p.weight_kg) return
-    const keep = !!existing && (p.goal === 'lose' ? p.goal_weight_kg < weight_kg : p.goal === 'gain' && p.goal_weight_kg > weight_kg)
-    set({ weight_kg, goal_weight_kg: keep ? p.goal_weight_kg : suggested(p.goal, weight_kg) })
+    if (weight_kg !== p.weight_kg) set({ weight_kg, goal_weight_kg: suggestedGoal(p.goal, weight_kg) })
+  }
+  const finish = async (firstText: string) => {
+    if (saving) return
+    setSaving(true)
+    await save({ ...p, id: userId })
+    onDone(firstText)
   }
 
-  const toggleDay = (d: number) => {
-    const next = p.high_days.includes(d) ? p.high_days.filter((x) => x !== d) : [...p.high_days, d].sort()
-    if (next.length >= 1 && next.length <= 4) set({ high_days: next })
+  const next = () => setStep((s) => s + 1)
+  const button = (label: string, disabled = false) => <button type="submit" disabled={disabled} className="btn-primary">{label}</button>
+
+  let body: ReactNode
+  let foot: ReactNode
+  if (step === 1) {
+    body = (
+      <>
+        <h1 className="h-page !text-[54px] !leading-[0.98]">Calorie counting, minus the counting.</h1>
+        <div>
+          <p className="label pb-3">You type · dusk counts</p>
+          {HOOK.map(([line, kcal], i) => (
+            <p key={line} className={`flex min-h-[52px] items-center gap-3 border-t border-line1 text-[18px] ${i === 3 ? 'text-lime' : ''}`}>
+              <span className="flex-1">{line}</span><span className="font-mono text-body">{kcal}</span>
+            </p>
+          ))}
+        </div>
+      </>
+    )
+    foot = <><p className="pb-3 text-body text-ink2">No barcodes. No database to search. No kitchen scale.</p>{button('Show me how')}</>
+  } else if (step === 2) {
+    body = (
+      <>
+        <p className="font-serif text-[34px] font-light italic leading-tight">“a bowl of rice and a beer”</p>
+        <p className="label !text-lime">Dusk heard</p>
+        <ul>
+          {DEMO.map(([name, portion, why, kcal]) => (
+            <li key={name} className="flex items-start gap-3 border-t border-line1 py-4">
+              <span className="flex flex-1 flex-col gap-2">
+                <span className="text-[19px]">{name}</span>
+                <span className="text-small">{portion}</span>
+                <span className="font-mono text-micro text-ink3">{why}</span>
+              </span>
+              <span className="font-mono text-row">{kcal}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto flex flex-col gap-3">
+          <h2 className="font-serif text-[38px] font-light leading-none">Write it the way you’d text a friend.</h2>
+          <p className="text-body text-ink2">Grams, cups, slices, katoris. dusk picks the portion, and you can change it with one tap.</p>
+        </div>
+      </>
+    )
+    foot = button('Next')
+  } else if (step === 3) {
+    body = (
+      <>
+        <h1 className="h-page">One big dinner won’t undo your week.</h1>
+        <TrendArt />
+        <p className="text-item leading-normal text-ink2">Your weight swings up to a kilo a day from water and salt. dusk follows the line underneath, so a heavy day reads as what it is: one day. Going over shows in amber, never red.</p>
+      </>
+    )
+    foot = button('Build my plan')
+  } else if (step === 4) {
+    body = (
+      <>
+        <h1 className="h-page">What do you want from this?</h1>
+        <div role="group" aria-label="goal" className="border-b border-line1">
+          {([['lose', 'Lose weight', 'Steady, no crash diets'], ['maintain', 'Hold steady', 'Eat well and stay where you are'], ['gain', 'Gain weight', 'Build up with a small surplus']] as const).map(([goal, title, hint]) => (
+            <button key={goal} type="button" aria-pressed={p.goal === goal} onClick={() => setGoal(goal)} className="flex min-h-[84px] w-full items-center gap-4 border-t border-line1 text-left">
+              <span className="flex flex-1 flex-col gap-1.5">
+                <span className={`text-[22px] ${p.goal === goal ? 'text-lime' : ''}`}>{title}</span>
+                <span className="text-body text-ink2">{hint}</span>
+              </span>
+              <span aria-hidden className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-onlight ${p.goal === goal ? 'bg-lime' : 'border-[1.5px] border-line3'}`}>
+                {p.goal === goal && <Check size={14} strokeWidth={2.5} />}
+              </span>
+            </button>
+          ))}
+        </div>
+      </>
+    )
+    foot = button('Continue')
+  } else if (step === 5) {
+    body = (
+      <>
+        <h1 className="h-page">A few numbers about you.</h1>
+        <div role="group" aria-label="sex, used only for the calorie formula" className="flex gap-6">
+          {(['female', 'male'] as const).map((s) => (
+            <button key={s} type="button" aria-pressed={p.sex === s} onClick={() => set({ sex: s })} className={`hit border-b-[1.5px] pb-2 text-row capitalize ${p.sex === s ? 'border-lime' : 'border-transparent text-ink3'}`}>{s}</button>
+          ))}
+        </div>
+        <div className="border-b border-line1">
+          <Row>
+            <label htmlFor="name" className="text-body text-ink2">Name</label>
+            <input id="name" maxLength={40} placeholder="your name" value={p.name} onChange={(ev) => set({ name: ev.target.value })}
+              className="min-h-11 min-w-0 flex-1 bg-transparent text-right font-serif text-[30px] font-light placeholder:text-ink3" />
+          </Row>
+          <NumberRow label="Age" unit="years" value={p.age} min={18} max={100} onChange={(age) => set({ age: Math.round(age) })} />
+          <NumberRow label="Height" unit="cm" value={p.height_cm} min={120} max={230} onChange={(height_cm) => set({ height_cm })} />
+          <NumberRow label="Weight" unit="kg" value={p.weight_kg} min={30} max={250} onChange={setWeight} />
+          <Row>
+            <label htmlFor="activity" className="text-body text-ink2">Activity</label>
+            <select id="activity" value={p.activity} onChange={(ev) => set({ activity: Number(ev.target.value) })} className="min-h-11 bg-transparent text-right text-row">
+              {ACTIVITY.map((a) => <option key={a.factor} value={a.factor} className="bg-sheet">{a.label}</option>)}
+            </select>
+          </Row>
+        </div>
+        <p className="text-small text-ink3">Only used to estimate how much energy you burn.</p>
+      </>
+    )
+    foot = button('Continue', !p.name.trim())
+  } else if (step === 6) {
+    const m2 = (p.height_cm / 100) ** 2
+    body = (
+      <>
+        <h1 className="h-page !text-[40px]">{p.goal === 'maintain' ? 'Holding where you are.' : 'Where to, and how fast?'}</h1>
+        {p.goal === 'maintain' ? (
+          <p className="text-item text-ink2">About {fmt(t.steady.kcal)} kcal a day keeps you at {p.weight_kg} kg.</p>
+        ) : (
+          <>
+            <div className="flex flex-col gap-2">
+              <p className="label text-center">Goal weight</p>
+              <Stepper label="goal weight" unit="kg" value={p.goal_weight_kg} step={0.5} min={30} max={250} onChange={(goal_weight_kg) => set({ goal_weight_kg })} />
+              <p role={problem ? 'alert' : undefined} className={`text-center text-caption ${problem ? 'text-amber' : 'text-ink3'}`}>
+                {problem || `${Math.abs(p.weight_kg - p.goal_weight_kg).toFixed(1)} kg to go · healthy range at ${p.height_cm} cm is ${Math.round(18.5 * m2)}–${Math.round(24.9 * m2)} kg`}
+              </p>
+            </div>
+            <PaceList p={p} onPick={(speed) => set({ speed })} />
+          </>
+        )}
+      </>
+    )
+    foot = button('Show my plan', !!problem)
+  } else if (step === 7) {
+    const weeks = reach ? Math.round((p.weight_kg - p.goal_weight_kg) / e.actualRate) : null
+    body = (
+      <>
+        <p className="label !text-lime">Your plan is ready</p>
+        {reach ? (
+          <>
+            <h1 className="flex flex-col gap-3">
+              <span className="font-serif text-title">You reach {p.goal_weight_kg} kg by</span>
+              <span className="whitespace-nowrap font-serif text-[96px] font-light leading-[0.9] tracking-[-0.05em] text-lime">{shortDate(reach, today)}</span>
+            </h1>
+            <PlanArt from={p.weight_kg} to={p.goal_weight_kg} label={`${weeks} weeks`} />
+          </>
+        ) : (
+          <h1 className="h-page">
+            {p.goal === 'maintain' ? `You hold steady at ${p.weight_kg} kg.` : `The safety limits leave no room to ${p.goal} weight. Try a higher activity level.`}
+          </h1>
+        )}
+        <dl className="mt-auto grid grid-cols-3 border-t border-line1">
+          {[[fmt(t.steady.kcal), 'kcal a day'], [`${t.steady.protein} g`, 'protein a day'], ['0', 'foods off-limits']].map(([v, l]) => (
+            <div key={l} className="flex flex-col-reverse justify-end gap-1.5 pr-3 pt-4">
+              <dt className="text-caption text-ink2">{l}</dt>
+              <dd className="font-serif text-[30px] font-light leading-none">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-caption text-ink3">You burn about {fmt(Math.round(e.tdee))} kcal a day (Mifflin–St Jeor × your activity level).</p>
+      </>
+    )
+    foot = button('Log my first meal')
+  } else {
+    body = (
+      <>
+        <p className="label">Last step</p>
+        <h1 className="h-page">What did you eat last?</h1>
+        <p className="text-item leading-normal text-ink2">Type it any way you like. You’ll see the calories before anything is saved.</p>
+        <div className="pt-4">
+          <p className="label pb-2.5">Or try one</p>
+          {TRY.map((s) => (
+            <button key={s} type="button" onClick={() => setText(s)} className="flex min-h-[52px] w-full items-center gap-3 border-t border-line1 text-left">
+              <span className="flex-1 font-serif text-[21px] font-light italic">{s}</span>
+              <ArrowUpRight size={16} className="text-ink3" aria-hidden />
+            </button>
+          ))}
+        </div>
+      </>
+    )
+    foot = (
+      <>
+        <div className="flex h-[60px] items-center gap-2 rounded-full bg-surface pl-[22px] pr-1.5 shadow-[inset_0_0_0_1px_oklch(0.88_0.19_125_/_.7)]">
+          <input aria-label="what did you eat" maxLength={300} enterKeyHint="send" placeholder="e.g. two eggs and toast" value={text} onChange={(ev) => setText(ev.target.value)}
+            className="h-full min-w-0 flex-1 bg-transparent text-row placeholder:text-ink3 focus:outline-none" />
+          <button type="submit" aria-label="see calories" disabled={!text.trim() || saving} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-onlight disabled:opacity-50">
+            <ArrowUp size={20} strokeWidth={1.75} aria-hidden />
+          </button>
+        </div>
+        <button type="button" disabled={saving} onClick={() => void finish('')} className="min-h-11 text-body text-ink2">I’ll start at my next meal</button>
+      </>
+    )
   }
-
-  const save = async () => {
-    const today = localDate()
-    const profile: Profile = { ...p, name, id: userId, goal_weight_kg: p.goal === 'maintain' ? p.weight_kg : p.goal_weight_kg }
-    const sameDay = data.targets.find((r) => r.effective_from === today)
-    // both rows land in state at once, so a second tap reuses today's target id
-    await Promise.all([
-      put('profiles', [profile]),
-      put('targets', [{ id: sameDay?.id ?? crypto.randomUUID(), effective_from: today, pattern: p.pattern, high_days: p.high_days, ...computeTargets(profile) }]),
-    ])
-    if (!data.weight_logs.length) await put('weight_logs', [{ id: crypto.randomUUID(), local_date: today, kg: p.weight_kg }])
-    onDone?.()
-  }
-
-  const plan = step === STEPS.length
-  const question = [
-    'what should we call you?', 'what is your sex?', 'how old are you?', 'how tall are you?', 'what do you weigh?',
-    'what are you aiming for?', p.goal === 'maintain' ? 'how much protein?' : 'how fast do you want to go?',
-    'how active is a normal week?', 'should every day look the same?',
-  ][step]
-
-  const eta = goalEta(p.weight_kg, p.goal_weight_kg, e.actualRate, localDate())
-  const summary =
-    p.goal === 'maintain' ? 'to hold your weight where it is.'
-    : eta ? `to ${p.goal} about ${Math.abs(e.actualRate).toFixed(2)} kg a week and reach ${p.goal_weight_kg} kg around ${eta}.`
-    : `the safety limits leave no room to ${p.goal} weight on this plan. try a higher activity level.`
-
-  const rows = [
-    ['protein', `${t.steady.protein} g`, 'every day'],
-    ['carbs', `${range(t.low.carbs, t.high.carbs)} g`, cycling ? 'by day' : 'every day'],
-    ['fat', `${range(t.high.fat, t.low.fat)} g`, cycling ? 'by day' : 'every day'],
-  ]
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col">
-      <ArtCard slot={1 + (plan ? 0 : 1)} full>
-        <form
-          className="flex flex-1 flex-col"
-          onSubmit={(ev) => {
-            ev.preventDefault()
-            if (blocked) return
-            if (plan) void save()
-            else setStep(step + 1)
-          }}
-        >
-          <div className="flex items-center gap-3.5">
-            <button
-              type="button"
-              aria-label="back"
-              onClick={() => (step ? setStep(step - 1) : onDone?.())}
-              className={`hit flex h-10 w-10 items-center justify-center rounded-full bg-glass ${!step && !existing ? 'invisible' : ''}`}
-            >
-              <ArrowLeft size={18} aria-hidden />
-            </button>
-            <div role="progressbar" aria-label="setup progress" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={Math.min(step + 1, STEPS.length)} className="flex flex-1 gap-1">
-              {STEPS.map((s, i) => <span key={s} className={`h-[3px] flex-1 rounded-sm ${i <= step ? 'bg-white' : 'bg-white/35'}`} />)}
-            </div>
-          </div>
-
-          <p className="mt-8.5 text-eyebrow text-white/90">
-            {plan ? `your plan, ${name.toLowerCase()}` : `${step === STEPS.length - 1 ? 'almost done · ' : ''}${STEPS[step]}`}
-          </p>
-          <h1 className="mt-2 text-headline">{plan ? `about ${fmt(t.steady.kcal)} kcal a day` : question}</h1>
-          {plan && <p className="mt-2.5 text-body text-white/90">{summary}</p>}
-          <div className="min-h-5 flex-1" />
-
-          <div className="flex flex-col gap-2">
-            {step === 0 && (
-              <input
-                autoFocus aria-label="your name" placeholder="your name" maxLength={40} value={p.name}
-                onChange={(ev) => set({ name: ev.target.value })}
-                className="h-14 rounded-full bg-glassdark px-5 text-[17px] text-white placeholder:text-ink2"
-              />
-            )}
-            {step === 1 && (['male', 'female'] as const).map((s) => (
-              <Option key={s} on={p.sex === s} title={s} onClick={() => set({ sex: s })} />
-            ))}
-            {step === 1 && <p className="px-1 text-caption text-white/90">used only for the calorie formula.</p>}
-            {step === 2 && <Panel><Stepper label="age" unit="yrs" value={p.age} step={1} min={18} max={100} onChange={(age) => set({ age })} /></Panel>}
-            {step === 3 && <Panel><Stepper label="height" unit="cm" value={p.height_cm} step={1} min={120} max={230} onChange={(height_cm) => set({ height_cm })} /></Panel>}
-            {step === 4 && <Panel><Stepper label="weight" unit="kg" value={p.weight_kg} step={0.5} min={30} max={250} onChange={setWeight} /></Panel>}
-            {step === 5 && (
-              <>
-                {(['lose', 'maintain', 'gain'] as const).map((g) => (
-                  <Option key={g} on={p.goal === g} title={g === 'maintain' ? 'stay where i am' : `${g} weight`} onClick={() => setGoal(g)} />
-                ))}
-                {p.goal !== 'maintain' && (
-                  <Panel>
-                    <span className="text-caption text-ink2">goal weight</span>
-                    <Stepper label="goal weight" unit="kg" value={p.goal_weight_kg} step={0.5} min={30} max={250} onChange={(goal_weight_kg) => set({ goal_weight_kg })} />
-                    {goalProblem && <p role="alert" className="text-small">{goalProblem}</p>}
-                  </Panel>
-                )}
-              </>
-            )}
-            {step === 6 && (
-              <>
-                {p.goal !== 'maintain' && SPEED_OPTIONS.map((s, i) => (
-                  <Option key={s} on={p.speed === s} title={`${s} kg a week`} hint={['gentle', 'steady', 'fast'][i]} onClick={() => set({ speed: s })} />
-                ))}
-                <Panel>
-                  <span id="protein-label" className="text-caption text-ink2">protein, grams per kg of body weight</span>
-                  <div role="group" aria-labelledby="protein-label" className="grid grid-cols-4 gap-2">
-                    {PROTEIN_OPTIONS.map((v) => (
-                      <button key={v} type="button" aria-pressed={p.protein_per_kg === v} onClick={() => set({ protein_per_kg: v })}
-                        className={`min-h-11 rounded-full text-caption ${p.protein_per_kg === v ? 'bg-ink !font-semibold text-onlight' : 'border border-line3'}`}>
-                        {v.toFixed(1)}
-                      </button>
-                    ))}
-                  </div>
-                </Panel>
-              </>
-            )}
-            {step === 7 && ACTIVITY.map((a) => (
-              <Option key={a.factor} on={p.activity === a.factor} title={a.label} onClick={() => set({ activity: a.factor })} />
-            ))}
-            {step === 8 && (
-              <>
-                <Option on={p.pattern === 'steady'} title="steady" hint={`same targets every day: ${fmt(t.steady.kcal)} kcal, ${t.steady.carbs} g carbs`} onClick={() => set({ pattern: 'steady' })} />
-                <Option on={p.pattern === 'cycling'} title="carb cycling" hint="more carbs on training days, fewer on rest days. protein stays the same." onClick={() => set({ pattern: 'cycling' })}>
-                  <div className="flex flex-col gap-2.5">
-                    <WeekPreview highDays={p.high_days} height={48} onToggle={toggleDay} />
-                    <div className="flex justify-between gap-2 text-micro leading-snug text-ink2">
-                      <span>high · {fmt(t.high.kcal)} kcal · {t.high.carbs} g carbs</span>
-                      <span>low · {fmt(t.low.kcal)} · {t.low.carbs} g</span>
-                    </div>
-                    <span className="text-caption !font-semibold">you still average {fmt(t.steady.kcal)} kcal a day</span>
-                  </div>
-                </Option>
-              </>
-            )}
-            {plan && (
-              <div className="flex flex-col rounded-option bg-glassdark px-4.5 py-1.5">
-                {rows.map(([label, value, when]) => (
-                  <div key={label} className="flex items-baseline justify-between border-b border-white/10 py-3">
-                    <span className="text-[15px] font-medium">{label}</span>
-                    <span className="text-item">{value} <span className="text-[13px] font-normal text-ink2">{when}</span></span>
-                  </div>
-                ))}
-                {cycling && <div className="pb-3 pt-3.5"><WeekPreview highDays={p.high_days} /></div>}
-                <p className="py-3 text-micro leading-snug text-ink2">
-                  you burn about {fmt(Math.round(e.tdee))} kcal a day (Mifflin–St Jeor × your activity level).
-                </p>
-              </div>
-            )}
-          </div>
-
-          <button type="submit" disabled={blocked} className={`mt-4 h-[58px] ${plan ? 'btn-primary' : 'btn-primary !bg-onlight !text-ink'}`}>
-            {plan ? (existing ? 'save plan' : 'start logging') : 'continue'}
-          </button>
-          <p className="mt-3 min-h-4 text-center text-caption text-white/90">
-            {plan ? 'you can change any of this later' : step === 8 ? 'not sure? start steady and switch any time' : ''}
-          </p>
-        </form>
-      </ArtCard>
+    <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+      <form className="flex flex-1 flex-col" onSubmit={(ev) => { ev.preventDefault(); if (step === 8) { if (text.trim()) void finish(text.trim()) } else next() }}>
+        <div className="flex h-14 shrink-0 items-center justify-between px-6">
+          {step === 1 && <span className="font-serif text-[26px] italic">dusk</span>}
+          {(step === 2 || step === 3) && (
+            <>
+              <span aria-hidden className="flex gap-1.5">{[2, 3, 4].map((s) => <span key={s} className={`h-[3px] w-6 rounded-sm ${s <= step ? 'bg-lime' : 'bg-line2'}`} />)}</span>
+              <button type="button" onClick={() => setStep(4)} className="min-h-11 text-body text-ink2">Skip</button>
+            </>
+          )}
+          {step >= 4 && step <= 6 && (
+            <span className="-ml-3 flex items-center gap-2">
+              <button type="button" aria-label="back" onClick={() => setStep(step - 1)} className="flex h-11 w-11 items-center justify-center"><ChevronLeft size={20} aria-hidden /></button>
+              <span className="label">Your plan · {step - 3} of 3</span>
+            </span>
+          )}
+          {step === 7 && <button type="button" aria-label="back" onClick={() => setStep(6)} className="-ml-3 flex h-11 w-11 items-center justify-center"><ChevronLeft size={20} aria-hidden /></button>}
+        </div>
+        <div key={step} className="flex flex-1 animate-rise flex-col gap-8 px-6 pt-6">{body}</div>
+        <div className="flex shrink-0 flex-col gap-1 px-6 pb-8 pt-5">{foot}</div>
+      </form>
     </main>
   )
 }

@@ -1,15 +1,15 @@
-import { addDays, parseDate, weekday } from './dates'
+import { addDays, weekday } from './dates'
 import type { DayType, Macros, Profile, TargetRow } from './types'
 
 export const ACTIVITY = [
-  { factor: 1.2, label: 'mostly sitting' },
-  { factor: 1.375, label: 'lightly active' },
-  { factor: 1.55, label: 'moderately active' },
-  { factor: 1.725, label: 'very active' },
-  { factor: 1.9, label: 'physical job + training' },
+  { factor: 1.2, label: 'Mostly sitting' },
+  { factor: 1.375, label: 'Lightly active' },
+  { factor: 1.55, label: 'Moderately active' },
+  { factor: 1.725, label: 'Very active' },
+  { factor: 1.9, label: 'Physical job + training' },
 ]
 export const PROTEIN_OPTIONS = [1.4, 1.6, 1.8, 2.0]
-export const SPEED_OPTIONS = [0.25, 0.45, 0.7]
+export const SPEED_OPTIONS = [0.25, 0.5, 0.7]
 export const DEFAULT_HIGH_DAYS = [0, 3, 5]
 
 type Inputs = Omit<Profile, 'id' | 'name'>
@@ -64,14 +64,9 @@ export function planFor(rows: TargetRow[], date: string): { type: DayType; macro
 
 export const DAY_LABEL: Record<DayType, string> = { steady: 'steady day', high: 'high-carb day', low: 'low-carb day' }
 
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
-
-/** "early february", or null when the target will not move weight towards the goal. */
-export function goalEta(weight: number, goalWeight: number, actualRate: number, today: string): string | null {
+/** The day the goal is reached, or null when the target will not move weight towards it. */
+export function goalDate(weight: number, goalWeight: number, actualRate: number, today: string): string | null {
   const toLose = weight - goalWeight
   if (Math.abs(actualRate) < 0.01 || Math.sign(toLose) !== Math.sign(actualRate)) return null
-  const d = parseDate(addDays(today, Math.round((toLose / actualRate) * 7)))
-  const part = d.getDate() <= 10 ? 'early' : d.getDate() <= 20 ? 'mid' : 'late'
-  const year = d.getFullYear() - parseDate(today).getFullYear() > 1 ? ` ${d.getFullYear()}` : ''
-  return `${part} ${MONTHS[d.getMonth()]}${year}`
+  return addDays(today, Math.round((toLose / actualRate) * 7))
 }

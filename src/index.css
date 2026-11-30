@@ -6,7 +6,7 @@
   html { color-scheme: dark; }
   html, body { @apply bg-bg font-sans text-ink; font-variant-numeric: tabular-nums; }
   body { @apply m-0; -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 2px solid #f2f1ec; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #f2f1ee; outline-offset: 2px; }
   input { font: inherit; }
 }
 
@@ -17,7 +17,9 @@
     content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: max(100%, 44px); height: max(100%, 44px);
   }
-  .btn-primary { @apply flex h-14 w-full shrink-0 items-center justify-center rounded-full bg-ink text-[16px] font-semibold text-onlight disabled:opacity-40; }
+  .label { @apply font-mono text-eyebrow uppercase text-ink3; }
+  .h-page { @apply font-serif text-headline text-balance; }
+  .btn-primary { @apply flex h-14 w-full shrink-0 items-center justify-center rounded-full bg-lime text-[17px] font-medium text-onlight disabled:opacity-40; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,20 +1,18 @@
-import { AlignLeft, ChartNoAxesColumnIncreasing, Circle, Weight } from 'lucide-react'
+import { Clock, TrendingUp, User } from 'lucide-react'
 import { TABS, type Tab } from '../lib/route'
 
-const ICONS = { log: AlignLeft, day: Circle, trends: ChartNoAxesColumnIncreasing, weight: Weight }
+const ICONS = { today: Clock, progress: TrendingUp, you: User }
 
 export function TabBar({ tab }: { tab: Tab }) {
   return (
-    <nav aria-label="main" className="grid shrink-0 grid-cols-4 border-t border-line1 bg-bg px-3.5 pt-2.5" style={{ paddingBottom: 'max(26px, env(safe-area-inset-bottom))' }}>
+    <nav aria-label="main" className="grid shrink-0 grid-cols-3 border-t border-line1 bg-bg pt-1" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
       {TABS.map((t) => {
         const Icon = ICONS[t]
         const on = t === tab
         return (
-          <a key={t} href={`#/${t}`} aria-current={on ? 'page' : undefined} className={`flex min-h-11 flex-col items-center gap-[5px] ${on ? 'text-ink' : 'text-ink3'}`}>
-            <span className={`flex h-7 w-13 items-center justify-center rounded-full ${on ? 'bg-ink text-onlight' : ''}`}>
-              <Icon size={16} strokeWidth={2} aria-hidden />
-            </span>
-            <span className={`text-micro ${on ? '!font-semibold' : ''}`}>{t}</span>
+          <a key={t} href={`#/${t}`} aria-current={on ? 'page' : undefined} className={`flex min-h-[46px] flex-col items-center justify-center gap-1 ${on ? 'text-lime' : 'text-ink3'}`}>
+            <Icon size={22} strokeWidth={1.5} aria-hidden />
+            <span className="text-[11px] capitalize leading-none">{t}</span>
           </a>
         )
       })}

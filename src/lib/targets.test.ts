@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { computeTargets, energy, goalEta, planFor } from './targets'
+import { computeTargets, energy, goalDate, planFor } from './targets'
 
 // Hand calculation: man, 30, 175 cm, 80 kg, moderately active, lose 0.5 kg/week.
 //   BMR  = 10×80 + 6.25×175 − 5×30 + 5 = 1748.75
@@ -68,9 +68,9 @@ describe('targets', () => {
     expect(planFor([row], '2026-10-01')?.row.id).toBe('a')
   })
 
-  it('names the goal month, or nothing when moving the wrong way', () => {
+  it('dates the goal, or nothing when moving the wrong way', () => {
     // 4 kg ÷ 0.45 = 8.9 weeks = 62 days after 30 November = 31 January
-    expect(goalEta(78, 74, 0.45, '2026-11-30')).toBe('late january')
-    expect(goalEta(78, 74, -0.2, '2026-11-30')).toBeNull()
+    expect(goalDate(78, 74, 0.45, '2026-11-30')).toBe('2027-01-31')
+    expect(goalDate(78, 74, -0.2, '2026-11-30')).toBeNull()
   })
 })

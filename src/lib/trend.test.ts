@@ -70,6 +70,6 @@ describe('calorieBars', () => {
 })
 
 it('formats short dates', () => {
-  expect(shortDate('2027-02-08', '2026-11-30')).toBe('8 feb')
-  expect(shortDate('2028-02-08', '2026-11-30')).toBe('8 feb 2028')
+  expect(shortDate('2027-02-08', '2026-11-30')).toBe('8 Feb')
+  expect(shortDate('2028-02-08', '2026-11-30')).toBe('8 Feb 2028')
 })

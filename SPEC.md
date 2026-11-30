@@ -18,7 +18,7 @@ No AI, no paid APIs.
 8. **Tables:** profiles, targets, foods, food_aliases, log_entries, log_items, edit_events, weight_logs, parse_misses. Macros copied onto log rows; `local_date` per entry.
 
 ## Design
-Follow `design/` exactly: layout, spacing, colors, type, components. Mobile first at 390px, 44px minimum tap targets.
+Follow `design/` exactly (`Dusk v3.dc.html` is the current direction): layout, spacing, colors, type, components. Mobile first at 390px, 44px minimum tap targets.
 
 ## Hierarchy rules (research, 2026-11-30)
 From NN/g's visual hierarchy article and Microsoft's HAX guidelines, plus practitioner posts on AI products. The design files win on any conflict.

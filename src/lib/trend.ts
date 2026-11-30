@@ -61,7 +61,7 @@ export function calorieBars(days: Bar[], size: number): Bar[] {
   return out
 }
 
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 export const monthName = (date: string) => MONTHS[parseDate(date).getMonth()]
 

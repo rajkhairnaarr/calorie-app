@@ -1,49 +1,44 @@
 import { lazy, Suspense, useState } from 'react'
 import { AuthGate } from './components/AuthGate'
-import { Sheet } from './components/Sheet'
+import { Milestone } from './components/Milestone'
 import { TabBar } from './components/TabBar'
 import { useData } from './data/context'
 import { DataProvider } from './data/DataProvider'
 import { useTab } from './lib/route'
-import { Log } from './screens/Log'
 import { Onboarding } from './screens/Onboarding'
+import { Today } from './screens/Today'
+import { You } from './screens/You'
 
-// the chart screens carry Recharts, so they load on first visit
-const Day = lazy(() => import('./screens/Day').then((m) => ({ default: m.Day })))
-const Trends = lazy(() => import('./screens/Trends').then((m) => ({ default: m.Trends })))
-const Weight = lazy(() => import('./screens/Weight').then((m) => ({ default: m.Weight })))
-const SCREENS = { log: Log, day: Day, trends: Trends, weight: Weight }
+// the chart screen loads on first visit
+const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })))
 
 function Shell({ userId, signOut }: { userId: string; signOut: (() => void) | null }) {
   const { data } = useData()
   const tab = useTab()
-  const [editing, setEditing] = useState(false)
-  const [settings, setSettings] = useState(false)
+  // text typed on the last onboarding step, shown on Today as a draft
+  const [firstText, setFirstText] = useState('')
+  // onboarding stays up until its last step, though the profile is saved from there
+  const [onboarding, setOnboarding] = useState(() => !data.profiles[0])
   const profile = data.profiles[0]
 
-  if (!profile || editing) return <Onboarding userId={userId} existing={profile} onDone={() => setEditing(false)} />
+  if (!profile || onboarding) {
+    return <Onboarding userId={userId} onDone={(text) => { setFirstText(text); setOnboarding(false); window.location.hash = '#/today' }} />
+  }
 
-  const Screen = SCREENS[tab]
   return (
-    <div className="mx-auto flex h-dvh max-w-[430px] flex-col">
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <Suspense fallback={<div aria-busy="true" aria-label="loading" className="mx-2 mt-2 h-[290px] shrink-0 rounded-art bg-track" />}>
-          <Screen userId={userId} initial={profile.name[0]?.toLowerCase() ?? '·'} onSettings={() => setSettings(true)} />
-        </Suspense>
+    <div className="mx-auto flex h-dvh max-w-[430px] flex-col" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+      <main className="flex min-h-0 flex-1 flex-col">
+        {tab === 'today' && <Today firstText={firstText} onFirstText={() => setFirstText('')} />}
+        {tab === 'you' && <You signOut={signOut} />}
+        {tab === 'progress' && (
+          <Suspense fallback={<p aria-busy="true" className="label px-6 pt-4">Loading</p>}>
+            <Progress />
+          </Suspense>
+        )}
       </main>
-      {!signOut && <p className="shrink-0 py-1 text-center text-micro text-ink3">saved on this device only</p>}
+      {!signOut && <p className="shrink-0 py-1 text-center font-mono text-[11px] text-ink3">Saved on this device only</p>}
       <TabBar tab={tab} />
-      {settings && (
-        <Sheet label="settings" onClose={() => setSettings(false)}>
-          <h2 className="text-title">{profile.name}</h2>
-          <button type="button" className="btn-primary" onClick={() => { setSettings(false); setEditing(true) }}>edit my plan</button>
-          {signOut && <button type="button" className="min-h-11 text-body font-semibold" onClick={signOut}>sign out</button>}
-          <p className="text-small text-ink3">
-            {signOut ? '' : 'your log is saved in this browser only. clearing site data deletes it. '}
-            paintings: national gallery of art, open access.
-          </p>
-        </Sheet>
-      )}
+      <Milestone userId={userId} />
     </div>
   )
 }

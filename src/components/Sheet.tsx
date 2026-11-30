@@ -11,8 +11,8 @@ export function Sheet({ label, onClose, from = 'bottom', children }: Props) {
     return () => d?.close()
   }, [])
   const place = from === 'top'
-    ? 'top-2 mx-auto mb-auto w-[calc(100%-16px)] max-w-[414px] rounded-art px-4 pb-4.5 pt-11 animate-down'
-    : 'mx-auto mb-0 mt-auto w-full max-w-[430px] rounded-t-sheet px-5 pt-3 animate-up'
+    ? 'top-2 mx-auto mb-auto w-[calc(100%-16px)] max-w-[414px] rounded-sheet px-4 pb-4.5 pt-6 animate-down'
+    : 'mx-auto mb-0 mt-auto w-full max-w-[430px] rounded-t-sheet px-6 pt-3 animate-up'
   return (
     <dialog
       ref={ref}

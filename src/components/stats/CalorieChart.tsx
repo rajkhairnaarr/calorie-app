@@ -12,7 +12,7 @@ export function CalorieChart({ bars, today, range }: { bars: Bar[]; today: strin
   const gap = week ? 'gap-2.5' : range === 30 ? 'gap-0.5' : 'gap-1.5'
 
   return (
-    <figure className="m-0 shrink-0 px-5.5 pt-4.5">
+    <figure className="m-0 shrink-0 px-6 pt-4.5">
       <ul className={`flex ${gap}`}>
         {bars.map((b, i) => {
           const eaten = b.eaten ?? 0
@@ -24,13 +24,13 @@ export function CalorieChart({ bars, today, range }: { bars: Bar[]; today: strin
               <div aria-hidden className="relative flex h-[180px] w-full flex-col justify-end">
                 <div className={`flex flex-col overflow-hidden ${week ? 'rounded-b-[5px] rounded-t-[9px]' : 'rounded-t-[3px]'}`}>
                   <div className="bg-hatch" style={{ height: px(eaten - base) }} />
-                  <div className="bg-ink" style={{ height: px(base) }} />
+                  <div className="bg-lime" style={{ height: px(base) }} />
                 </div>
                 {b.plan !== null && (
-                  <div className={`absolute h-0.5 bg-ink3 shadow-[0_0_0_1.5px_#1e1b18] ${week ? '-inset-x-1' : 'inset-x-0'}`} style={{ bottom: px(b.plan) }} />
+                  <div className={`absolute h-0.5 bg-ink3 shadow-[0_0_0_1.5px_#0c0d10] ${week ? '-inset-x-1' : 'inset-x-0'}`} style={{ bottom: px(b.plan) }} />
                 )}
               </div>
-              {week && <span aria-hidden className={`text-micro text-ink2 ${b.date === today ? '!font-bold' : ''}`}>{day[0]}</span>}
+              {week && <span aria-hidden className={`text-micro text-ink2 ${b.date === today ? '!font-bold' : ''}`}>{day[0].toUpperCase()}</span>}
               <span className="sr-only">
                 {range === 90 ? `week from ${shortDate(b.date, today)}` : week ? day : shortDate(b.date, today)}:{' '}
                 {b.eaten === null ? 'nothing logged' : `${fmt(eaten)} kcal`}
@@ -45,14 +45,14 @@ export function CalorieChart({ bars, today, range }: { bars: Bar[]; today: strin
       {!week && (
         <div aria-hidden className="flex justify-between pt-2 text-micro text-ink2">
           <span>{shortDate(bars[0].date, today)}</span>
-          {range === 90 && <span>weekly averages</span>}
-          <span className="font-bold">today</span>
+          {range === 90 && <span>Weekly averages</span>}
+          <span className="font-bold">Today</span>
         </div>
       )}
       <figcaption className="flex gap-3.5 pt-3.5 text-micro text-ink2">
-        <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-ink" />eaten</span>
-        <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-hatch" />above plan</span>
-        <span className="flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 bg-ink3" />plan for that {range === 90 ? 'week' : 'day'}</span>
+        <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-lime" />Eaten</span>
+        <span className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-hatch" />Above plan</span>
+        <span className="flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-3.5 bg-ink3" />Plan for that {range === 90 ? 'week' : 'day'}</span>
       </figcaption>
     </figure>
   )
