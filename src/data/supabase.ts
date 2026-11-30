@@ -3,6 +3,12 @@ import { emptyData, type Data, type Store, type TableName } from './store'
 
 const PAGE = 1000 // PostgREST's default row cap
 
+// one row per user and date: a second device with its own id must update that row, not collide
+const ON_CONFLICT: Partial<Record<TableName, string>> = {
+  targets: 'user_id,effective_from',
+  weight_logs: 'user_id,local_date',
+}
+
 /** RLS limits every read and write to the signed-in user; user_id is filled in by the database. */
 export function supabaseStore(client: SupabaseClient): Store {
   async function all(table: TableName) {
@@ -26,7 +32,7 @@ export function supabaseStore(client: SupabaseClient): Store {
     },
     async upsert(table, rows) {
       if (!rows.length) return
-      const { error } = await client.from(table).upsert(rows, { defaultToNull: false })
+      const { error } = await client.from(table).upsert(rows, { defaultToNull: false, onConflict: ON_CONFLICT[table] })
       if (error) throw error
     },
     async remove(table, ids) {

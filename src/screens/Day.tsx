@@ -4,15 +4,16 @@ import { fmt, type ScreenProps } from '../components/stats/common'
 import { LinkCard } from '../components/stats/LinkCard'
 import { WeekStrip } from '../components/stats/WeekStrip'
 import { useData } from '../data/context'
-import { addDays, localDate, parseDate, weekday } from '../lib/dates'
+import { addDays, parseDate, weekday } from '../lib/dates'
 import { DAY_LABEL, planFor } from '../lib/targets'
 import { dayTotals, NO_MACROS } from '../lib/totals'
+import { useToday } from '../lib/useToday'
 
 const CARB_TAG = { high: 'high today', low: 'low today', steady: 'steady' }
 
 export function Day({ initial, onSettings }: ScreenProps) {
   const { data } = useData()
-  const today = localDate()
+  const today = useToday()
   const plan = planFor(data.targets, today)
   const totals = dayTotals(data.log_entries, data.log_items)
   const eaten = totals.get(today) ?? NO_MACROS

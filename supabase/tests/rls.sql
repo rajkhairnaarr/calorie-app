@@ -159,6 +159,14 @@ select test.ok(jsonb_typeof(to_jsonb(p) -> 'age') = 'number' and jsonb_typeof(to
 -- own upsert, and deleting an entry cascades to its items and events
 insert into public.weight_logs (id, local_date, kg) values ('aaaaaaaa-1111-1111-1111-111111111111', '2026-11-30', 69)
   on conflict (id) do update set kg = excluded.kg;
+-- a second device saves the same date under its own id: the row is updated, B's same date is not
+insert into public.weight_logs (id, local_date, kg) values ('aaaaaaaa-2222-2222-2222-222222222222', '2026-11-30', 68)
+  on conflict (user_id, local_date) do update set id = excluded.id, kg = excluded.kg;
+insert into public.targets (id, effective_from, pattern, high_days, steady, high, low)
+  values ('aaaaaaaa-2222-2222-2222-222222222222', '2026-11-30', 'steady', '{}', '{}', '{}', '{}')
+  on conflict (user_id, effective_from) do update set id = excluded.id, pattern = excluded.pattern;
+select test.ok(count(*) = 1 and max(kg) = 68, 'same-date weight upsert') from public.weight_logs;
+select test.ok(count(*) = 1 and max(pattern) = 'steady', 'same-date target upsert') from public.targets;
 delete from public.log_entries where id = 'aaaaaaaa-1111-1111-1111-111111111111';
 select test.ok((select count(*) from public.log_items) = 0 and (select count(*) from public.edit_events) = 0, 'cascade');
 

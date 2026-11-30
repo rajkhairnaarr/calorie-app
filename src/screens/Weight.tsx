@@ -8,6 +8,7 @@ import { useData } from '../data/context'
 import { addDays, localDate } from '../lib/dates'
 import { planFor } from '../lib/targets'
 import { dailyTrend, forecast, shortDate, waterLine, weeklyRate } from '../lib/trend'
+import { useToday } from '../lib/useToday'
 
 const RANGES = ['30d', '90d', 'all'] as const
 
@@ -15,7 +16,7 @@ export function Weight({ initial, onSettings }: ScreenProps) {
   const { data, put } = useData()
   const [range, setRange] = useState<(typeof RANGES)[number]>('90d')
   const [open, setOpen] = useState(false)
-  const today = localDate()
+  const today = useToday()
   const profile = data.profiles[0]
   const series = dailyTrend(data.weight_logs, today)
   const now = series.at(-1)
@@ -28,9 +29,12 @@ export function Weight({ initial, onSettings }: ScreenProps) {
   const water = now ? waterLine(now.scale, now.trend, planFor(data.targets, addDays(today, -1))?.type) : null
   const todayLog = data.weight_logs.filter((l) => l.local_date === today).at(-1)
 
+  const reached = !!now && goal !== null && (profile.goal === 'lose' ? now.trend <= goal : now.trend >= goal)
+
   const why =
     weighIns < 10 ? 'keep logging, the forecast appears after about 10 weigh-ins.'
     : goal === null ? 'you’re maintaining, so there’s no goal date.'
+    : reached ? `you’ve reached ${goal} kg. edit your plan to set a new goal.`
     : rate === null ? 'keep logging, the forecast needs about two weeks of history.'
     : `no forecast right now: your trend isn’t moving towards ${goal} kg.`
 

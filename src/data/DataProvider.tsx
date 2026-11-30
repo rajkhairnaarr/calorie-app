@@ -7,18 +7,20 @@ export function DataProvider({ store, children }: { store: Store; children: Reac
   const [data, setData] = useState<Data | null>(null)
   const [error, setError] = useState('')
 
-  const load = useCallback(() => {
+  /** `unsaved` stays on screen: a reload must not hide that a save failed */
+  const load = useCallback((unsaved = '') => {
     store.loadAll().then(
-      (d) => { setData(d); setError('') },
-      () => setError('couldn’t load your data. check your connection and try again.'),
+      (d) => { setData(d); setError(unsaved) },
+      () => setError(unsaved || 'couldn’t load your data. check your connection and try again.'),
     )
   }, [store])
-  useEffect(load, [load])
+  useEffect(() => load(), [load])
 
   const api = useMemo(() => {
     const fail = () => {
-      setError('couldn’t save that. check your connection and try again.')
-      load() // drop the optimistic change
+      const message = 'couldn’t save that. check your connection and try again.'
+      setError(message)
+      load(message) // drop the optimistic change
     }
     return {
       put<K extends TableName>(table: K, rows: Tables[K][]) {
@@ -37,7 +39,7 @@ export function DataProvider({ store, children }: { store: Store; children: Reac
       {error && (
         <div role="alert" className="fixed inset-x-2 top-2 z-50 mx-auto flex max-w-[414px] items-center gap-3 rounded-card bg-sheet px-4 py-3 text-small">
           <span className="flex-1">{error}</span>
-          <button type="button" className="hit font-semibold" onClick={load}>retry</button>
+          <button type="button" className="hit font-semibold" onClick={() => load()}>retry</button>
         </div>
       )}
       {data ? (

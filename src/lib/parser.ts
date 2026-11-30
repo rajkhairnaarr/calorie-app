@@ -27,7 +27,7 @@ const WORDS: Record<string, string> = {
 
 const NUM = String.raw`\d+\s*/\s*[1-9]\d*|\d*\.?\d+`
 const UNIT = Object.keys(UNITS).sort((a, b) => b.length - a.length).join('|')
-const LEADING = new RegExp(String.raw`^(${NUM})(?:\s*(?:x\s+)?(${UNIT})\b)?\s*(.*)$`)
+const LEADING = new RegExp(String.raw`^(${NUM})(?:\s*x(?=\s))?(?:\s*(${UNIT})\b)?\s*(.*)$`)
 const TRAILING = new RegExp(String.raw`^(.*?)(?:\s+x\s*|\s+)(${NUM})(?:\s*(${UNIT}))?$`)
 const BARE_UNIT = new RegExp(String.raw`^(${UNIT})\b\s*(.*)$`)
 
@@ -44,6 +44,10 @@ export function normalise(text: string): string {
       return ` ${Number(d ?? 0) + v} `
     })
     .replace(/×/g, 'x')
+    // "1,000" is one number, not two foods
+    .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)(?= and (?:a )?half\b)/g, (w) => WORDS[w])
+    .replace(/\b(\d+) (\d)\/([234])\b/g, (_, n: string, a: string, b: string) => `${+n + +a / +b}`)
     .replace(/(\d+) and (?:a )?half\b/g, (_, n: string) => `${n}.5`)
     .replace(/\s+/g, ' ')
     .trim()

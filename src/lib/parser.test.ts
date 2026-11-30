@@ -60,3 +60,15 @@ describe('parseText', () => {
     expect(parseText(text)).toEqual([])
   })
 })
+
+describe('number formats', () => {
+  it.each([
+    ['1,000 ml milk', 1000, 'ml', 'milk'],
+    ['1 1/2 cup dal', 1.5, 'cup', 'dal'],
+    ['one and a half roti', 1.5, '', 'roti'],
+    ['2 x roti', 2, '', 'roti'],
+    ['2x roti', 2, '', 'roti'],
+  ])('%s', (text, qty, unit, name) => {
+    expect(parseText(text)).toMatchObject([{ qty, unit, name }])
+  })
+})

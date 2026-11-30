@@ -53,8 +53,19 @@ export function Onboarding({ userId, existing, onDone }: { userId: string; exist
   const cycling = p.pattern === 'cycling' && p.high_days.length > 0
   const blocked = (step === 0 && !name) || (step === 5 && !!goalProblem)
 
-  const setGoal = (goal: Profile['goal']) =>
-    set({ goal, goal_weight_kg: goal === 'maintain' ? p.weight_kg : p.weight_kg + (goal === 'lose' ? -5 : 4) })
+  const suggested = (goal: Profile['goal'], kg: number) =>
+    Math.min(250, Math.max(30, goal === 'maintain' ? kg : kg + (goal === 'lose' ? -5 : 4)))
+
+  // a chosen goal weight survives re-tapping the same goal, or a weigh-in edit that keeps it valid
+  const setGoal = (goal: Profile['goal']) => {
+    if (goal !== p.goal) set({ goal, goal_weight_kg: suggested(goal, p.weight_kg) })
+  }
+
+  const setWeight = (weight_kg: number) => {
+    if (weight_kg === p.weight_kg) return
+    const keep = !!existing && (p.goal === 'lose' ? p.goal_weight_kg < weight_kg : p.goal === 'gain' && p.goal_weight_kg > weight_kg)
+    set({ weight_kg, goal_weight_kg: keep ? p.goal_weight_kg : suggested(p.goal, weight_kg) })
+  }
 
   const toggleDay = (d: number) => {
     const next = p.high_days.includes(d) ? p.high_days.filter((x) => x !== d) : [...p.high_days, d].sort()
@@ -140,7 +151,7 @@ export function Onboarding({ userId, existing, onDone }: { userId: string; exist
             {step === 1 && <p className="px-1 text-caption text-white/90">used only for the calorie formula.</p>}
             {step === 2 && <Panel><Stepper label="age" unit="yrs" value={p.age} step={1} min={18} max={100} onChange={(age) => set({ age })} /></Panel>}
             {step === 3 && <Panel><Stepper label="height" unit="cm" value={p.height_cm} step={1} min={120} max={230} onChange={(height_cm) => set({ height_cm })} /></Panel>}
-            {step === 4 && <Panel><Stepper label="weight" unit="kg" value={p.weight_kg} step={0.5} min={30} max={250} onChange={(weight_kg) => set({ weight_kg, goal_weight_kg: p.goal === 'maintain' ? weight_kg : weight_kg + (p.goal === 'lose' ? -5 : 4) })} /></Panel>}
+            {step === 4 && <Panel><Stepper label="weight" unit="kg" value={p.weight_kg} step={0.5} min={30} max={250} onChange={setWeight} /></Panel>}
             {step === 5 && (
               <>
                 {(['lose', 'maintain', 'gain'] as const).map((g) => (

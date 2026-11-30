@@ -26,7 +26,7 @@ describe('logging', () => {
   it('changes the amount by count, by grams, and by a big bare number', () => {
     expect(withAmount(make('2 roti'), roti, { qty: 3, unit: '' })).toMatchObject({ qty: 3, grams: 120, kcal: 360, source: 'edited' })
     expect(withAmount(make('2 roti'), roti, { qty: 100, unit: 'g' })).toMatchObject({ grams: 100, kcal: 300 })
-    expect(withAmount(make('2 roti'), roti, { qty: 150, unit: '' })).toMatchObject({ unit: 'g', grams: 150 })
+    expect(correct(parseCorrection('make it 150')!, [make('2 roti')], () => roti)[0]).toMatchObject({ unit: 'g', grams: 150 })
     expect(withAmount(make('100g roti'), roti, { qty: 0, unit: 'katori' })).toMatchObject({ grams: 0, kcal: 0 })
   })
 
@@ -45,6 +45,14 @@ describe('logging', () => {
     expect(correct(parseCorrection('half of that')!, [two], of)[0]).toMatchObject({ qty: 1, grams: 40 })
     expect(correct(parseCorrection('make it 3')!, [two], of)[0]).toMatchObject({ qty: 3, grams: 120 })
     expect(correct(parseCorrection('it was rice')!, [two], of, rice)[0].food_id).toBe('rice')
+  })
+
+  it('keeps a count of 20 or more as a count', () => {
+    const almond = food('almond', 600, { piece: 1.2 }, 15)
+    const row = make('25 almond', almond)
+    expect(withAmount(row, almond, row)).toMatchObject({ unit: '', grams: 30 })
+    expect(correct(parseCorrection('half of that')!, [make('50 almond', almond)], () => almond)[0]).toMatchObject({ qty: 25, unit: '', grams: 30 })
+    expect(correct(parseCorrection('make it 30')!, [row], () => almond)[0]).toMatchObject({ qty: 30, unit: '', grams: 36 })
   })
 
   it('labels amounts', () => {

@@ -5,11 +5,12 @@ import { CalorieChart } from '../components/stats/CalorieChart'
 import { fmt, type ScreenProps } from '../components/stats/common'
 import { LinkCard } from '../components/stats/LinkCard'
 import { useData } from '../data/context'
-import { addDays, localDate } from '../lib/dates'
+import { addDays } from '../lib/dates'
 import { planFor } from '../lib/targets'
 import { dayTotals, sumMacros } from '../lib/totals'
 import { calorieBars, dailyTrend, weeklyRate } from '../lib/trend'
 import type { Macros } from '../lib/types'
+import { useToday } from '../lib/useToday'
 
 const RANGES = ['7d', '30d', '90d'] as const
 
@@ -23,7 +24,7 @@ export function Trends({ initial, onSettings }: ScreenProps) {
   const { data } = useData()
   const [range, setRange] = useState<(typeof RANGES)[number]>('7d')
   const count = parseInt(range, 10)
-  const today = localDate()
+  const today = useToday()
   const totals = dayTotals(data.log_entries, data.log_items)
 
   const days = Array.from({ length: count }, (_, i) => {

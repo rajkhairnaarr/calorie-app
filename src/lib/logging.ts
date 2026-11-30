@@ -24,9 +24,7 @@ export function buildItem(p: Parsed, food: Food | null, guessedMatch: boolean, e
 
 /** The same row with a new amount. Without its food, macros scale with the grams. */
 export function withAmount(item: LogItem, food: Food | undefined, a: { qty: number; unit: string }): LogItem {
-  // "make the rice 150" means grams, "make it 3" means a count
-  const bare = !a.unit && a.qty >= 20
-  const unit = bare ? 'g' : a.unit || item.unit
+  const unit = a.unit || item.unit
   const each = unit === item.unit && item.qty ? item.grams / item.qty : null
   const grams = WEIGHT[unit]
     ? a.qty * WEIGHT[unit]
@@ -50,7 +48,12 @@ export function correct(c: Correction, targets: LogItem[], foodOf: (id: string |
   if (c.kind === 'remove') return []
   return targets.map((i) => {
     if (c.kind === 'swap') return swapTo ? withFood(i, swapTo) : i
-    if (c.kind === 'set') return withAmount(i, foodOf(i.food_id), c.value)
+    if (c.kind === 'set') {
+      const food = foodOf(i.food_id)
+      // typed "make the rice 150" means grams, but "make it 25" almonds is still a count
+      const grams = !c.value.unit && c.value.qty >= 20 && !food?.units.piece
+      return withAmount(i, food, grams ? { ...c.value, unit: 'g' } : c.value)
+    }
     return withAmount(i, foodOf(i.food_id), { qty: i.qty * c.factor, unit: i.unit })
   })
 }

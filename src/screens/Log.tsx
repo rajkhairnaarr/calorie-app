@@ -6,13 +6,14 @@ import { Timeline } from '../components/log/Timeline'
 import { MacroBars } from '../components/MacroBars'
 import { useData } from '../data/context'
 import { parseCorrection, resolveTarget, type Correction } from '../lib/corrections'
-import { addDays, localDate, parseDate } from '../lib/dates'
-import { amountLabel, buildItem, correct, MEALS, mealFor, recentFor, withAmount } from '../lib/logging'
+import { addDays, parseDate } from '../lib/dates'
+import { amountLabel, buildItem, correct, MEALS, mealFor, recentFor } from '../lib/logging'
 import { createMatcher, loadSeed } from '../lib/match'
 import { parseText } from '../lib/parser'
 import { DAY_LABEL, planFor } from '../lib/targets'
 import { dayTotals, NO_MACROS } from '../lib/totals'
 import type { Food, FoodAlias, LogEntry, LogItem, Meal } from '../lib/types'
+import { useToday } from '../lib/useToday'
 
 export type ScreenProps = { userId: string; initial: string; onSettings: () => void }
 
@@ -20,18 +21,6 @@ type Toast = { text: string; undo?: () => void }
 type Choice = { question: string; options: { label: string; pick: () => void }[] }
 
 const TOAST_MS = 10_000
-
-/** local date that stays right when the app is reopened the next day */
-function useToday() {
-  const [today, setToday] = useState(localDate)
-  useEffect(() => {
-    const refresh = () => setToday(localDate())
-    document.addEventListener('visibilitychange', refresh)
-    const timer = setInterval(refresh, 60_000)
-    return () => { document.removeEventListener('visibilitychange', refresh); clearInterval(timer) }
-  }, [])
-  return today
-}
 
 export function Log({ initial, onSettings }: ScreenProps) {
   const { data, put, del } = useData()
@@ -87,19 +76,23 @@ export function Log({ initial, onSettings }: ScreenProps) {
     const entry_id = before[0].entry_id
     const event = { id: crypto.randomUUID(), entry_id, before, after, created_at: new Date().toISOString() }
     mark(after.map((i) => i.id))
+    setChoice(null)
+    const write = (async () => {
+      if (after.length) await put('log_items', after)
+      const gone = before.filter((i) => !kept.has(i.id)).map((i) => i.id)
+      if (gone.length) await del('log_items', gone)
+      await put('edit_events', [event])
+    })()
     setToast({
       text: summary,
       undo: () => {
-        void put('log_items', before)
-        void del('edit_events', [event.id])
+        // after the first write, or its delete could land after the restore
+        void write.then(() => Promise.all([put('log_items', before), del('edit_events', [event.id])]))
         setChanged((s) => new Set([...s].filter((id) => !before.some((i) => i.id === id))))
         setToast({ text: 'undone' })
       },
     })
-    if (after.length) await put('log_items', after)
-    const gone = before.filter((i) => !kept.has(i.id)).map((i) => i.id)
-    if (gone.length) await del('log_items', gone)
-    await put('edit_events', [event])
+    await write
   }
 
   const describe = (before: LogItem[], after: LogItem[]) => {
@@ -139,7 +132,7 @@ export function Log({ initial, onSettings }: ScreenProps) {
     }
     // "half of that" is meant for several rows; anything else with 2+ hits has to ask
     if (targets.length === 1 || (c.kind === 'scale' && !c.ref.name && !c.ref.old)) withTargets(targets)
-    else setChoice({ question: 'which one?', options: targets.slice(0, 5).map((i) => ({ label: `${i.name} · ${amountLabel(i)}`, pick: () => { setChoice(null); withTargets([i]) } })) })
+    else setChoice({ question: 'which one?', options: targets.slice(0, 5).map((i) => ({ label: `${i.name} · ${amountLabel(i)} · ${entryOf.get(i.entry_id)!.meal}`, pick: () => { setChoice(null); withTargets([i]) } })) })
     return true
   }
 
@@ -179,6 +172,14 @@ export function Log({ initial, onSettings }: ScreenProps) {
     setReading(null)
   }
 
+  // anything still on screen belongs to the day being left
+  const goTo = (d: string) => {
+    setPicked(d === today ? null : d)
+    setMessage('')
+    setChoice(null)
+    setToast(null)
+  }
+
   const swipe = (x: number, y: number) => {
     const from = touch.current
     touch.current = null
@@ -186,7 +187,7 @@ export function Log({ initial, onSettings }: ScreenProps) {
     const dx = x - from.x
     if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(y - from.y)) return
     const next = addDays(date, dx < 0 ? 1 : -1)
-    if (next <= today) setPicked(next === today ? null : next)
+    if (next <= today) goTo(next)
   }
 
   const item = editing ? dayItems.find((i) => i.id === editing) : undefined
@@ -210,7 +211,7 @@ export function Log({ initial, onSettings }: ScreenProps) {
           <div className="mt-4.5 flex flex-wrap gap-2">
             {recent.map((r) => (
               <button key={r.food_id} type="button" disabled={!seed}
-                onClick={() => addItems(r.name, (entry_id) => [{ ...withAmount(r, foodOf(r.food_id), r), id: crypto.randomUUID(), entry_id, position: 0, source: 'manual' }])}
+                onClick={() => addItems(r.name, (entry_id) => [{ ...r, id: crypto.randomUUID(), entry_id, position: 0, source: 'manual', guessed: false }])}
                 className="hit rounded-full bg-glass px-3 py-2.5 text-caption">
                 + {r.unit ? r.name : `${r.qty} ${r.name}`}
               </button>
@@ -237,8 +238,8 @@ export function Log({ initial, onSettings }: ScreenProps) {
         {choice && (
           <div role="group" aria-label={choice.question} className="mt-2.5 flex flex-wrap items-center gap-2 rounded-card bg-glassdark px-4 py-3">
             <span className="w-full text-small">{choice.question}</span>
-            {choice.options.map((o) => (
-              <button key={o.label} type="button" onClick={o.pick} className="min-h-11 rounded-full bg-glass px-3.5 text-caption">{o.label}</button>
+            {choice.options.map((o, n) => (
+              <button key={n} type="button" onClick={o.pick} className="min-h-11 rounded-full bg-glass px-3.5 text-caption">{o.label}</button>
             ))}
             <button type="button" onClick={() => setChoice(null)} className="min-h-11 px-2 text-caption text-ink2">cancel</button>
           </div>
@@ -267,7 +268,7 @@ export function Log({ initial, onSettings }: ScreenProps) {
 
       {calendar && (
         <Calendar selected={date} today={today} totals={totals} targets={data.targets} onClose={() => setCalendar(false)}
-          onPick={(d) => { setPicked(d === today ? null : d); setCalendar(false); setMessage(''); setChoice(null); setToast(null) }} />
+          onPick={(d) => { goTo(d); setCalendar(false) }} />
       )}
 
       {item && (
@@ -283,9 +284,8 @@ export function Log({ initial, onSettings }: ScreenProps) {
             if (added) await put('foods', [added])
             const entry = entryOf.get(item.entry_id)!
             if (toMeal !== entry.meal) {
-              // moving one row of a shared entry gives it its own entry
-              const alone = dayItems.filter((i) => i.entry_id === entry.id).length === 1
-              const target = alone ? { ...entry, meal: toMeal } : { ...entry, id: crypto.randomUUID(), meal: toMeal }
+              // a moved row gets its own entry, so Undo puts it back by restoring the row
+              const target = { ...entry, id: crypto.randomUUID(), meal: toMeal }
               await put('log_entries', [target])
               next = { ...next, entry_id: target.id }
             }
