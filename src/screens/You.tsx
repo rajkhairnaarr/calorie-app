@@ -4,6 +4,7 @@ import { AdjustSheet } from '../components/AdjustSheet'
 import { Toast, useToast } from '../components/Toast'
 import { useData } from '../data/context'
 import { parseDate } from '../lib/dates'
+import { download, mealsCsv, weightsCsv } from '../lib/export'
 import { amountLabel, mealFor, recentFor } from '../lib/logging'
 import { journey, milestones, rhythm } from '../lib/story'
 import { energy, planFor } from '../lib/targets'
@@ -17,14 +18,13 @@ const clock = (hour: number) => new Date(2000, 0, 1, Math.floor(hour), Math.roun
 
 function SettingsView({ signOut, onBack, onAdjust }: { signOut: (() => void) | null; onBack: () => void; onAdjust: () => void }) {
   const { data } = useData()
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-    Object.assign(document.createElement('a'), { href: url, download: 'dusk-data.json' }).click()
-    URL.revokeObjectURL(url)
-  }
   const groups = [
     ['Plan', [['Adjust plan', onAdjust]]],
-    ['Data', [['Export my data', download]]],
+    ['Export data', [
+      ['Meals (CSV)', () => download('dusk-meals.csv', mealsCsv(data), 'text/csv')],
+      ['Weigh-ins (CSV)', () => download('dusk-weights.csv', weightsCsv(data), 'text/csv')],
+      ['Everything (JSON)', () => download('dusk-data.json', JSON.stringify(data, null, 2), 'application/json')],
+    ]],
     ...(signOut ? [['Account', [['Sign out', signOut]]]] : []),
   ] as [string, [string, () => void][]][]
 
