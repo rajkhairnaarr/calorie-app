@@ -3,6 +3,7 @@ import { addDays, localDate, parseDate, weekday } from '../../lib/dates'
 import { planFor } from '../../lib/targets'
 import type { Macros, TargetRow } from '../../lib/types'
 import { Sheet } from '../Sheet'
+import { Button } from '@/components/ui/button'
 
 type Props = {
   selected: string
@@ -67,7 +68,7 @@ export function Calendar({ selected, today, totals, targets, onPick, onClose }: 
           <span className="font-bold">{average.toLocaleString('en-IN')} kcal/day</span>
         </div>
       )}
-      <button type="button" className="btn-primary" onClick={() => onPick(today)}>Back to today</button>
+      <Button type="button" onClick={() => onPick(today)}>Back to today</Button>
     </Sheet>
   )
 }

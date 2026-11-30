@@ -27,7 +27,6 @@
   }
   .label { @apply font-mono text-eyebrow uppercase text-ink3; }
   .h-page { @apply font-serif text-headline text-balance; }
-  .btn-primary { @apply flex h-14 w-full shrink-0 items-center justify-center rounded-full bg-lime text-[17px] font-medium text-onlight disabled:opacity-40; }
 }
 
 @media (prefers-reduced-motion: reduce) {

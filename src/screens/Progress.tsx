@@ -12,6 +12,7 @@ import { planFor } from '../lib/targets'
 import { dayTotals, sumMacros } from '../lib/totals'
 import { calorieBars, dailyTrend, forecast, shortDate, waterLine, weeklyRate } from '../lib/trend'
 import { useToday } from '../lib/useToday'
+import { Button } from '@/components/ui/button'
 
 const WEIGHT_RANGES = ['30d', '90d', 'all'] as const
 const RANGES = ['7d', '30d', '90d'] as const
@@ -101,9 +102,9 @@ export function Progress() {
       )}
 
       <div className="px-6 pt-4">
-        <button type="button" onClick={() => setOpen(true)} className="btn-primary gap-2">
+        <Button type="button" onClick={() => setOpen(true)} className="gap-2">
           <Plus size={18} aria-hidden />{todayLog ? 'Change today’s weight' : 'Log today’s weight'}
-        </button>
+        </Button>
       </div>
 
       <section className="mx-6 mt-7 border-t border-line1 pt-5">

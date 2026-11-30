@@ -4,6 +4,8 @@ import { shortDate, dailyTrend } from '../lib/trend'
 import { kilos } from '../lib/story'
 import { useToday } from '../lib/useToday'
 import { Sheet } from './Sheet'
+import { Button } from '@/components/ui/button'
+import { SheetClose } from '@/components/ui/sheet'
 
 // fixed scatter so it does not jump between renders
 const CONFETTI = Array.from({ length: 28 }, (_, i) => ({ left: `${(i * 37) % 96}%`, top: `${(i * 53) % 90}%`, rotate: `${(i * 71) % 180}deg`, lime: i % 3 !== 0 }))
@@ -43,7 +45,7 @@ export function Milestone({ userId }: { userId: string }) {
           </div>
         ))}
       </dl>
-      <button type="button" className="btn-primary" onClick={close}>Keep going</button>
+      <SheetClose asChild><Button type="button">Keep going</Button></SheetClose>
       {'share' in navigator && <button type="button" className="min-h-11 text-body text-ink2" onClick={share}>Share this</button>}
     </Sheet>
   )

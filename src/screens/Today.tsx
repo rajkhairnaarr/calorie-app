@@ -2,7 +2,7 @@ import { Apple, ArrowUp, ChevronDown, Moon, Sun, Sunrise } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Calendar } from '../components/log/Calendar'
 import { ItemSheet } from '../components/log/ItemSheet'
-import { Toast, useToast } from '../components/Toast'
+import { showToast } from '../components/Toast'
 import { useData } from '../data/context'
 import { parseCorrection, resolveTarget, type Correction } from '../lib/corrections'
 import { addDays, parseDate } from '../lib/dates'
@@ -15,6 +15,7 @@ import type { Food, FoodAlias, LogItem, Meal } from '../lib/types'
 import { useChangeFade } from '../lib/useChangeFade'
 import { useLogger } from '../lib/useLogger'
 import { useToday } from '../lib/useToday'
+import { Button } from '@/components/ui/button'
 
 type Choice = { question: string; options: { label: string; pick: () => void }[] }
 
@@ -37,7 +38,6 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
   const [overrides, setOverrides] = useState<Record<string, LogItem | null>>({})
   const [mealPick, setMealPick] = useState<Meal | null>(null)
   const [message, setMessage] = useState('')
-  const [toast, setToast] = useToast()
   const [choice, setChoice] = useState<Choice | null>(null)
   const [editing, setEditing] = useState<string | null>(null)
   const [draftEdit, setDraftEdit] = useState<{ key: string; item: LogItem } | null>(null)
@@ -93,13 +93,13 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
       if (gone.length) await del('log_items', gone)
       await put('edit_events', [event])
     })()
-    setToast({
+    showToast({
       text: summary,
       undo: () => {
         // after the first write, or its delete could land after the restore
         void write.then(() => Promise.all([put('log_items', before), del('edit_events', [event.id])]))
         setChanged((s) => new Set([...s].filter((id) => !before.some((i) => i.id === id))))
-        setToast({ text: 'Undone' })
+        showToast({ text: 'Undone' })
       },
     })
     await write
@@ -167,9 +167,9 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
 
   async function addItems(toMeal: Meal, rawText: string, build: (entry_id: string) => LogItem[]) {
     const done = await log(date, toMeal, rawText, build)
-    setToast({
+    showToast({
       text: `Added to ${toMeal}: ${done.items.map((i) => i.name).join(', ')}`,
-      undo: () => { done.undo(); setToast({ text: 'Undone' }) },
+      undo: () => { done.undo(); showToast({ text: 'Undone' }) },
     })
   }
 
@@ -197,7 +197,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
     setPicked(d === today ? null : d)
     setMessage('')
     setChoice(null)
-    setToast(null)
+    showToast(null)
   }
 
   const swipe = (x: number, y: number) => {
@@ -286,11 +286,11 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                 </li>
               ))}
             </ul>
-            <button type="button" className="btn-primary mt-2" onClick={() => void submit()}>
+            <Button type="button" className="mt-2" onClick={() => void submit()}>
               {!unmatched.length ? `Log ${meal} · ${fmt(draftKcal)} kcal`
                 : unmatched.length === draft.length ? 'Save now, pick later'
                 : `Log ${meal} now, pick ${unmatched.length === 1 ? unmatched[0].item.name : 'the rest'} later`}
-            </button>
+            </Button>
           </section>
         ) : (
           <>
@@ -408,13 +408,12 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
             placeholder={!isToday ? `What did you eat on ${weekdayName}?` : over ? 'Add something else' : `What was your ${meal}?`}
             className="h-full min-w-0 flex-1 bg-transparent text-row placeholder:text-ink2 focus:outline-none"
           />
-          <button type="submit" aria-label="add" disabled={!text.trim() || !seed} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-onlight disabled:opacity-50">
-            <ArrowUp size={20} strokeWidth={1.75} aria-hidden />
-          </button>
+          <Button type="submit" size="send" aria-label="add" disabled={!text.trim() || !seed}>
+            <ArrowUp size={20} aria-hidden />
+          </Button>
         </form>
       </div>
 
-      {toast && <Toast toast={toast} className="bottom-[180px]" />}
 
       {calendar && (
         <Calendar selected={date} today={today} totals={dayTotals(data.log_entries, data.log_items)} targets={data.targets} onClose={() => setCalendar(false)}

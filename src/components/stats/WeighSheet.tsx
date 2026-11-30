@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Sheet } from '../Sheet'
 import { Stepper } from '../Stepper'
+import { Button } from '@/components/ui/button'
+import { SheetClose } from '@/components/ui/sheet'
 
 type Props = { initial: number; date: string; onSave: (kg: number) => void; onClose: () => void }
 
@@ -14,8 +16,8 @@ export function WeighSheet({ initial, date, onSave, onClose }: Props) {
       </div>
       <Stepper label="weight" unit="kg" value={kg} step={0.1} min={30} max={250} onChange={setKg} />
       <div className="flex items-center gap-3">
-        <button type="button" onClick={onClose} className="h-14 px-4 text-body font-medium text-ink2">Cancel</button>
-        <button type="button" onClick={() => onSave(kg)} className="btn-primary flex-1">Save</button>
+        <SheetClose asChild><button type="button" className="h-14 px-4 text-body font-medium text-ink2">Cancel</button></SheetClose>
+        <Button type="button" onClick={() => onSave(kg)} className="flex-1">Save</Button>
       </div>
     </Sheet>
   )

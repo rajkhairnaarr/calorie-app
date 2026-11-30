@@ -1,7 +1,7 @@
 import { Braces, Check, ChevronLeft, ChevronRight, FileSpreadsheet, LogOut, Plus, Scale, Settings, SlidersHorizontal, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { AdjustSheet } from '../components/AdjustSheet'
-import { Toast, useToast } from '../components/Toast'
+import { showToast } from '../components/Toast'
 import { useData } from '../data/context'
 import { parseDate } from '../lib/dates'
 import { download, mealsCsv, weightsCsv } from '../lib/export'
@@ -11,6 +11,7 @@ import { energy, planFor } from '../lib/targets'
 import { dailyTrend, forecast, shortDate, weeklyRate } from '../lib/trend'
 import { useLogger } from '../lib/useLogger'
 import { useToday } from '../lib/useToday'
+import { Button } from '@/components/ui/button'
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-IN')
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -56,7 +57,6 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
   const today = useToday()
   const [settings, setSettings] = useState(false)
   const [adjust, setAdjust] = useState(false)
-  const [toast, setToast] = useToast()
   // the regular just logged shows a tick for a moment
   const [logged, setLogged] = useState<string | null>(null)
   const profile = data.profiles[0]
@@ -133,16 +133,16 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
                 <span className="whitespace-nowrap text-small text-ink3">{amountLabel(r)}</span>
               </span>
               <span className="font-mono text-small text-ink2">{fmt(r.kcal)}</span>
-              <button type="button" aria-label={`log ${r.name}`} className={`hit flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,scale] duration-200 ${logged === r.food_id ? 'border-lime bg-lime text-onlight' : 'border-line2'}`}
+              <Button type="button" variant="ring" size="mini" aria-label={`log ${r.name}`} className={`transition-[background-color,border-color,scale] duration-200 ${logged === r.food_id ? 'border-lime bg-lime text-onlight' : ''}`}
                 onClick={async () => {
                   const meal = mealFor()
                   const done = await log(today, meal, r.name, (entry_id) => [{ ...r, id: crypto.randomUUID(), entry_id, position: 0, source: 'manual', guessed: false }])
                   setLogged(r.food_id)
                   setTimeout(() => setLogged((id) => (id === r.food_id ? null : id)), 1200)
-                  setToast({ text: `Added to ${meal}: ${r.name}`, undo: () => { done.undo(); setToast({ text: 'Undone' }) } })
+                  showToast({ text: `Added to ${meal}: ${r.name}`, undo: () => { done.undo(); showToast({ text: 'Undone' }) } })
                 }}>
                 {logged === r.food_id ? <Check size={14} aria-hidden className="animate-pop" /> : <Plus size={14} aria-hidden />}
-              </button>
+              </Button>
             </div>
           ))}
         </section>
@@ -178,7 +178,6 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
           </section>
         )}
       </div>
-      {toast && <Toast toast={toast} />}
       {sheet}
     </>
   )

@@ -1,13 +1,13 @@
+import { Button } from '@/components/ui/button'
 type Props = { label: string; unit: string; value: number; step: number; min: number; max: number; onChange: (v: number) => void }
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, Math.round(v * 100) / 100))
 
 /** Big − value + control. The value can also be typed. */
 export function Stepper({ label, unit, value, step, min, max, onChange }: Props) {
-  const btn = 'flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line2 text-lead'
   return (
     <div className="flex items-center justify-between gap-2">
-      <button type="button" aria-label={`less ${label}`} className={btn} onClick={() => onChange(clamp(value - step, min, max))}>−</button>
+      <Button type="button" variant="ring" size="step" aria-label={`less ${label}`} onClick={() => onChange(clamp(value - step, min, max))}>−</Button>
       <label className="flex items-baseline justify-center gap-1.5">
         <input
           key={value}
@@ -24,7 +24,7 @@ export function Stepper({ label, unit, value, step, min, max, onChange }: Props)
         />
         <span className="text-body text-ink2">{unit}</span>
       </label>
-      <button type="button" aria-label={`more ${label}`} className={btn} onClick={() => onChange(clamp(value + step, min, max))}>+</button>
+      <Button type="button" variant="ring" size="step" aria-label={`more ${label}`} onClick={() => onChange(clamp(value + step, min, max))}>+</Button>
     </div>
   )
 }

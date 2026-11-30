@@ -1,7 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 
-const field = 'h-14 w-full rounded-full bg-surface px-5 text-[16px] placeholder:text-ink3'
+const field = 'h-14 rounded-full px-5'
 
 // Google's brand mark; lucide has no brand icons
 function GoogleMark() {
@@ -54,17 +56,16 @@ export function SignIn({ auth }: { auth: SupabaseClient['auth'] }) {
         <p className="pt-4 font-serif text-subtitle italic">dusk</p>
         <div className="flex-1" />
         <h1 className="h-page">{creating ? 'Make your account' : 'Welcome back'}</h1>
-        <button type="button" disabled={busy} onClick={() => void google()}
-          className="mt-6 flex h-14 w-full shrink-0 items-center justify-center gap-3 rounded-full border border-line2 bg-surface text-row font-medium disabled:opacity-40">
+        <Button type="button" variant="outline" className="mt-6 gap-3" disabled={busy} onClick={() => void google()}>
           <GoogleMark />Continue with Google
-        </button>
+        </Button>
         <p className="label py-4 text-center">or with email</p>
         <form className="flex flex-col gap-2.5" onSubmit={(e) => { e.preventDefault(); void submit() }}>
-          <input className={field} type="email" required autoComplete="email" aria-label="email" placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <input className={field} type="password" required minLength={creating ? 8 : undefined} autoComplete={creating ? 'new-password' : 'current-password'}
+          <Input className={field} type="email" required autoComplete="email" aria-label="email" placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input className={field} type="password" required minLength={creating ? 8 : undefined} autoComplete={creating ? 'new-password' : 'current-password'}
             aria-label="password" placeholder={creating ? 'password, 8 or more characters' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} />
           {message && <p role="alert" className="rounded-card bg-surface px-4 py-3 text-small">{message}</p>}
-          <button type="submit" disabled={busy} className="btn-primary mt-1.5">{busy ? 'One moment…' : creating ? 'Create account' : 'Sign in'}</button>
+          <Button type="submit" disabled={busy} className="mt-1.5">{busy ? 'One moment…' : creating ? 'Create account' : 'Sign in'}</Button>
         </form>
         <button type="button" className="min-h-11 pt-2 text-small font-semibold" onClick={() => { setCreating(!creating); setMessage('') }}>
           {creating ? 'I already have an account' : 'New here? Create an account'}

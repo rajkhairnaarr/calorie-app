@@ -9,6 +9,8 @@ import { goalProblem, NumberRow, PaceList, proteinFor, suggestedGoal } from './P
 import { Segmented } from './Segmented'
 import { Sheet } from './Sheet'
 import { WeekPreview } from './WeekPreview'
+import { Button } from '@/components/ui/button'
+import { SheetClose } from '@/components/ui/sheet'
 
 const GOALS = ['lose', 'maintain', 'gain'] as const
 
@@ -31,7 +33,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
     <Sheet label="adjust plan" onClose={onClose}>
       <div className="flex items-center justify-between">
         <h2 className="label">Adjust plan</h2>
-        <button type="button" onClick={onClose} className="hit text-body text-ink2">Cancel</button>
+        <SheetClose asChild><button type="button" className="hit text-body text-ink2">Cancel</button></SheetClose>
       </div>
       <div className="flex flex-col gap-2">
         <p className="flex items-baseline gap-2">
@@ -84,7 +86,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
           </>
         )}
       </div>
-      <button type="button" disabled={!!problem || !p.name.trim()} className="btn-primary"
+      <Button type="button" disabled={!!problem || !p.name.trim()}
         onClick={async () => {
           await save(p)
           // a changed weight counts as today's weigh-in
@@ -96,7 +98,7 @@ export function AdjustSheet({ profile, onClose }: { profile: Profile; onClose: (
           onClose()
         }}>
         Save plan
-      </button>
+      </Button>
     </Sheet>
   )
 }

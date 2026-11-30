@@ -6,6 +6,9 @@ import type { Food, LogEntry, LogItem, Meal } from '../../lib/types'
 import { Segmented } from '../Segmented'
 import { Sheet } from '../Sheet'
 import { Stepper } from '../Stepper'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { SheetClose } from '@/components/ui/sheet'
 
 type Props = {
   item: LogItem
@@ -18,7 +21,6 @@ type Props = {
 }
 
 const FIELDS = [['kcal', 'kcal per 100 g'], ['protein', 'protein g'], ['carbs', 'carbs g'], ['fat', 'fat g']] as const
-const input = 'h-11 w-full rounded-row bg-surface px-3 text-item'
 
 export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClose }: Props) {
   const [draft, setDraft] = useState(item)
@@ -53,7 +55,7 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
       {view === 'search' && (
         <div className="flex flex-col gap-2">
           {!item.food_id && <p className="text-body text-ink2">Couldn’t match “{item.name}”. Pick the closest food or add it.</p>}
-          <input className={input} aria-label="search foods" placeholder="Search foods" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Input aria-label="search foods" placeholder="Search foods" value={query} onChange={(e) => setQuery(e.target.value)} />
           <ul className="flex flex-col">
             {results.map((f) => (
               <li key={f.id}>
@@ -84,14 +86,14 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
             choose(f)
           }}
         >
-          <label className="flex flex-col gap-1 text-small text-ink2">Name<input name="name" required maxLength={60} defaultValue={item.name} className={input} /></label>
+          <label className="flex flex-col gap-1 text-small text-ink2">Name<Input name="name" required maxLength={60} defaultValue={item.name} /></label>
           <div className="grid grid-cols-2 gap-3">
             {FIELDS.map(([k, label]) => (
-              <label key={k} className="flex flex-col gap-1 text-small text-ink2">{label}<input name={k} type="number" required min={0} max={k === 'kcal' ? 900 : 100} step="any" inputMode="decimal" className={input} /></label>
+              <label key={k} className="flex flex-col gap-1 text-small text-ink2">{label}<Input name={k} type="number" required min={0} max={k === 'kcal' ? 900 : 100} step="any" inputMode="decimal" /></label>
             ))}
           </div>
-          <label className="flex flex-col gap-1 text-small text-ink2">One serving, in grams<input name="default_g" type="number" min={1} max={2000} step="any" defaultValue={100} inputMode="decimal" className={input} /></label>
-          <button type="submit" className="btn-primary">Add food</button>
+          <label className="flex flex-col gap-1 text-small text-ink2">One serving, in grams<Input name="default_g" type="number" min={1} max={2000} step="any" defaultValue={100} inputMode="decimal" /></label>
+          <Button type="submit">Add food</Button>
         </form>
       )}
 
@@ -128,8 +130,8 @@ export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClos
       <div className="flex items-center gap-2.5">
         <button type="button" className="min-h-11 px-3.5 text-body text-ink2" onClick={onRemove}>Remove</button>
         {view === 'edit'
-          ? <button type="button" className="btn-primary flex-1" onClick={() => onSave(draft, meal, added)}>Save</button>
-          : <button type="button" className="btn-primary flex-1" onClick={onClose}>Close</button>}
+          ? <Button type="button" className="flex-1" onClick={() => onSave(draft, meal, added)}>Save</Button>
+          : <SheetClose asChild><Button type="button" className="flex-1">Close</Button></SheetClose>}
       </div>
     </Sheet>
   )

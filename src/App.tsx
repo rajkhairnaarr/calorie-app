@@ -8,6 +8,7 @@ import { useTab } from './lib/route'
 import { Onboarding } from './screens/Onboarding'
 import { Today } from './screens/Today'
 import { You } from './screens/You'
+import { Toaster } from '@/components/ui/sonner'
 
 // the chart screen loads on first visit
 const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })))
@@ -38,6 +39,8 @@ function Shell({ userId, signOut }: { userId: string; signOut: (() => void) | nu
       </main>
       {!signOut && <p className="shrink-0 py-1 text-center font-mono text-micro text-ink3">Saved on this device only</p>}
       <TabBar tab={tab} />
+      {/* above the composer on Today, above the tab bar elsewhere */}
+      <Toaster bottom={tab === 'today' ? 180 : 96} />
       <Milestone userId={userId} />
     </div>
   )

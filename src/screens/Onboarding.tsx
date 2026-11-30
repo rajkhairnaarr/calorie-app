@@ -7,6 +7,7 @@ import { ACTIVITY, computeTargets, DEFAULT_HIGH_DAYS, energy, goalDate } from '.
 import { shortDate } from '../lib/trend'
 import type { Goal, Profile } from '../lib/types'
 import { useSavePlan } from '../lib/useSavePlan'
+import { Button } from '@/components/ui/button'
 
 type Draft = Omit<Profile, 'id'>
 
@@ -87,7 +88,7 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
   }
 
   const next = () => setStep((s) => s + 1)
-  const button = (label: string, disabled = false) => <button type="submit" disabled={disabled} className="btn-primary">{label}</button>
+  const button = (label: string, disabled = false) => <Button type="submit" disabled={disabled}>{label}</Button>
 
   let body: ReactNode
   let foot: ReactNode
@@ -262,9 +263,9 @@ export function Onboarding({ userId, onDone }: { userId: string; onDone: (firstT
         <div className="flex h-15 items-center gap-2 rounded-full bg-surface pl-5.5 pr-1.5 shadow-composer-strong">
           <input aria-label="what did you eat" maxLength={300} enterKeyHint="send" placeholder="e.g. two eggs and toast" value={text} onChange={(ev) => setText(ev.target.value)}
             className="h-full min-w-0 flex-1 bg-transparent text-row placeholder:text-ink3 focus:outline-none" />
-          <button type="submit" aria-label="see calories" disabled={!text.trim() || saving} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-onlight disabled:opacity-50">
-            <ArrowUp size={20} strokeWidth={1.75} aria-hidden />
-          </button>
+          <Button type="submit" size="send" aria-label="see calories" disabled={!text.trim() || saving}>
+            <ArrowUp size={20} aria-hidden />
+          </Button>
         </div>
         <button type="button" disabled={saving} onClick={() => void finish('')} className="min-h-11 text-body text-ink2">I’ll start at my next meal</button>
       </>
