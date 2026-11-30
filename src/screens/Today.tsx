@@ -393,6 +393,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
           onSubmit={(e) => { e.preventDefault(); void submit() }}>
           <input
             ref={input}
+            id="composer"
             aria-label="what did you eat"
             value={text}
             maxLength={300}
