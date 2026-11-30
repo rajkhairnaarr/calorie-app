@@ -3,11 +3,17 @@
 @tailwind utilities;
 
 @layer base {
-  html { color-scheme: dark; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  html, body { overscroll-behavior: none; }
   html, body { @apply bg-bg font-sans text-ink; font-variant-numeric: tabular-nums; }
   body { @apply m-0; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid #f2f1ee; outline-offset: 2px; }
   input { font: inherit; }
+  /* controls behave like app controls: no tap delay, no long-press selection, feedback on press */
+  button, a, select { touch-action: manipulation; }
+  button, a { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: scale 120ms cubic-bezier(.23, 1, .32, 1); }
+  /* `scale`, not `transform`: rows keep their rise animation's transform */
+  button:active:not(:disabled), a:active { scale: .97; }
 }
 
 @layer components {

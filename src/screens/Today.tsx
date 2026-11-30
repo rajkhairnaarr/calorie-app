@@ -224,7 +224,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
       </div>
 
       <div
-        className="min-h-0 flex-1 overflow-y-auto px-6 pb-4"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4"
         onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
         onTouchEnd={(e) => swipe(e.changedTouches[0].clientX, e.changedTouches[0].clientY)}
       >
@@ -241,7 +241,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
             <div className="flex items-center justify-between py-2">
               <label className="flex items-center text-body font-medium">
                 <span className="sr-only">meal</span>
-                <select value={meal} onChange={(e) => setMealPick(e.target.value as Meal)} className="min-h-11 bg-transparent capitalize">
+                <select value={meal} onChange={(e) => setMealPick(e.target.value as Meal)} className="min-h-11 bg-transparent text-item capitalize">
                   {MEALS.map((m) => <option key={m} value={m} className="bg-sheet">{cap(m)}</option>)}
                 </select>
               </label>
@@ -379,7 +379,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
           </div>
         )}
         {!text && recent.length > 0 && (
-          <div className="flex gap-2 overflow-x-auto py-1">
+          <div className="flex gap-2 overflow-x-auto overscroll-x-contain py-1">
             {recent.map((r) => (
               <button key={r.food_id} type="button" disabled={!seed}
                 onClick={() => addItems(meal, r.name, (entry_id) => [{ ...r, id: crypto.randomUUID(), entry_id, position: 0, source: 'manual', guessed: false }])}

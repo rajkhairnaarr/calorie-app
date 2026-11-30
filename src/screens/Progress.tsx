@@ -61,7 +61,7 @@ export function Progress() {
   ]
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto pb-6">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
       <div className="flex flex-col gap-2 px-6 pt-3">
         <span className="label flex h-11 items-center">Weight</span>
         {now ? (

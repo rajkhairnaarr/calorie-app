@@ -18,7 +18,7 @@ type Props = {
 }
 
 const FIELDS = [['kcal', 'kcal per 100 g'], ['protein', 'protein g'], ['carbs', 'carbs g'], ['fat', 'fat g']] as const
-const input = 'h-11 w-full rounded-row bg-surface px-3 text-body'
+const input = 'h-11 w-full rounded-row bg-surface px-3 text-item'
 
 export function ItemSheet({ item, entry, food, matcher, onSave, onRemove, onClose }: Props) {
   const [draft, setDraft] = useState(item)

@@ -29,7 +29,7 @@ function SettingsView({ signOut, onBack, onAdjust }: { signOut: (() => void) | n
   ] as [string, [string, () => void][]][]
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto pb-6">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
       <button type="button" onClick={onBack} className="ml-3 mt-3 flex h-11 items-center gap-0.5 text-row"><ChevronLeft size={22} strokeWidth={1.5} aria-hidden />You</button>
       <div className="flex flex-col gap-7 px-6 pt-4">
         <h1 className="h-page">Settings</h1>
@@ -81,7 +81,7 @@ export function You({ signOut }: { signOut: (() => void) | null }) {
         <span className="label">Day {day} · since {shortDate(first, today)}</span>
         <button type="button" aria-label="settings" onClick={() => setSettings(true)} className="flex h-11 w-11 items-center justify-center"><Settings size={22} strokeWidth={1.5} aria-hidden /></button>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto px-6 pb-6 pt-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto overscroll-contain px-6 pb-6 pt-2">
         <h1 className="break-words font-serif text-[56px] font-light leading-none tracking-[-0.035em]">{profile.name}</h1>
 
         {trip && (

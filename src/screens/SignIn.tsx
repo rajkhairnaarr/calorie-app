@@ -25,7 +25,7 @@ export function SignIn({ auth }: { auth: SupabaseClient['auth'] }) {
   }
 
   return (
-    <div className="mx-auto flex h-dvh max-w-[430px] flex-col overflow-y-auto">
+    <div className="mx-auto flex h-dvh max-w-[430px] flex-col overflow-y-auto overscroll-contain" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <main className="flex flex-1 flex-col px-6 pb-8">
         <p className="pt-4 font-serif text-[26px] italic">dusk</p>
         <div className="flex-1" />
