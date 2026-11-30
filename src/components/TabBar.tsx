@@ -16,12 +16,12 @@ function addEntry() {
 
 export function TabBar({ tab }: { tab: Tab }) {
   return (
-    <nav aria-label="main" className="grid shrink-0 grid-cols-4 border-t border-line1 bg-bg pt-1" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+    <nav aria-label="main" className="grid shrink-0 grid-cols-5 border-t border-line1 bg-bg pt-1" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
       {TABS.flatMap((t) => {
         const Icon = ICONS[t]
         const on = t === tab
         const link = (
-          <a key={t} href={`#/${t}`} aria-current={on ? 'page' : undefined} className={`flex min-h-[46px] flex-col items-center justify-center gap-1 ${on ? 'text-lime' : 'text-ink3'}`}>
+          <a key={t} href={`#/${t}`} aria-current={on ? 'page' : undefined} className={`flex min-h-[46px] flex-col items-center justify-center gap-1 ${t === 'you' ? 'col-span-2' : ''} ${on ? 'text-lime' : 'text-ink3'}`}>
             <Icon size={22} strokeWidth={1.5} aria-hidden />
             <span className="text-[11px] capitalize leading-none">{t}</span>
           </a>
