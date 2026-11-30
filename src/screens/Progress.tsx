@@ -104,10 +104,14 @@ export function Progress() {
         </section>
       )}
 
-      {now && weighIns >= 3 && (
+      {now && (
         <>
-          <div className="px-6"><Segmented label="weight range" options={WEIGHT_RANGES} value={weightRange} onChange={setWeightRange} /></div>
-          <WeightChart series={series} days={weightRange === 'all' ? null : parseInt(weightRange, 10)} goal={goal} cast={cast} rate={rate} />
+          {weighIns >= 3 && (
+            <>
+              <div className="px-6"><Segmented label="weight range" options={WEIGHT_RANGES} value={weightRange} onChange={setWeightRange} /></div>
+              <WeightChart series={series} days={weightRange === 'all' ? null : parseInt(weightRange, 10)} goal={goal} cast={cast} rate={rate} />
+            </>
+          )}
           <dl className="px-6 pt-4">
             {facts.map(([label, value]) => (
               <div key={label} className="flex min-h-13 items-center justify-between gap-3 border-t border-line1">

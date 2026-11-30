@@ -1,6 +1,7 @@
 import { ArrowUp, ChevronDown } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { clock, since } from '../components/clock'
+import { grouped } from '../components/grouped'
 import { Calendar } from '../components/log/Calendar'
 import { ItemSheet } from '../components/log/ItemSheet'
 import { showToast } from '../components/Toast'
@@ -24,15 +25,6 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-IN')
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const pill = 'hit flex h-[30px] items-center gap-1.5 self-start whitespace-nowrap rounded-full border border-line2 px-3 text-small'
 
-/** Same food, same portion: one row with a count. Display only; every LogItem stays its own row underneath. */
-function grouped(items: LogItem[]) {
-  const groups = new Map<string, LogItem[]>()
-  for (const i of items) {
-    const k = `${i.food_id ?? i.name}|${i.qty}|${i.unit}`
-    groups.set(k, [...(groups.get(k) ?? []), i])
-  }
-  return [...groups.entries()]
-}
 
 export function Today({ firstText, onFirstText }: { firstText: string; onFirstText: () => void }) {
   const { data, put, del } = useData()
@@ -415,7 +407,8 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                       <span className="font-mono text-body">{fmt(sumMacros(b.items).kcal)}</span>
                     </div>
                     <ul className="pl-[80px]">
-                      {grouped(b.items).map(([k, g]) => {
+                      {grouped(b.items).map(([key, g]) => {
+                        const k = `${b.meal}:${key}`
                         const one = g[0]
                         const touched = g.some((i) => changed.has(i.id))
                         return (

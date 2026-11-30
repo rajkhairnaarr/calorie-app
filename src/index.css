@@ -27,7 +27,6 @@
       radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.4px) 0 0 / 12px 12px;
     -webkit-mask-image: linear-gradient(black 40%, transparent);
     mask-image: linear-gradient(black 40%, transparent);
-    transition: background 600ms ease-out;
   }
   /* keeps the drawn size, gives a 44px touch area (the element must be positioned) */
   .hit { position: relative; }
