@@ -9,7 +9,10 @@ type Children = (session: Session) => ReactNode
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-const client = url && anonKey ? createClient(url, anonKey) : null
+const client = url && anonKey ? createClient(url, anonKey, {
+  // OAuth then returns ?code=, which leaves the hash router's # alone
+  auth: { flowType: 'pkce' },
+}) : null
 
 // one store for the app's lifetime so DataProvider does not reload
 const local: Session | null = client ? null : { userId: 'local', store: localStore(), signOut: null }

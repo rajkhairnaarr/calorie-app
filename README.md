@@ -22,7 +22,8 @@ With no Supabase variables the app runs in **local mode**: no sign-in, and data 
 3. Authentication settings: turn **off** "Confirm email", and set the site URL to the live URL above.
 4. In this GitHub repo: Settings → Secrets and variables → Actions → **Variables**. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the anon or publishable key, never the service-role key).
 5. Run the deploy again: `gh workflow run deploy`.
-6. Once your friends have signed up, **turn sign-ups off**. With no email confirmation, anyone with the link can otherwise make an account.
+6. **Google sign-in:** in Google Cloud Console, create an OAuth client (type: Web application) with the redirect URI shown on Supabase's Google provider page (`https://<project>.supabase.co/auth/v1/callback`). Paste its client ID and secret into Supabase under Authentication → Providers → Google. Under Authentication → URL configuration, add `https://rajkhairnaarr.github.io/calorie-app/` and `http://localhost:5173/calorie-app/` to the redirect URLs. The secret stays in Supabase, never in this repo.
+7. Once your friends have signed up, **turn sign-ups off**. With no email confirmation, anyone with the link can otherwise make an account.
 
 For local development against the project, copy `.env.example` to `.env.local` and fill it in.
 
