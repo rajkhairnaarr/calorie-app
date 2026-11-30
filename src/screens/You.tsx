@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Plus, Settings } from 'lucide-react'
+import { Braces, ChevronLeft, ChevronRight, FileSpreadsheet, LogOut, Plus, Scale, Settings, SlidersHorizontal, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { AdjustSheet } from '../components/AdjustSheet'
 import { Toast, useToast } from '../components/Toast'
@@ -19,14 +19,14 @@ const clock = (hour: number) => new Date(2000, 0, 1, Math.floor(hour), Math.roun
 function SettingsView({ signOut, onBack, onAdjust }: { signOut: (() => void) | null; onBack: () => void; onAdjust: () => void }) {
   const { data } = useData()
   const groups = [
-    ['Plan', [['Adjust plan', onAdjust]]],
+    ['Plan', [['Adjust plan', onAdjust, SlidersHorizontal]]],
     ['Export data', [
-      ['Meals (CSV)', () => download('dusk-meals.csv', mealsCsv(data), 'text/csv')],
-      ['Weigh-ins (CSV)', () => download('dusk-weights.csv', weightsCsv(data), 'text/csv')],
-      ['Everything (JSON)', () => download('dusk-data.json', JSON.stringify(data, null, 2), 'application/json')],
+      ['Meals (CSV)', () => download('dusk-meals.csv', mealsCsv(data), 'text/csv'), FileSpreadsheet],
+      ['Weigh-ins (CSV)', () => download('dusk-weights.csv', weightsCsv(data), 'text/csv'), Scale],
+      ['Everything (JSON)', () => download('dusk-data.json', JSON.stringify(data, null, 2), 'application/json'), Braces],
     ]],
-    ...(signOut ? [['Account', [['Sign out', signOut]]]] : []),
-  ] as [string, [string, () => void][]][]
+    ...(signOut ? [['Account', [['Sign out', signOut, LogOut]]]] : []),
+  ] as [string, [string, () => void, LucideIcon][]][]
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
@@ -36,9 +36,9 @@ function SettingsView({ signOut, onBack, onAdjust }: { signOut: (() => void) | n
         {groups.map(([title, rows]) => (
           <section key={title}>
             <h2 className="label pb-1.5">{title}</h2>
-            {rows.map(([label, onClick]) => (
-              <button key={label} type="button" onClick={onClick} className="flex min-h-13 w-full items-center justify-between border-t border-line1 text-left text-row">
-                {label}<ChevronRight size={14} className="text-ink3" aria-hidden />
+            {rows.map(([label, onClick, Icon]) => (
+              <button key={label} type="button" onClick={onClick} className="flex min-h-13 w-full items-center gap-3 border-t border-line1 text-left text-row">
+                <Icon size={18} className="text-ink2" aria-hidden /><span className="flex-1">{label}</span><ChevronRight size={14} className="text-ink3" aria-hidden />
               </button>
             ))}
           </section>

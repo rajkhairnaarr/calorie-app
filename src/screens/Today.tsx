@@ -1,4 +1,4 @@
-import { ArrowUp, ChevronDown } from 'lucide-react'
+import { Apple, ArrowUp, ChevronDown, Moon, Sun, Sunrise } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Calendar } from '../components/log/Calendar'
 import { ItemSheet } from '../components/log/ItemSheet'
@@ -20,6 +20,7 @@ type Choice = { question: string; options: { label: string; pick: () => void }[]
 const fmt = (n: number) => Math.round(n).toLocaleString('en-IN')
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' })
+const MEAL_ICON = { breakfast: Sunrise, lunch: Sun, snack: Apple, dinner: Moon }
 const pill = 'hit flex h-[30px] items-center gap-1.5 self-start whitespace-nowrap rounded-full border border-line2 px-3 text-small'
 
 export function Today({ firstText, onFirstText }: { firstText: string; onFirstText: () => void }) {
@@ -321,6 +322,7 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
               {MEALS.map((m) => {
                 const items = rows[m]
                 const done = items.length > 0
+                const Icon = MEAL_ICON[m]
                 const expanded = done && (open[m] ?? (m === latest && !over))
                 const first = done ? entryOf.get(items[0].entry_id)!.created_at : null
                 return (
@@ -330,7 +332,9 @@ export function Today({ firstText, onFirstText }: { firstText: string; onFirstTe
                       className="grid w-full grid-cols-[48px_minmax(0,1fr)_auto] items-start gap-3 py-3.5 text-left">
                       <span className="font-mono text-micro leading-5 text-ink3">{first ? clock(first) : '—'}</span>
                       <span className="flex min-w-0 flex-col gap-1.25">
-                        <span className={`text-row ${done ? '' : 'text-ink2'}`}>{cap(m)}</span>
+                        <span className={`flex items-center gap-2 text-row ${done ? '' : 'text-ink2'}`}>
+                          <Icon size={16} aria-hidden className={`shrink-0 ${m === upNext ? 'text-lime' : 'text-ink3'}`} />{cap(m)}
+                        </span>
                         {!expanded && (
                           <span className={`truncate text-small ${m === upNext ? 'text-lime' : 'text-ink3'}`}>
                             {done ? items.map((i) => `${cap(i.name)}, ${amountLabel(i)}`).join(' · ') : m === upNext ? 'Up next' : 'Not logged'}

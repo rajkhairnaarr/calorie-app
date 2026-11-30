@@ -9,6 +9,8 @@
   body { @apply m-0; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid #f2f1ee; outline-offset: 2px; }
   input { font: inherit; }
+  /* one icon weight everywhere */
+  .lucide { stroke-width: 1.5; }
   /* controls behave like app controls: no tap delay, no long-press selection, feedback on press */
   button, a, select { touch-action: manipulation; }
   button, a { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: scale 120ms cubic-bezier(.23, 1, .32, 1); }
